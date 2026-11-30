@@ -1,7 +1,7 @@
 # 프로젝트 현재 상태
 
 > 세션을 시작할 때 먼저 읽는 요약. 결정의 근거는 [docs/decisions/](../decisions/)에 있다.
-> 작업을 마치면 이 파일을 갱신한다 (마지막 갱신: 2026-11-15).
+> 작업을 마치면 이 파일을 갱신한다 (마지막 갱신: 2026-11-30).
 
 ## 한 줄 요약
 
@@ -11,7 +11,7 @@
 
 - **익명 온보딩**: Supabase 익명 인증 + 닉네임. 빈칸 타이핑 데모로 입력 안내 ([0002](../decisions/0002-remove-invite-code-input.md), [0008](../decisions/0008-onboarding-typing-demo.md))
 - **지구본**: Mapbox GL globe, 첫 터치까지 자동 회전, 회전 재개 버튼(줌 2 이하), 웜 톤 ([0001](../decisions/0001-map-engine-mapbox.md), [0007](../decisions/0007-globe-warm-tone.md))
-- **기도**: 시작 시 내 위치로 flyTo(줌 8), 3초 폴링(`get_prayer_feed`, 화면 가려지면 쉼)으로 다른 사람 기도 표시, 백그라운드에서도 시간 유지, 잔광(7일 감쇠), 마커 탭 툴팁. 시작·마치기는 `start_prayer`/`end_prayer` RPC, 시간 상한은 서버 ([0014](../decisions/0014-prayer-writes-via-rpc.md))
+- **기도**: 시작 시 내 위치로 flyTo(줌 8), 3초 폴링(`get_prayer_feed`, 화면 가려지면 쉼)으로 다른 사람 기도 표시, 백그라운드에서도 시간 유지, 잔광(7일 감쇠), 마커 탭 툴팁. 시작·마치기는 `start_prayer`/`end_prayer` RPC, 시간 상한은 서버 ([0014](../decisions/0014-prayer-writes-via-rpc.md)). 마치기 없이 닫아도 마지막으로 살아 있던 시각까지 저장 ([0018](../decisions/0018-save-prayer-on-exit.md))
 - **기도 음원**: 10분 루프, `features.audio` 플래그로 켜고 끔
 - **기도 기록**: 기간별 통계와 목록
 - **설정**: 우리 교회 카드, 닉네임, 초대 링크 복사, 언어
@@ -51,6 +51,8 @@
 - 로컬 Supabase가 없을 때 마이그레이션 검증은 PGlite에 Supabase 역할·`auth.uid()`를 흉내 내서 돌렸다 (2026-11-13)
 - 개인 기도 위치는 0.1도 격자라 반경 계산은 10km 이상에서만 의미가 있다
 - `next start` 프로세스명은 `next-server`라 `pkill -f "next start"`로 안 죽는다 → 포트 기준으로 종료하고, 서빙 중인 청크에 새 코드가 있는지 확인 후 검증
+- Playwright는 페이지를 떠난 뒤의 `keepalive` 요청을 잡지 못한다 → 페이지 안에서 `fetch`를 감싸 확인
+- 운영 빌드에는 Agentation이 들어가지 않는다 (PolyForm Shield, 빌드 시점 `NODE_ENV`로 제외)
 - 기도 완료 모달의 `onClose`는 `useCallback`으로 고정해야 한다 (아니면 리렌더마다 자동 닫힘 타이머가 재시작)
 
 ## 백로그

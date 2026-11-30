@@ -41,6 +41,39 @@ function writePendingEnd(value: PendingEnd | null) {
   }
 }
 
+// 진행 중인 기도 — 마치기 없이 앱이 닫혀도(뒤로가기, 앱 전환기에서 종료) 다음 실행 때
+// 마지막으로 살아 있던 시각까지를 기도 시간으로 저장한다 (0018)
+const ACTIVE_PRAYER_KEY = 'ongi-active-prayer';
+const HEARTBEAT_MS = 5000;
+
+interface ActivePrayer {
+  id: string;
+  startedAt: number;
+  lastSeen: number;
+}
+
+function readActivePrayer(): ActivePrayer | null {
+  try {
+    const raw = localStorage.getItem(ACTIVE_PRAYER_KEY);
+    return raw ? (JSON.parse(raw) as ActivePrayer) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeActivePrayer(value: ActivePrayer | null) {
+  try {
+    if (value) localStorage.setItem(ACTIVE_PRAYER_KEY, JSON.stringify(value));
+    else localStorage.removeItem(ACTIVE_PRAYER_KEY);
+  } catch {
+    // storage unavailable
+  }
+}
+
+function activeSeconds(a: ActivePrayer): number {
+  return Math.max(Math.floor((a.lastSeen - a.startedAt) / 1000), 0);
+}
+
 // 바뀐 기도는 지우고 뒤에 다시 넣는다 — 마커는 배열 뒤쪽(최신)부터 그려진다
 function mergeFeed(prev: PrayerPoint[], rows: PrayerFeedRow[]): PrayerPoint[] {
   const byId = new Map(prev.map((p) => [p.id, p]));
@@ -78,6 +111,8 @@ export function usePrayerState(defaultTab: ViewTab = 'home') {
   const userIdRef = useRef<string | null>(null);
   const lastFetchTimeRef = useRef<string>(FEED_EPOCH);
   const pollInFlightRef = useRef(false);
+  // 페이지가 닫힐 때 동기적으로 보내야 해서 토큰을 미리 들고 있는다
+  const accessTokenRef = useRef<string | null>(null);
 
   const supabase = createClient();
 
@@ -119,6 +154,17 @@ export function usePrayerState(defaultTab: ViewTab = 'home') {
         if (!error) writePendingEnd(null);
       }
 
+      // 마치기 없이 닫힌 기도 — 마지막으로 살아 있던 시각까지 저장 (이미 마친 기도면 서버가 무시)
+      const orphan = readActivePrayer();
+      if (orphan) {
+        const { error } = await supabase.rpc('end_prayer', {
+          p_prayer_id: orphan.id,
+          p_client_seconds: activeSeconds(orphan),
+        });
+        // 남의 기도·삭제된 기도면 다시 시도해도 소용없으니 지운다
+        if (!error || /not found/.test(error.message)) writeActivePrayer(null);
+      }
+
       // Load app config + nickname + recent prayers (감쇠 기간) in parallel
       const [, { data: profile }, { data: feed }] = await Promise.all([
         loadAppConfig(supabase),
@@ -143,6 +189,17 @@ export function usePrayerState(defaultTab: ViewTab = 'home') {
       setReady(true);
     }
     init();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      accessTokenRef.current = data.session?.access_token ?? null;
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      accessTokenRef.current = session?.access_token ?? null;
+    });
+    return () => subscription.unsubscribe();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -204,9 +261,53 @@ export function usePrayerState(defaultTab: ViewTab = 'home') {
       };
       document.addEventListener('visibilitychange', onVisibilityChange);
 
+      // 살아 있다는 표시 — 앱이 강제 종료되면 마지막 표시까지가 기도 시간이 된다
+      const touch = () => {
+        const active = readActivePrayer();
+        if (active && active.id === activePrayerIdRef.current) {
+          writeActivePrayer({ ...active, lastSeen: Date.now() });
+        }
+      };
+      const heartbeat = setInterval(touch, HEARTBEAT_MS);
+      const onHidden = () => {
+        if (document.visibilityState === 'hidden') touch();
+      };
+      document.addEventListener('visibilitychange', onHidden);
+
+      // 뒤로가기·탭 닫기 — 페이지가 사라지기 전에 저장 요청을 보낸다.
+      // bfcache에 들어가면(persisted) 돌아올 수 있으니 보내지 않고, 돌아오지 않으면 다음 실행 때 저장된다
+      const onPageHide = (e: PageTransitionEvent) => {
+        touch();
+        const id = activePrayerIdRef.current;
+        const token = accessTokenRef.current;
+        if (e.persisted || !id || !token) return;
+        const seconds = Math.floor((Date.now() - prayerStartRef.current) / 1000);
+        const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+        const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+        if (!url || !key) return;
+        try {
+          fetch(`${url}/rest/v1/rpc/end_prayer`, {
+            method: 'POST',
+            keepalive: true,
+            headers: {
+              apikey: key,
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ p_prayer_id: id, p_client_seconds: seconds }),
+          }).catch(() => {});
+        } catch {
+          // 실패해도 다음 실행 때 저장된다
+        }
+      };
+      window.addEventListener('pagehide', onPageHide);
+
       return () => {
         if (timerRef.current) clearInterval(timerRef.current);
+        clearInterval(heartbeat);
         document.removeEventListener('visibilitychange', onVisibilityChange);
+        document.removeEventListener('visibilitychange', onHidden);
+        window.removeEventListener('pagehide', onPageHide);
       };
     } else {
       if (timerRef.current) {
@@ -223,6 +324,7 @@ export function usePrayerState(defaultTab: ViewTab = 'home') {
       // Stop praying — 이번 기도 시간만 보내고 같은 날 누적은 서버가 더한다
       setIsPraying(false);
       setUserPosition(null);
+      writeActivePrayer(null);
       if (activePrayerIdRef.current) {
         const sessionSeconds = Math.floor((Date.now() - prayerStartRef.current) / 1000);
         await endPrayer(activePrayerIdRef.current, sessionSeconds);
@@ -260,6 +362,7 @@ export function usePrayerState(defaultTab: ViewTab = 'home') {
 
       const started = data as { id: string; lat: number; lng: number; prayed_at: string };
       activePrayerIdRef.current = started.id;
+      writeActivePrayer({ id: started.id, startedAt: prayerStartRef.current, lastSeen: Date.now() });
       const j = hashJitter(started.id);
       setPoints((prev) => [
         ...prev.filter((p) => p.id !== started.id),
