@@ -18,7 +18,7 @@ const STYLE = {
     baseWidth: [1, 2],
     glowWidth: [2.5, 4],
     glowOpacity: 0.9,
-    pulseMs: 2800, // 빛 한 줄기가 교회까지 가는 시간
+    pulseMs: 4200, // 빛 한 줄기가 교회까지 가는 시간 (확대하면 화면상 길이가 길어져 빨라 보여서 여유 있게)
     tail: 0.18, // 빛 꼬리 길이 (경로 비율)
   },
   neighbors: {
@@ -27,7 +27,7 @@ const STYLE = {
     baseWidth: [1, 1.5],
     glowWidth: [2, 3],
     glowOpacity: 0.6,
-    pulseMs: 3600,
+    pulseMs: 5400,
     tail: 0.25,
   },
 } as const;
