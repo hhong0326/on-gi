@@ -8,14 +8,14 @@
     "join": "이 이름으로 불 밝히기",
     "title": "ON-GI",
     "demoNames": ["은혜", "한나", "사라"],
-    "liveNow": "지금 {count}명이 지구본 위에서 기도하고 있어요",
+    "liveNow": "지금 {count}명이 온 땅에서 기도하고 있어요",
     "liveRecent": "최근 {days}일 동안 {count}번의 기도가 불빛으로 남아 있어요"
   },
   "prayer": {
     "start": "지금 함께 기도하기",
     "stop": "기도 마치기 {time}",
     "complete": "{duration}간 기도했습니다",
-    "completeMessage": "{count, plural, =0 {오늘 당신의 불빛이 지구본에 남았어요} other {지금 #명과 함께 기도했어요}}",
+    "completeMessage": "{count, plural, =0 {오늘 당신의 불빛이 이 땅에 남았어요} other {지금 #명과 함께 기도했어요}}",
     "amen": "아멘",
     "prayedAt": "{time}에 기도",
     "praying": "기도 중",
@@ -23,7 +23,7 @@
     "soundOff": "소리 끄기"
   },
   "tab": {
-    "home": "기도 지구본",
+    "home": "온 땅",
     "history": "기도 기록",
     "settings": "설정"
   },
@@ -78,8 +78,8 @@
   },
   "meta": {
     "title": "ON-GI",
-    "description": "지금 세계에서 기도하는 사람들이 지구본 위 불빛으로 보여요. 내 기도 시간은 우리 교회를 세워요.",
-    "inviteDescription": "지금 세계에서 기도하는 사람들이 지구본 위 불빛으로 보여요. 초대 링크로 함께 불을 밝혀요."
+    "description": "지금 온 땅에서 기도하는 사람들이 불빛으로 보여요. 내 기도 시간은 우리 교회를 세워요.",
+    "inviteDescription": "지금 온 땅에서 기도하는 사람들이 불빛으로 보여요. 초대 링크로 함께 불을 밝혀요."
   },
   "easter": {
     "verse1": "너희는 세상의 빛이라\n산 위에 있는 동네가 숨겨지지 못할 것이요",
@@ -97,13 +97,13 @@
   },
   "church": {
     "title": "우리 교회",
-    "settingsNone": "아직 내 교회가 없어요",
+    "settingsNone": "아직 섬기는 교회가 없어요",
     "settingsFind": "교회 찾기",
     "findTitle": "교회 찾기",
     "searchLabel": "교회 이름으로 검색",
     "nearby": "가까운 순",
-    "setMine": "내 교회로",
-    "mine": "내 교회",
+    "setMine": "이 교회 섬기기",
+    "mine": "섬기는 교회",
     "empty": "검색 결과가 없어요",
     "noneHint": "찾는 교회가 없나요?",
     "createLink": "지도에서 새로 세우기",
@@ -112,7 +112,7 @@
     "nameLabel": "교회 이름",
     "descriptionLabel": "한 줄 소개 (선택)",
     "descriptionPlaceholder": "예: 동네 골목의 작은 교회",
-    "popupMine": "내 교회",
+    "popupMine": "섬기는 교회",
     "similar": "근처에 같은 이름의 교회가 있어요: {name} ({distance})",
     "similarHint": "같은 교회라면 새로 세우지 말고 그 교회에 함께해 주세요",
     "joinSimilar": "이 교회에 함께하기",
@@ -128,14 +128,14 @@
     "membersWeek": "이번 주 함께 기도",
     "members": "{count}명",
     "warmth": "이웃 교회가 보낸 온기",
-    "nudge": "우리 교회를 등록하면 이 기도로 교회를 함께 세워갈 수 있어요",
+    "nudge": "섬기는 교회를 등록하면 이 기도로 그리스도의 몸을 함께 세워 갈 수 있어요",
     "nudgeCta": "교회 찾기",
     "nudgeDismiss": "닫기",
     "added": "{church}에 {duration}이 더해졌어요",
     "addedNoBatchim": "{church}에 {duration}가 더해졌어요",
     "neighbors": "이웃 교회 {count}곳에도 온기가 전해졌어요",
     "noChurchNeighbors": "이 기도가 이웃 교회 {count}곳에 온기로 전해졌어요",
-    "noChurchCta": "우리 교회를 등록하면 함께 세워갈 수 있어요",
+    "noChurchCta": "섬기는 교회를 등록하고 그리스도의 몸을 함께 세워 가요",
     "createFailed": "교회를 세우지 못했어요. 잠시 후 다시 시도해 주세요",
     "dailyLimit": "오늘은 더 세울 수 없어요. 하루에 3곳까지 세울 수 있어요",
     "nameRequired": "교회 이름을 입력해 주세요",
@@ -191,11 +191,14 @@
         "verse": "너희는 세상의 빛이라",
         "ref": "마태복음 5:14"
       }
-    ]
+    ],
+    "meaning": "교회는 건물이 아니라 그리스도의 몸이에요. 두세 사람이 주의 이름으로 모인 곳에 주님이 함께하세요. 우리가 기도로 함께 세워 가는 것도 건물이 아니라 그 몸이에요.",
+    "meaningRef": "에베소서 4:12 · 마태복음 18:20",
+    "meaningVerse": "그리스도의 몸을 세우려 하심이라"
   },
   "location": {
     "title": "기도 불빛을 어디에 밝힐까요?",
-    "body": "지구본 위 내 불빛이 놓일 곳이에요. 약 10km 단위로 흐려 저장되고, 정확한 위치는 남지 않아요.",
+    "body": "이 땅 위에 내 불빛이 놓일 곳이에요. 약 10km 단위로 흐려 저장되고, 정확한 위치는 남지 않아요.",
     "useCurrent": "현재 위치 사용",
     "locating": "위치 확인 중",
     "pickOnMap": "지도에서 직접 고르기",

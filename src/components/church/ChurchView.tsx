@@ -101,6 +101,14 @@ export function ChurchView({ church, onChurchChanged, onClose }: ChurchViewProps
       </header>
 
       <div className="flex-1 overflow-y-auto px-6 pb-24">
+        {/* 교회를 찾거나 세울 때 — 교회는 건물이 아니라 그리스도의 몸 (마 18:20, 고전 12:27) */}
+        {mode !== 'mine' && (
+          <div className="mb-4 rounded-2xl border border-gold/10 bg-gold/5 p-4">
+            <p className="text-sm text-ivory/70">{t('meaning')}</p>
+            <p className="mt-3 text-sm font-medium text-gold-light">“{t('meaningVerse')}”</p>
+            <p className="mt-1 text-xs text-ivory/30">{t('meaningRef')}</p>
+          </div>
+        )}
         {mode === 'mine' && church && (
           <MineSection
             church={church}

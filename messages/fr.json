@@ -8,14 +8,14 @@
     "join": "Allumer avec ce nom",
     "title": "ON-GI — Prier Ensemble",
     "demoNames": ["Grâce", "Anne", "Sarah"],
-    "liveNow": "{count, plural, one {# personne prie sur le globe en ce moment} other {# personnes prient sur le globe en ce moment}}",
+    "liveNow": "{count, plural, one {# personne prie sur toute la terre en ce moment} other {# personnes prient sur toute la terre en ce moment}}",
     "liveRecent": "{count, plural, one {# prière des {days} derniers jours brille encore} other {# prières des {days} derniers jours brillent encore}}"
   },
   "prayer": {
     "start": "Prier Ensemble Maintenant",
     "stop": "Terminer la Priere {time}",
     "complete": "Vous avez prie pendant {duration}",
-    "completeMessage": "{count, plural, =0 {Votre lumière reste sur le globe aujourd’hui} one {Vous avez prié avec # personne à l’instant} other {Vous avez prié avec # personnes à l’instant}}",
+    "completeMessage": "{count, plural, =0 {Votre lumière demeure sur la terre aujourd’hui} one {Vous avez prié avec # personne à l’instant} other {Vous avez prié avec # personnes à l’instant}}",
     "amen": "Amen",
     "prayedAt": "A prie il y a {time}",
     "praying": "En priere",
@@ -23,7 +23,7 @@
     "soundOff": "Couper le son"
   },
   "tab": {
-    "home": "Globe de Priere",
+    "home": "Toute la terre",
     "history": "Historique",
     "settings": "Parametres"
   },
@@ -78,8 +78,8 @@
   },
   "meta": {
     "title": "ON-GI",
-    "description": "Voyez en ce moment les personnes qui prient dans le monde, comme des lumières sur un globe. Votre temps de prière aide à bâtir votre église.",
-    "inviteDescription": "Voyez en ce moment les personnes qui prient dans le monde, comme des lumières sur un globe. Rejoignez-nous avec ce lien et allumez votre lumière."
+    "description": "Voyez en ce moment les personnes qui prient sur toute la terre, comme des lumières. Votre temps de prière aide à bâtir votre église.",
+    "inviteDescription": "Voyez en ce moment les personnes qui prient sur toute la terre, comme des lumières. Rejoignez-nous avec ce lien et allumez votre lumière."
   },
   "easter": {
     "verse1": "Vous etes la lumiere du monde.\nUne ville situee sur une montagne ne peut etre cachee.",
@@ -96,14 +96,14 @@
     "verse2Ref": "— Philippiens 1:9-11"
   },
   "church": {
-    "title": "Mon église",
-    "settingsNone": "Vous n'avez pas encore d'église",
+    "title": "Notre église",
+    "settingsNone": "Vous ne servez pas encore dans une église",
     "settingsFind": "Trouver une église",
     "findTitle": "Trouver une église",
     "searchLabel": "Rechercher par nom",
     "nearby": "Les plus proches d'abord",
-    "setMine": "Rejoindre",
-    "mine": "Mon église",
+    "setMine": "Servir ici",
+    "mine": "Église où je sers",
     "empty": "Aucune église trouvée",
     "noneHint": "Vous ne trouvez pas votre église ?",
     "createLink": "En bâtir une nouvelle sur la carte",
@@ -112,7 +112,7 @@
     "nameLabel": "Nom de l'église",
     "descriptionLabel": "Courte présentation (facultatif)",
     "descriptionPlaceholder": "ex. Petite église du quartier",
-    "popupMine": "Mon église",
+    "popupMine": "Église où je sers",
     "similar": "Une église du même nom est proche : {name} ({distance})",
     "similarHint": "Si c'est la même église, rejoignez-la plutôt que d'en créer une autre",
     "joinSimilar": "Rejoindre cette église",
@@ -128,14 +128,14 @@
     "membersWeek": "Ont prié ensemble cette semaine",
     "members": "{count}",
     "warmth": "Chaleur des églises voisines",
-    "nudge": "Rejoignez votre église et cette prière aidera à la bâtir ensemble",
+    "nudge": "Ajoutez l’église où vous servez, et cette prière aidera à édifier ensemble le corps du Christ",
     "nudgeCta": "Trouver une église",
     "nudgeDismiss": "Fermer",
     "added": "{duration} ajoutées à {church}",
     "addedNoBatchim": "{duration} ajoutées à {church}",
     "neighbors": "La chaleur a aussi atteint {count} églises voisines",
     "noChurchNeighbors": "Cette prière a envoyé de la chaleur à {count} églises voisines",
-    "noChurchCta": "Rejoignez votre église pour la bâtir ensemble",
+    "noChurchCta": "Ajoutez l’église où vous servez et édifions ensemble le corps du Christ",
     "createFailed": "Impossible de bâtir l'église. Réessayez dans un instant",
     "dailyLimit": "Vous pouvez bâtir jusqu'à 3 églises par jour. Réessayez demain",
     "nameRequired": "Saisissez le nom de l'église",
@@ -191,11 +191,14 @@
         "verse": "Vous êtes la lumière du monde",
         "ref": "Matthieu 5:14"
       }
-    ]
+    ],
+    "meaning": "L’Église n’est pas un bâtiment, mais le corps du Christ. Là où deux ou trois sont réunis en son nom, le Seigneur est au milieu d’eux. Ce que nous bâtissons ensemble dans la prière n’est pas un bâtiment, mais ce corps.",
+    "meaningRef": "Éphésiens 4:12 · Matthieu 18:20",
+    "meaningVerse": "pour l’édification du corps du Christ"
   },
   "location": {
     "title": "Où votre lumière doit-elle briller ?",
-    "body": "C’est là que votre lumière apparaît sur le globe. Elle est floutée à environ 10 km et votre position exacte n’est jamais enregistrée.",
+    "body": "C’est là que votre lumière apparaît sur la terre. Elle est floutée à environ 10 km et votre position exacte n’est jamais enregistrée.",
     "useCurrent": "Utiliser ma position",
     "locating": "Recherche de la position",
     "pickOnMap": "Choisir sur la carte",

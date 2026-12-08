@@ -8,14 +8,14 @@
     "join": "Light up with this name",
     "title": "ON-GI — Pray Together",
     "demoNames": ["Grace", "Hannah", "Sarah"],
-    "liveNow": "{count, plural, one {# person is praying on the globe right now} other {# people are praying on the globe right now}}",
+    "liveNow": "{count, plural, one {# person is praying across the earth right now} other {# people are praying across the earth right now}}",
     "liveRecent": "{count, plural, one {# prayer from the last {days} days still glows} other {# prayers from the last {days} days still glow}}"
   },
   "prayer": {
     "start": "Pray Together Now",
     "stop": "Finish Prayer {time}",
     "complete": "You prayed for {duration}",
-    "completeMessage": "{count, plural, =0 {Your light stays on the globe today} one {You prayed together with # person just now} other {You prayed together with # people just now}}",
+    "completeMessage": "{count, plural, =0 {Your light remains on the earth today} one {You prayed together with # person just now} other {You prayed together with # people just now}}",
     "amen": "Amen",
     "prayedAt": "Prayed {time}",
     "praying": "Praying",
@@ -23,7 +23,7 @@
     "soundOff": "Turn sound off"
   },
   "tab": {
-    "home": "Prayer Globe",
+    "home": "All the Earth",
     "history": "History",
     "settings": "Settings"
   },
@@ -78,8 +78,8 @@
   },
   "meta": {
     "title": "ON-GI",
-    "description": "See people praying around the world right now as lights on a globe. Your prayer time helps build your church.",
-    "inviteDescription": "See people praying around the world right now as lights on a globe. Join through this invite link and add your light."
+    "description": "See people praying across all the earth right now as lights. Your prayer time helps build your church.",
+    "inviteDescription": "See people praying across all the earth right now as lights. Join through this invite link and add your light."
   },
   "easter": {
     "verse1": "You are the light of the world.\nA city set on a hill cannot be hidden.",
@@ -96,14 +96,14 @@
     "verse2Ref": "— Philippians 1:9-11"
   },
   "church": {
-    "title": "My Church",
-    "settingsNone": "You haven't joined a church yet",
+    "title": "Our Church",
+    "settingsNone": "You don't serve in a church here yet",
     "settingsFind": "Find a church",
     "findTitle": "Find a church",
     "searchLabel": "Search by church name",
     "nearby": "Nearest first",
-    "setMine": "Join",
-    "mine": "My church",
+    "setMine": "Serve here",
+    "mine": "Church I serve",
     "empty": "No churches found",
     "noneHint": "Can't find your church?",
     "createLink": "Build a new one on the map",
@@ -112,7 +112,7 @@
     "nameLabel": "Church name",
     "descriptionLabel": "Short intro (optional)",
     "descriptionPlaceholder": "e.g. A small church downtown",
-    "popupMine": "My church",
+    "popupMine": "Church I serve",
     "similar": "A church with the same name is nearby: {name} ({distance})",
     "similarHint": "If it's the same church, join it instead of building a new one",
     "joinSimilar": "Join this church",
@@ -128,14 +128,14 @@
     "membersWeek": "Prayed together this week",
     "members": "{count}",
     "warmth": "Warmth from neighbor churches",
-    "nudge": "Join your church and this prayer will help build it together",
+    "nudge": "Add the church you serve, and this prayer will help build up the body of Christ together",
     "nudgeCta": "Find a church",
     "nudgeDismiss": "Dismiss",
     "added": "{duration} added to {church}",
     "addedNoBatchim": "{duration} added to {church}",
     "neighbors": "Warmth also reached {count} neighbor churches",
     "noChurchNeighbors": "This prayer sent warmth to {count} neighbor churches",
-    "noChurchCta": "Join your church to build it together",
+    "noChurchCta": "Add the church you serve and build up the body of Christ together",
     "createFailed": "Couldn't build the church. Try again in a moment",
     "dailyLimit": "You can build up to 3 churches a day. Try again tomorrow",
     "nameRequired": "Enter a church name",
@@ -191,11 +191,14 @@
         "verse": "You are the light of the world",
         "ref": "Matthew 5:14"
       }
-    ]
+    ],
+    "meaning": "The church is not a building but the body of Christ. Where two or three gather in His name, the Lord is there with them. What we build together in prayer is not a building but that body.",
+    "meaningRef": "Ephesians 4:12 · Matthew 18:20",
+    "meaningVerse": "for building up the body of Christ"
   },
   "location": {
     "title": "Where should your light shine?",
-    "body": "This is where your light appears on the globe. It is blurred to about 10 km, and your exact location is never stored.",
+    "body": "This is where your light appears on the earth. It is blurred to about 10 km, and your exact location is never stored.",
     "useCurrent": "Use current location",
     "locating": "Finding location",
     "pickOnMap": "Choose on the map",

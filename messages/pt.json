@@ -8,14 +8,14 @@
     "join": "Acender com este nome",
     "title": "ON-GI — Orar Juntos",
     "demoNames": ["Graça", "Ana", "Sara"],
-    "liveNow": "{count, plural, one {# pessoa está orando no globo agora} other {# pessoas estão orando no globo agora}}",
+    "liveNow": "{count, plural, one {# pessoa está orando em toda a terra agora} other {# pessoas estão orando em toda a terra agora}}",
     "liveRecent": "{count, plural, one {# oração dos últimos {days} dias ainda brilha} other {# orações dos últimos {days} dias ainda brilham}}"
   },
   "prayer": {
     "start": "Orar Juntos Agora",
     "stop": "Encerrar Oracao {time}",
     "complete": "Voce orou por {duration}",
-    "completeMessage": "{count, plural, =0 {Hoje sua luz ficou no globo} one {Você orou junto com # pessoa agora} other {Você orou junto com # pessoas agora}}",
+    "completeMessage": "{count, plural, =0 {Hoje sua luz ficou sobre a terra} one {Você orou junto com # pessoa agora} other {Você orou junto com # pessoas agora}}",
     "amen": "Amem",
     "prayedAt": "Orou ha {time}",
     "praying": "Orando",
@@ -23,7 +23,7 @@
     "soundOff": "Desativar som"
   },
   "tab": {
-    "home": "Globo de Oracao",
+    "home": "Toda a terra",
     "history": "Historico",
     "settings": "Configuracoes"
   },
@@ -78,8 +78,8 @@
   },
   "meta": {
     "title": "ON-GI",
-    "description": "Veja agora pessoas orando pelo mundo como luzes em um globo. Seu tempo de oração ajuda a edificar sua igreja.",
-    "inviteDescription": "Veja agora pessoas orando pelo mundo como luzes em um globo. Entre por este link e acenda sua luz."
+    "description": "Veja agora pessoas orando em toda a terra como luzes. Seu tempo de oração ajuda a edificar sua igreja.",
+    "inviteDescription": "Veja agora pessoas orando em toda a terra como luzes. Entre por este link e acenda sua luz."
   },
   "easter": {
     "verse1": "Vos sois a luz do mundo.\nNao se pode esconder uma cidade edificada sobre um monte.",
@@ -96,14 +96,14 @@
     "verse2Ref": "— Filipenses 1:9-11"
   },
   "church": {
-    "title": "Minha igreja",
-    "settingsNone": "Você ainda não tem uma igreja",
+    "title": "Nossa igreja",
+    "settingsNone": "Você ainda não tem uma igreja onde serve",
     "settingsFind": "Encontrar igreja",
     "findTitle": "Encontrar igreja",
     "searchLabel": "Buscar pelo nome",
     "nearby": "Mais próximas primeiro",
-    "setMine": "Participar",
-    "mine": "Minha igreja",
+    "setMine": "Servir aqui",
+    "mine": "Igreja onde sirvo",
     "empty": "Nenhuma igreja encontrada",
     "noneHint": "Não encontrou sua igreja?",
     "createLink": "Erguer uma nova no mapa",
@@ -112,7 +112,7 @@
     "nameLabel": "Nome da igreja",
     "descriptionLabel": "Breve apresentação (opcional)",
     "descriptionPlaceholder": "ex.: Igreja do bairro",
-    "popupMine": "Minha igreja",
+    "popupMine": "Igreja onde sirvo",
     "similar": "Há uma igreja com o mesmo nome por perto: {name} ({distance})",
     "similarHint": "Se for a mesma igreja, participe dela em vez de criar outra",
     "joinSimilar": "Participar desta igreja",
@@ -128,14 +128,14 @@
     "membersWeek": "Oraram juntos esta semana",
     "members": "{count}",
     "warmth": "Calor das igrejas vizinhas",
-    "nudge": "Participe da sua igreja e esta oração ajudará a erguê-la juntos",
+    "nudge": "Adicione a igreja onde você serve, e esta oração ajudará a edificar juntos o corpo de Cristo",
     "nudgeCta": "Encontrar igreja",
     "nudgeDismiss": "Fechar",
     "added": "{duration} somados a {church}",
     "addedNoBatchim": "{duration} somados a {church}",
     "neighbors": "O calor também chegou a {count} igrejas vizinhas",
     "noChurchNeighbors": "Esta oração enviou calor a {count} igrejas vizinhas",
-    "noChurchCta": "Participe da sua igreja para erguê-la juntos",
+    "noChurchCta": "Adicione a igreja onde você serve e vamos edificar juntos o corpo de Cristo",
     "createFailed": "Não foi possível erguer a igreja. Tente novamente em instantes",
     "dailyLimit": "Você pode erguer até 3 igrejas por dia. Tente amanhã",
     "nameRequired": "Digite o nome da igreja",
@@ -191,11 +191,14 @@
         "verse": "Vós sois a luz do mundo",
         "ref": "Mateus 5:14"
       }
-    ]
+    ],
+    "meaning": "A igreja não é um prédio, mas o corpo de Cristo. Onde dois ou três se reúnem em seu nome, o Senhor está com eles. O que edificamos juntos em oração não é um prédio, mas esse corpo.",
+    "meaningRef": "Efésios 4:12 · Mateus 18:20",
+    "meaningVerse": "para a edificação do corpo de Cristo"
   },
   "location": {
     "title": "Onde sua luz deve brilhar?",
-    "body": "É aqui que sua luz aparece no globo. Ela é salva desfocada em cerca de 10 km, e sua localização exata nunca é guardada.",
+    "body": "É aqui que sua luz aparece na terra. Ela é salva desfocada em cerca de 10 km, e sua localização exata nunca é guardada.",
     "useCurrent": "Usar localização atual",
     "locating": "Buscando localização",
     "pickOnMap": "Escolher no mapa",
