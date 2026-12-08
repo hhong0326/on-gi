@@ -5,6 +5,7 @@ import Image from 'next/image';
 import {useTranslations} from 'next-intl';
 import { CaretRight } from '@phosphor-icons/react';
 import { churchArtSrc, type MyChurch } from '@/lib/church';
+import { readPrayerLocation } from '@/lib/prayer-location';
 import { createClient } from '@/lib/supabase/client';
 import { LanguageSelector } from '@/components/ui/LanguageSelector';
 
@@ -13,10 +14,11 @@ interface SettingsViewProps {
   church: MyChurch | null;
   onOpenChurch: () => void;
   onNicknameSaved: (nickname: string) => void;
+  onChangePrayerLocation: () => void;
   onClose: () => void;
 }
 
-export function SettingsView({ nickname, church, onOpenChurch, onNicknameSaved, onClose }: SettingsViewProps) {
+export function SettingsView({ nickname, church, onOpenChurch, onNicknameSaved, onChangePrayerLocation, onClose }: SettingsViewProps) {
   const t = useTranslations('settings');
   const tch = useTranslations('church');
   const levelNames = (tch.raw('levels') as { name: string }[]).map((l) => l.name);
@@ -25,6 +27,11 @@ export function SettingsView({ nickname, church, onOpenChurch, onNicknameSaved, 
   const [newNickname, setNewNickname] = useState('');
   const [nicknameSaving, setNicknameSaving] = useState(false);
   const [copied, setCopied] = useState(false);
+  // 위치 시트가 닫히면 부모가 다시 그려 새 값을 읽는다
+  const prayerLocation = readPrayerLocation();
+  const prayerLocationLabel = !prayerLocation
+    ? t('prayerLocationUnset')
+    : prayerLocation.mode === 'gps' ? t('prayerLocationGps') : t('prayerLocationManual');
 
   const handleNicknameUpdate = async () => {
     const trimmed = newNickname.trim();
@@ -135,7 +142,16 @@ export function SettingsView({ nickname, church, onOpenChurch, onNicknameSaved, 
 
         {/* Privacy notice */}
         <div className="mb-4 rounded-2xl border border-gold/10 bg-gold/5 p-4">
-          <p className="mb-1 text-xs font-semibold text-gold">{t('privacy')}</p>
+          <p className="mb-3 text-xs font-semibold text-gold">{t('privacy')}</p>
+          <div className="mb-3 flex items-center justify-between">
+            <div className="flex flex-col">
+              <span className="text-sm text-ivory/70">{t('prayerLocation')}</span>
+              <span className="text-xs text-ivory/45">{prayerLocationLabel}</span>
+            </div>
+            <button onClick={onChangePrayerLocation} className="rounded-full bg-gold/10 px-3 py-2 text-xs text-ivory/70 transition-colors duration-300 ease-weighted hover:bg-gold/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 active:scale-[0.98]">
+              {t('prayerLocationChange')}
+            </button>
+          </div>
           <p className="text-xs text-ivory/45">
             {t('privacyNotice')}
           </p>

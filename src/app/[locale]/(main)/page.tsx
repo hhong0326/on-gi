@@ -10,6 +10,8 @@ import { usePrayerNeighbors } from '@/hooks/usePrayerNeighbors';
 import { useMyChurch } from '@/hooks/useMyChurch';
 import { appConfig } from '@/lib/app-config';
 import { getPrayerAudio } from '@/lib/audio';
+import { requestPosition } from '@/lib/bridge';
+import { readPrayerLocation } from '@/lib/prayer-location';
 import { LogoPulse } from '@/components/ui/LogoPulse';
 import { PrayerOverlay } from '@/components/ui/PrayerOverlay';
 import { TabBar } from '@/components/ui/TabBar';
@@ -18,6 +20,7 @@ import { PrayerCompleteModal } from '@/components/ui/PrayerCompleteModal';
 import { SettingsView } from '@/components/ui/SettingsView';
 import { EasterEggModal } from '@/components/ui/EasterEggModal';
 import { ChurchView } from '@/components/church/ChurchView';
+import { PrayerLocationSheet } from '@/components/ui/PrayerLocationSheet';
 
 // 내 교회가 없는 사람에게 기도 시작 시 안내는 하루 한 번만 (기기 로컬 기록)
 const CHURCH_NUDGE_KEY = 'ongi-church-nudge-date';
@@ -46,6 +49,9 @@ export default function MainPage() {
   const [showHistory, setShowHistory] = useState(false);
   const [completedDuration, setCompletedDuration] = useState<number | null>(null);
   const [completedPrayerId, setCompletedPrayerId] = useState<string | null>(null);
+  const [completedTogether, setCompletedTogether] = useState(0);
+  // 기도 위치 고르기 시트 — 'start'는 고른 뒤 바로 기도 시작, 'settings'는 저장만 (0019)
+  const [locationSheet, setLocationSheet] = useState<{ purpose: 'start' | 'settings'; step: 'intro' | 'map' } | null>(null);
   const [showChurch, setShowChurch] = useState(false);
   const [showChurchNudge, setShowChurchNudge] = useState(false);
   const [showEasterEgg, setShowEasterEgg] = useState(false);
@@ -73,25 +79,61 @@ export default function MainPage() {
       getPrayerAudio().stop();
       // Capture elapsed before state resets
       const elapsed = state.elapsedSeconds;
+      // 마치는 순간 함께 기도하던 다른 사람 수 (완료 문구용)
+      const together = state.points.filter((p) => p.isActive && !p.isUser).length;
       setShowChurchNudge(false);
       const endedPrayerId = await state.handleTogglePrayer();
       if (elapsed > 0) {
         setCompletedPrayerId(endedPrayerId);
+        setCompletedTogether(together);
         setCompletedDuration(elapsed);
       }
       refreshChurch();
       return;
     }
-    // 사용자 제스처 콜스택 안에서(await 이전) 재생해야 iOS 자동재생 정책을 통과한다
-    // features.audio 플래그(app_config)로 배포 없이 켜고 끌 수 있다
+    // 기도 위치: 처음이면 안내 시트, 현재 위치를 못 가져오면 지도 고르기로 (서울로 대신하지 않는다)
+    const saved = readPrayerLocation();
+    if (!saved) {
+      setLocationSheet({ purpose: 'start', step: 'intro' });
+      return;
+    }
+    if (saved.mode === 'manual') {
+      await startPrayerAt({ lat: saved.lat, lng: saved.lng });
+      return;
+    }
+    // 위치를 기다리는 동안 iOS 제스처 허용이 끝날 수 있어 음악은 먼저 튼다
+    startAudio();
+    const pos = await requestPosition();
+    if (!pos) {
+      getPrayerAudio().stop();
+      setLocationSheet({ purpose: 'start', step: 'map' });
+      return;
+    }
+    await startPrayerAt(pos, true);
+  };
+
+  // 사용자 제스처 콜스택 안에서(await 이전) 재생해야 iOS 자동재생 정책을 통과한다
+  // features.audio 플래그(app_config)로 배포 없이 켜고 끌 수 있다
+  const startAudio = () => {
     if (appConfig.features.audio) getPrayerAudio().play();
+  };
+
+  const startPrayerAt = async (pos: { lat: number; lng: number }, audioStarted = false) => {
+    if (!audioStarted) startAudio();
     if (churchLoaded && !myChurch && takeDailyChurchNudge()) setShowChurchNudge(true);
-    await state.handleTogglePrayer();
+    await state.handleTogglePrayer(pos);
+  };
+
+  const handleLocationChosen = (pos: { lat: number; lng: number }) => {
+    const purpose = locationSheet?.purpose;
+    setLocationSheet(null);
+    if (purpose === 'start') startPrayerAt(pos);
   };
 
   const closeCompleteModal = useCallback(() => {
     setCompletedDuration(null);
     setCompletedPrayerId(null);
+    setCompletedTogether(0);
   }, []);
 
   const openChurch = () => {
@@ -163,6 +205,7 @@ export default function MainPage() {
           church={myChurch}
           onOpenChurch={() => setShowChurch(true)}
           onNicknameSaved={state.setNickname}
+          onChangePrayerLocation={() => setLocationSheet({ purpose: 'settings', step: 'intro' })}
           onClose={() => setShowSettings(false)}
         />
       )}
@@ -187,11 +230,21 @@ export default function MainPage() {
         <PrayerCompleteModal
           durationSeconds={completedDuration}
           prayerId={completedPrayerId}
+          togetherCount={completedTogether}
           onClose={closeCompleteModal}
           onFindChurch={() => {
             closeCompleteModal();
             openChurch();
           }}
+        />
+      )}
+
+      {locationSheet && (
+        <PrayerLocationSheet
+          key={`${locationSheet.purpose}-${locationSheet.step}`}
+          initialStep={locationSheet.step}
+          onChoose={handleLocationChosen}
+          onClose={() => setLocationSheet(null)}
         />
       )}
 

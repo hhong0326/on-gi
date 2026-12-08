@@ -5,15 +5,17 @@
     "verse": "es la luz del mundo",
     "verseBatchim": "es la luz del mundo",
     "verseRef": "-Mateo 5:14",
-    "join": "Unirse",
+    "join": "Encender con este nombre",
     "title": "ON-GI — Orar Juntos",
-    "demoNames": ["Gracia", "Ana", "Sara"]
+    "demoNames": ["Gracia", "Ana", "Sara"],
+    "liveNow": "{count, plural, one {# persona está orando en el globo ahora} other {# personas están orando en el globo ahora}}",
+    "liveRecent": "{count, plural, one {# oración de los últimos {days} días sigue brillando} other {# oraciones de los últimos {days} días siguen brillando}}"
   },
   "prayer": {
     "start": "Orar Juntos Ahora",
     "stop": "Terminar Oracion {time}",
     "complete": "Oraste durante {duration}",
-    "completeMessage": "Tu oracion ilumina el mundo",
+    "completeMessage": "{count, plural, =0 {Hoy tu luz queda en el globo} one {Oraste junto a # persona ahora mismo} other {Oraste junto a # personas ahora mismo}}",
     "amen": "Amen",
     "prayedAt": "Oro hace {time}",
     "praying": "Orando",
@@ -56,7 +58,12 @@
     "inviteCopied": "Copiado",
     "inviteCopy": "Copiar",
     "privacy": "Privacidad",
-    "privacyNotice": "La ubicacion se aproxima a una cuadricula de ~10km. No se recopila la ubicacion exacta."
+    "privacyNotice": "La ubicacion se aproxima a una cuadricula de ~10km. No se recopila la ubicacion exacta.",
+    "prayerLocation": "Lugar de oración",
+    "prayerLocationGps": "Ubicación actual",
+    "prayerLocationManual": "Un lugar elegido",
+    "prayerLocationUnset": "Elegir al orar",
+    "prayerLocationChange": "Cambiar"
   },
   "time": {
     "justNow": "Ahora mismo",
@@ -71,8 +78,8 @@
   },
   "meta": {
     "title": "ON-GI",
-    "description": "Tu eres la luz del mundo. Iluminemos la oscuridad con la calidez de la oracion.",
-    "inviteDescription": "Tu eres la luz del mundo. Unete a nosotros en oracion a traves de este enlace de invitacion."
+    "description": "Mira a personas orando en todo el mundo ahora mismo como luces sobre un globo. Tu tiempo de oración ayuda a edificar tu iglesia.",
+    "inviteDescription": "Mira a personas orando en todo el mundo ahora mismo como luces sobre un globo. Únete con este enlace y enciende tu luz."
   },
   "easter": {
     "verse1": "Vosotros sois la luz del mundo.\nUna ciudad asentada sobre un monte no se puede esconder.",
@@ -185,5 +192,18 @@
         "ref": "Mateo 5:14"
       }
     ]
+  },
+  "location": {
+    "title": "¿Dónde quieres que brille tu luz?",
+    "body": "Aquí aparecerá tu luz en el globo. Se guarda difuminada a unos 10 km y nunca tu ubicación exacta.",
+    "useCurrent": "Usar ubicación actual",
+    "locating": "Buscando ubicación",
+    "pickOnMap": "Elegir en el mapa",
+    "denied": "No pudimos obtener tu ubicación. Elige en el mapa un lugar desde donde orar.",
+    "mapHint": "Mueve el mapa para poner el pin donde oras. Basta con una zona aproximada.",
+    "privacy": "Se guarda difuminada a unos 10 km.",
+    "confirm": "Orar desde aquí",
+    "back": "Atrás",
+    "close": "Cerrar"
   }
 }

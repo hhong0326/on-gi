@@ -4,10 +4,21 @@ import { useEffect, useRef, useState, useCallback, useSyncExternalStore } from '
 import { useRouter } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
 import { createClient } from '@/lib/supabase/client'
 import { ensureAnonymousSession } from '@/lib/supabase/anonymous-auth'
 import { LanguageSelector } from '@/components/ui/LanguageSelector'
 import { hasBatchim } from '@/lib/format'
+import { appConfig, loadAppConfig } from '@/lib/app-config'
+import type { PrayerPoint } from '@/types/prayer'
+import { feedRowToPoint } from '@/types/prayer'
+
+// 이름을 받기 전에 이 앱이 무엇인지 보여 준다 — 실제 지구본과 실시간 불빛을 흐리게 깐다 (0019)
+const MapboxView = dynamic(
+  () => import('@/components/mapbox/MapboxView').then((m) => m.MapboxView),
+  { ssr: false }
+)
+const HAS_MAP = !!process.env.NEXT_PUBLIC_MAPBOX_TOKEN
 
 // 닉네임 빈칸 타이핑 데모 — 입력란임을 안내 문구 없이 시각적으로 알려준다
 const DEMO_START_MS = 600
@@ -116,6 +127,7 @@ export default function OnboardingPage() {
   const [nickname, setNickname] = useState('')
   const [loading, setLoading] = useState(false)
   const [authReady, setAuthReady] = useState(false)
+  const [previewPoints, setPreviewPoints] = useState<PrayerPoint[]>([])
   const router = useRouter()
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -187,6 +199,13 @@ export default function OnboardingPage() {
       }
 
       setAuthReady(true)
+
+      // 미리보기 피드 — 실패해도 온보딩은 그대로
+      const [, { data: feed }] = await Promise.all([
+        loadAppConfig(supabase),
+        supabase.rpc('get_prayer_feed'),
+      ])
+      if (feed && feed.length > 0) setPreviewPoints([...feed].reverse().map(feedRowToPoint))
     }
     init()
   }, [router])
@@ -215,16 +234,35 @@ export default function OnboardingPage() {
   }, [nickname, loading, authReady, router])
 
   const isValid = nickname.trim().length >= 1
+  const activeNow = previewPoints.filter((p) => p.isActive).length
+  const recentCount = previewPoints.length
 
   return (
     <div className="relative min-h-dvh flex flex-col items-center justify-center bg-night px-6">
-      <Starfield />
+      {HAS_MAP ? (
+        <>
+          <div className="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+            <MapboxView points={previewPoints} hideLabels />
+          </div>
+          <div className="pointer-events-none fixed inset-0 z-0 bg-night/60" aria-hidden="true" />
+        </>
+      ) : (
+        <Starfield />
+      )}
 
       <div className="relative z-10 flex flex-col items-center text-center w-full max-w-sm">
         {/* Logo */}
         <div className="mb-10 drop-shadow-glow">
           <Image src="/logo-en-lg.svg" alt="ON-GI" width={113} height={40} priority />
         </div>
+
+        {/* 지금 지구본 위의 기도 — 0명이면 최근 기록으로 */}
+        <p className={`mb-4 flex items-center gap-2 text-sm text-gold-light transition-opacity duration-300 ease-weighted ${recentCount > 0 ? 'opacity-100' : 'opacity-0'}`}>
+          <span className="h-2 w-2 animate-pulse rounded-full bg-gold drop-shadow-glow" aria-hidden="true" />
+          {activeNow > 0
+            ? t('liveNow', { count: activeNow })
+            : t('liveRecent', { count: recentCount, days: appConfig.decay.days })}
+        </p>
 
         {/* Description */}
         <p className="text-base text-ivory/70 mb-12">

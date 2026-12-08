@@ -5,15 +5,17 @@
     "verse": "est la lumiere du monde",
     "verseBatchim": "est la lumiere du monde",
     "verseRef": "-Matthieu 5:14",
-    "join": "Rejoindre",
+    "join": "Allumer avec ce nom",
     "title": "ON-GI — Prier Ensemble",
-    "demoNames": ["Grâce", "Anne", "Sarah"]
+    "demoNames": ["Grâce", "Anne", "Sarah"],
+    "liveNow": "{count, plural, one {# personne prie sur le globe en ce moment} other {# personnes prient sur le globe en ce moment}}",
+    "liveRecent": "{count, plural, one {# prière des {days} derniers jours brille encore} other {# prières des {days} derniers jours brillent encore}}"
   },
   "prayer": {
     "start": "Prier Ensemble Maintenant",
     "stop": "Terminer la Priere {time}",
     "complete": "Vous avez prie pendant {duration}",
-    "completeMessage": "Votre priere eclaire le monde",
+    "completeMessage": "{count, plural, =0 {Votre lumière reste sur le globe aujourd’hui} one {Vous avez prié avec # personne à l’instant} other {Vous avez prié avec # personnes à l’instant}}",
     "amen": "Amen",
     "prayedAt": "A prie il y a {time}",
     "praying": "En priere",
@@ -56,7 +58,12 @@
     "inviteCopied": "Copie",
     "inviteCopy": "Copier",
     "privacy": "Confidentialite",
-    "privacyNotice": "La localisation est approximee a une grille de ~10km. La position exacte n'est pas collectee."
+    "privacyNotice": "La localisation est approximee a une grille de ~10km. La position exacte n'est pas collectee.",
+    "prayerLocation": "Lieu de prière",
+    "prayerLocationGps": "Position actuelle",
+    "prayerLocationManual": "Un lieu choisi",
+    "prayerLocationUnset": "Choisir en priant",
+    "prayerLocationChange": "Modifier"
   },
   "time": {
     "justNow": "A l'instant",
@@ -71,8 +78,8 @@
   },
   "meta": {
     "title": "ON-GI",
-    "description": "Vous etes la lumiere du monde. Eclairons les tenebres par la chaleur de la priere.",
-    "inviteDescription": "Vous etes la lumiere du monde. Rejoignez-nous en priere via ce lien d'invitation."
+    "description": "Voyez en ce moment les personnes qui prient dans le monde, comme des lumières sur un globe. Votre temps de prière aide à bâtir votre église.",
+    "inviteDescription": "Voyez en ce moment les personnes qui prient dans le monde, comme des lumières sur un globe. Rejoignez-nous avec ce lien et allumez votre lumière."
   },
   "easter": {
     "verse1": "Vous etes la lumiere du monde.\nUne ville situee sur une montagne ne peut etre cachee.",
@@ -185,5 +192,18 @@
         "ref": "Matthieu 5:14"
       }
     ]
+  },
+  "location": {
+    "title": "Où votre lumière doit-elle briller ?",
+    "body": "C’est là que votre lumière apparaît sur le globe. Elle est floutée à environ 10 km et votre position exacte n’est jamais enregistrée.",
+    "useCurrent": "Utiliser ma position",
+    "locating": "Recherche de la position",
+    "pickOnMap": "Choisir sur la carte",
+    "denied": "Impossible d’obtenir votre position. Choisissez sur la carte un lieu d’où prier.",
+    "mapHint": "Déplacez la carte pour placer l’épingle là où vous priez. Une zone approximative suffit.",
+    "privacy": "Enregistré flouté à environ 10 km.",
+    "confirm": "Prier d’ici",
+    "back": "Retour",
+    "close": "Fermer"
   }
 }

@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { loadAppConfig } from '@/lib/app-config';
 import { createClient } from '@/lib/supabase/client';
-import { getCurrentPosition } from '@/lib/bridge';
 import type { PrayerFeedRow, PrayerPoint } from '@/types/prayer';
 import { feedRowToPoint, hashJitter, isWithinActiveWindow } from '@/types/prayer';
 
@@ -318,8 +317,9 @@ export function usePrayerState(defaultTab: ViewTab = 'home') {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isPraying]);
 
-  // 기도를 마치면 그 기도의 id를 돌려준다 (기도 완료 모달에서 교회 기여 조회용)
-  const handleTogglePrayer = useCallback(async (): Promise<string | null> => {
+  // 기도를 마치면 그 기도의 id를 돌려준다 (기도 완료 모달에서 교회 기여 조회용).
+  // 시작할 때는 기도 위치를 받는다 — 위치 고르기·권한은 화면이 먼저 처리한다 (0019)
+  const handleTogglePrayer = useCallback(async (position?: { lat: number; lng: number }): Promise<string | null> => {
     if (isPraying) {
       // Stop praying — 이번 기도 시간만 보내고 같은 날 누적은 서버가 더한다
       setIsPraying(false);
@@ -342,8 +342,9 @@ export function usePrayerState(defaultTab: ViewTab = 'home') {
       return null;
     } else {
       // Start praying — upsert today's row
+      if (!position) return null;
       setIsPraying(true);
-      const rawPos = await getCurrentPosition();
+      const rawPos = position;
       setUserPosition(rawPos);
       const pos = fuzzyPosition(rawPos);
       if (!userIdRef.current) return null;

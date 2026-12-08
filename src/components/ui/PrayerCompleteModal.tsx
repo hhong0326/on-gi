@@ -10,6 +10,8 @@ import { createClient } from '@/lib/supabase/client';
 interface PrayerCompleteModalProps {
   durationSeconds: number;
   prayerId: string | null;
+  /** 기도를 마칠 때 함께 기도하던 다른 사람 수 */
+  togetherCount: number;
   onClose: () => void;
   onFindChurch: () => void;
 }
@@ -18,7 +20,7 @@ interface PrayerCompleteModalProps {
 const AUTO_CLOSE_MS = 3000;
 const AUTO_CLOSE_WITH_CHURCH_MS = 5000;
 
-export function PrayerCompleteModal({ durationSeconds, prayerId, onClose, onFindChurch }: PrayerCompleteModalProps) {
+export function PrayerCompleteModal({ durationSeconds, prayerId, togetherCount, onClose, onFindChurch }: PrayerCompleteModalProps) {
   const t = useTranslations('prayer');
   const th = useTranslations('history');
   const tch = useTranslations('church');
@@ -56,7 +58,7 @@ export function PrayerCompleteModal({ durationSeconds, prayerId, onClose, onFind
           {t('complete', {duration})}
         </p>
         <p className="mt-2 text-sm text-ivory/45">
-          {t('completeMessage')}
+          {t('completeMessage', { count: togetherCount })}
         </p>
 
         {church && (

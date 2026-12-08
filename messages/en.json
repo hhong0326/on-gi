@@ -5,15 +5,17 @@
     "verse": "is the light of the world",
     "verseBatchim": "is the light of the world",
     "verseRef": "-Matthew 5:14",
-    "join": "Join",
+    "join": "Light up with this name",
     "title": "ON-GI — Pray Together",
-    "demoNames": ["Grace", "Hannah", "Sarah"]
+    "demoNames": ["Grace", "Hannah", "Sarah"],
+    "liveNow": "{count, plural, one {# person is praying on the globe right now} other {# people are praying on the globe right now}}",
+    "liveRecent": "{count, plural, one {# prayer from the last {days} days still glows} other {# prayers from the last {days} days still glow}}"
   },
   "prayer": {
     "start": "Pray Together Now",
     "stop": "Finish Prayer {time}",
     "complete": "You prayed for {duration}",
-    "completeMessage": "Your prayer lights up the world",
+    "completeMessage": "{count, plural, =0 {Your light stays on the globe today} one {You prayed together with # person just now} other {You prayed together with # people just now}}",
     "amen": "Amen",
     "prayedAt": "Prayed {time}",
     "praying": "Praying",
@@ -56,7 +58,12 @@
     "inviteCopied": "Copied",
     "inviteCopy": "Copy",
     "privacy": "Privacy",
-    "privacyNotice": "Location data is approximated to ~10km grid. Exact location is not collected."
+    "privacyNotice": "Location data is approximated to ~10km grid. Exact location is not collected.",
+    "prayerLocation": "Prayer location",
+    "prayerLocationGps": "Current location",
+    "prayerLocationManual": "A place you chose",
+    "prayerLocationUnset": "Choose when praying",
+    "prayerLocationChange": "Change"
   },
   "time": {
     "justNow": "Just now",
@@ -71,8 +78,8 @@
   },
   "meta": {
     "title": "ON-GI",
-    "description": "You are the light of the world. Let's brighten the darkness with the warmth of prayer.",
-    "inviteDescription": "You are the light of the world. Join us in prayer through this invite link."
+    "description": "See people praying around the world right now as lights on a globe. Your prayer time helps build your church.",
+    "inviteDescription": "See people praying around the world right now as lights on a globe. Join through this invite link and add your light."
   },
   "easter": {
     "verse1": "You are the light of the world.\nA city set on a hill cannot be hidden.",
@@ -185,5 +192,18 @@
         "ref": "Matthew 5:14"
       }
     ]
+  },
+  "location": {
+    "title": "Where should your light shine?",
+    "body": "This is where your light appears on the globe. It is blurred to about 10 km, and your exact location is never stored.",
+    "useCurrent": "Use current location",
+    "locating": "Finding location",
+    "pickOnMap": "Choose on the map",
+    "denied": "We couldn't get your current location. Choose a place on the map to pray from.",
+    "mapHint": "Move the map to place the pin where you pray. A rough area is enough.",
+    "privacy": "Stored blurred to about 10 km.",
+    "confirm": "Pray from here",
+    "back": "Back",
+    "close": "Close"
   }
 }

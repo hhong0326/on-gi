@@ -5,15 +5,17 @@
     "verse": "는 세상의 빛이라",
     "verseBatchim": "은 세상의 빛이라",
     "verseRef": "-마태복음 5:14",
-    "join": "함께하기",
+    "join": "이 이름으로 불 밝히기",
     "title": "ON-GI",
-    "demoNames": ["은혜", "한나", "사라"]
+    "demoNames": ["은혜", "한나", "사라"],
+    "liveNow": "지금 {count}명이 지구본 위에서 기도하고 있어요",
+    "liveRecent": "최근 {days}일 동안 {count}번의 기도가 불빛으로 남아 있어요"
   },
   "prayer": {
     "start": "지금 함께 기도하기",
     "stop": "기도 마치기 {time}",
     "complete": "{duration}간 기도했습니다",
-    "completeMessage": "당신의 기도가 세상을 밝힙니다",
+    "completeMessage": "{count, plural, =0 {오늘 당신의 불빛이 지구본에 남았어요} other {지금 #명과 함께 기도했어요}}",
     "amen": "아멘",
     "prayedAt": "{time}에 기도",
     "praying": "기도 중",
@@ -41,15 +43,7 @@
     "hours": "시간",
     "am": "오전",
     "pm": "오후",
-    "weekdays": [
-      "일",
-      "월",
-      "화",
-      "수",
-      "목",
-      "금",
-      "토"
-    ]
+    "weekdays": ["일", "월", "화", "수", "목", "금", "토"]
   },
   "settings": {
     "title": "앱 설정",
@@ -64,7 +58,12 @@
     "inviteCopied": "복사됨",
     "inviteCopy": "복사하기",
     "privacy": "프라이버시",
-    "privacyNotice": "위치 정보는 약 10km 단위로 대략화되어 저장됩니다. 정확한 위치는 수집하지 않습니다."
+    "privacyNotice": "위치 정보는 약 10km 단위로 대략화되어 저장됩니다. 정확한 위치는 수집하지 않습니다.",
+    "prayerLocation": "기도 위치",
+    "prayerLocationGps": "현재 위치",
+    "prayerLocationManual": "직접 고른 곳",
+    "prayerLocationUnset": "기도할 때 고르기",
+    "prayerLocationChange": "바꾸기"
   },
   "time": {
     "justNow": "방금 전",
@@ -79,8 +78,8 @@
   },
   "meta": {
     "title": "ON-GI",
-    "description": "세상의 빛인 당신, 기도의 온기로 함께 어둠을 밝혀요.",
-    "inviteDescription": "세상의 빛인 당신, 기도의 온기로 함께 어둠을 밝혀요. 초대 링크를 통해 함께 기도에 참여하세요."
+    "description": "지금 세계에서 기도하는 사람들이 지구본 위 불빛으로 보여요. 내 기도 시간은 우리 교회를 세워요.",
+    "inviteDescription": "지금 세계에서 기도하는 사람들이 지구본 위 불빛으로 보여요. 초대 링크로 함께 불을 밝혀요."
   },
   "easter": {
     "verse1": "너희는 세상의 빛이라\n산 위에 있는 동네가 숨겨지지 못할 것이요",
@@ -193,5 +192,18 @@
         "ref": "마태복음 5:14"
       }
     ]
+  },
+  "location": {
+    "title": "기도 불빛을 어디에 밝힐까요?",
+    "body": "지구본 위 내 불빛이 놓일 곳이에요. 약 10km 단위로 흐려 저장되고, 정확한 위치는 남지 않아요.",
+    "useCurrent": "현재 위치 사용",
+    "locating": "위치 확인 중",
+    "pickOnMap": "지도에서 직접 고르기",
+    "denied": "현재 위치를 가져오지 못했어요. 지도에서 기도할 곳을 골라 주세요.",
+    "mapHint": "지도를 움직여 핀을 기도할 곳에 맞춰 주세요. 대략적인 지역이면 충분해요.",
+    "privacy": "약 10km 단위로 흐려 저장돼요.",
+    "confirm": "이곳에서 기도하기",
+    "back": "뒤로",
+    "close": "닫기"
   }
 }

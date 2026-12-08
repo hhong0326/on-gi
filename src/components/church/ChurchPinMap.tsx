@@ -12,10 +12,12 @@ interface ChurchPinMapProps {
   center: { lat: number; lng: number };
   // 지도 중앙(핀 위치) 좌표를 부모가 제출 시점에 읽는다 — 이동 중 React 상태 갱신 없음
   centerRef: React.RefObject<{ lat: number; lng: number } | null>;
+  /** 처음 확대 정도 (교회 세우기 14, 기도 위치 고르기는 더 넓게) */
+  zoom?: number;
 }
 
 // 교회 세우기용 작은 지도. 핀은 화면 중앙에 고정되고 지도를 움직여 위치를 맞춘다
-export function ChurchPinMap({ center, centerRef }: ChurchPinMapProps) {
+export function ChurchPinMap({ center, centerRef, zoom = 14 }: ChurchPinMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -26,7 +28,7 @@ export function ChurchPinMap({ center, centerRef }: ChurchPinMapProps) {
       container: containerRef.current,
       style: 'mapbox://styles/mapbox/dark-v11',
       center: [center.lng, center.lat],
-      zoom: 14,
+      zoom,
       attributionControl: false,
     });
     centerRef.current = center;
