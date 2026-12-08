@@ -1,7 +1,7 @@
 {
   "onboarding": {
-    "tagline1": "Voce e a luz do mundo,",
-    "tagline2": "Vamos iluminar a escuridao com o calor da oracao",
+    "tagline1": "Enquanto você ora, sua luz brilha sobre a terra,",
+    "tagline2": "e esse tempo edifica a igreja onde você serve",
     "verse": "e a luz do mundo",
     "verseBatchim": "e a luz do mundo",
     "verseRef": "-Mateus 5:14",
@@ -9,7 +9,10 @@
     "title": "ON-GI — Orar Juntos",
     "demoNames": ["Graça", "Ana", "Sara"],
     "liveNow": "{count, plural, one {# pessoa está orando em toda a terra agora} other {# pessoas estão orando em toda a terra agora}}",
-    "liveRecent": "{count, plural, one {# oração dos últimos {days} dias ainda brilha} other {# orações dos últimos {days} dias ainda brilham}}"
+    "liveRecent": "{count, plural, one {# oração dos últimos {days} dias ainda brilha} other {# orações dos últimos {days} dias ainda brilham}}",
+    "liveQuiet": "Agora mesmo luzes de oração estão se acendendo em toda a terra",
+    "invitedBy": "{church} convidou você para orar junto",
+    "invitedLit": "{count, plural, one {# pessoa acendeu uma luz nas últimas 24 horas} other {# pessoas acenderam uma luz nas últimas 24 horas}}"
   },
   "prayer": {
     "start": "Orar Juntos Agora",
@@ -20,7 +23,8 @@
     "prayedAt": "Orou ha {time}",
     "praying": "Orando",
     "soundOn": "Ativar som",
-    "soundOff": "Desativar som"
+    "soundOff": "Desativar som",
+    "weekDays": "{count, plural, =1 {Sua primeira oração da semana} other {# dias de oração nesta semana}}"
   },
   "tab": {
     "home": "Toda a terra",
@@ -79,7 +83,8 @@
   "meta": {
     "title": "ON-GI",
     "description": "Veja agora pessoas orando em toda a terra como luzes. Seu tempo de oração ajuda a edificar sua igreja.",
-    "inviteDescription": "Veja agora pessoas orando em toda a terra como luzes. Entre por este link e acenda sua luz."
+    "inviteDescription": "Veja agora pessoas orando em toda a terra como luzes. Entre por este link e acenda sua luz.",
+    "churchInviteDescription": "Você foi convidado a orar junto. Veja agora pessoas orando em toda a terra como luzes."
   },
   "easter": {
     "verse1": "Vos sois a luz do mundo.\nNao se pode esconder uma cidade edificada sobre um monte.",
@@ -194,11 +199,22 @@
     ],
     "meaning": "A igreja não é um prédio, mas o corpo de Cristo. Onde dois ou três se reúnem em seu nome, o Senhor está com eles. O que edificamos juntos em oração não é um prédio, mas esse corpo.",
     "meaningRef": "Efésios 4:12 · Mateus 18:20",
-    "meaningVerse": "para a edificação do corpo de Cristo"
+    "meaningVerse": "para a edificação do corpo de Cristo",
+    "inviteTitle": "{church} convidou você para orar junto",
+    "inviteLit": "{count, plural, one {# pessoa acendeu uma luz nas últimas 24 horas} other {# pessoas acenderam uma luz nas últimas 24 horas}}",
+    "inviteSwitch": "Igreja onde você serve agora: {church} · Se mudar, suas próximas orações irão para a nova igreja",
+    "inviteLater": "Depois",
+    "inviteHint": "Compartilhe este link no grupo da sua célula e outros entram nesta igreja na hora",
+    "inviteCopy": "Copiar link de convite",
+    "inviteCopied": "Copiado",
+    "inviteNoChurchTitle": "Adicione uma igreja para ter um link de convite",
+    "inviteNoChurchBody": "Adicione a igreja onde você serve e o link dela vai chamar outros para orar com você. Um grupo pequeno também pode ser uma igreja.",
+    "inviteNoChurchFind": "Encontrar ou fundar uma igreja",
+    "inviteAppOnly": "Copiar só o link do app"
   },
   "location": {
     "title": "Onde sua luz deve brilhar?",
-    "body": "É aqui que sua luz aparece na terra. Ela é salva desfocada em cerca de 10 km, e sua localização exata nunca é guardada.",
+    "body": "Sua localização exata nunca é guardada. Ela é desfocada em cerca de 10 km e usada só para colocar sua luz sobre a terra.",
     "useCurrent": "Usar localização atual",
     "locating": "Buscando localização",
     "pickOnMap": "Escolher no mapa",

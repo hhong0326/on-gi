@@ -16,15 +16,33 @@ interface PrayerCompleteModalProps {
   onFindChurch: () => void;
 }
 
-// 교회 기여 정보가 있으면 읽을 시간이 더 필요해 자동 닫힘을 늘린다
+// 교회 기여·이번 주 기록이 있으면 읽을 시간이 더 필요해 자동 닫힘을 늘린다
 const AUTO_CLOSE_MS = 3000;
 const AUTO_CLOSE_WITH_CHURCH_MS = 5000;
+
+// 하루 1행 규칙이라 이번 주 기도 행 수 = 이번 주 기도한 날 수
+async function fetchWeekDays(): Promise<number | null> {
+  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const { data, error } = await createClient().rpc('get_my_prayer_stats', { p_period: 'week', p_timezone: timezone });
+  if (error || !data) return null;
+  const count = (data as { total_count?: number }).total_count;
+  return typeof count === 'number' && count > 0 ? count : null;
+}
 
 export function PrayerCompleteModal({ durationSeconds, prayerId, togetherCount, onClose, onFindChurch }: PrayerCompleteModalProps) {
   const t = useTranslations('prayer');
   const th = useTranslations('history');
   const tch = useTranslations('church');
   const [contribution, setContribution] = useState<PrayerContribution | null>(null);
+  const [weekDays, setWeekDays] = useState<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchWeekDays().then((n) => {
+      if (!cancelled) setWeekDays(n);
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     if (!prayerId) return;
@@ -35,7 +53,7 @@ export function PrayerCompleteModal({ durationSeconds, prayerId, togetherCount, 
     return () => { cancelled = true; };
   }, [prayerId]);
 
-  const hasChurchInfo = !!contribution && (!!contribution.church || contribution.neighborCount > 0);
+  const hasChurchInfo = (!!contribution && (!!contribution.church || contribution.neighborCount > 0)) || weekDays !== null;
 
   useEffect(() => {
     const timer = setTimeout(onClose, hasChurchInfo ? AUTO_CLOSE_WITH_CHURCH_MS : AUTO_CLOSE_MS);
@@ -60,6 +78,11 @@ export function PrayerCompleteModal({ durationSeconds, prayerId, togetherCount, 
         <p className="mt-2 text-sm text-ivory/45">
           {t('completeMessage', { count: togetherCount })}
         </p>
+        {weekDays !== null && (
+          <p className="mt-4 rounded-full bg-gold/10 px-4 py-2 text-sm font-semibold text-gold-light">
+            {t('weekDays', { count: weekDays })}
+          </p>
+        )}
 
         {church && (
           <div className="mt-6 flex w-full flex-col gap-2">

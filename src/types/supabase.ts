@@ -203,6 +203,9 @@ isOneToOne: false
 "get_my_church":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"get_church_invite":
+{ Args: { "p_code": string }; Returns: Json
+                           },
 "get_prayer_contribution":
 { Args: { "p_prayer_id": string }; Returns: Json
                            },

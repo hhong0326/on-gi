@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
-import { ArrowLeft, CaretRight, MagnifyingGlass } from '@phosphor-icons/react';
+import { ArrowLeft, CaretRight, LinkSimple, MagnifyingGlass } from '@phosphor-icons/react';
 
 import { getCurrentPosition } from '@/lib/bridge';
 import {
   churchArtSrc,
+  churchInviteUrl,
   CHURCH_DESCRIPTION_MAX,
   createChurch,
   distanceParts,
@@ -159,6 +160,18 @@ function MineSection({
 }) {
   const t = useTranslations('church');
   const progress = levelProgress(church);
+  const [copied, setCopied] = useState(false);
+
+  // 셀·목장 단톡방에 올릴 교회 초대 링크 (0020)
+  const copyInvite = async () => {
+    try {
+      await navigator.clipboard.writeText(churchInviteUrl(window.location.origin, church.inviteCode));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // 클립보드 권한 없음 — 조용히 무시
+    }
+  };
   const remaining = church.nextLevelSeconds !== null ? church.nextLevelSeconds - church.totalSeconds : 0;
 
   return (
@@ -199,6 +212,17 @@ function MineSection({
           <p className="text-2xl font-semibold tabular-nums text-gold-light">{formatDuration(church.warmthSeconds, units)}</p>
           <p className="text-xs text-ivory/45">{t('warmth')}</p>
         </div>
+      </div>
+
+      <div className="flex flex-col items-center gap-2 rounded-2xl border border-gold/10 bg-gold/5 p-4 text-center">
+        <p className="text-sm text-ivory/70">{t('inviteHint')}</p>
+        <button
+          onClick={copyInvite}
+          className={`flex h-12 items-center gap-2 rounded-full border border-gold/60 bg-gold/10 px-6 text-sm font-semibold text-gold-light transition-[background-color,transform] duration-300 ease-weighted hover:bg-gold/15 active:scale-[0.98] ${FOCUS}`}
+        >
+          <LinkSimple size={18} weight="light" />
+          {copied ? t('inviteCopied') : t('inviteCopy')}
+        </button>
       </div>
 
       {level && (

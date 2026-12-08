@@ -10,6 +10,8 @@ import { ensureAnonymousSession } from '@/lib/supabase/anonymous-auth'
 import { LanguageSelector } from '@/components/ui/LanguageSelector'
 import { hasBatchim } from '@/lib/format'
 import { appConfig, loadAppConfig } from '@/lib/app-config'
+import { fetchChurchInvite, setMyChurch, type ChurchInvite } from '@/lib/church'
+import { clearPendingInvite, readPendingInvite } from '@/lib/church-invite'
 import type { PrayerPoint } from '@/types/prayer'
 import { feedRowToPoint } from '@/types/prayer'
 
@@ -19,6 +21,9 @@ const MapboxView = dynamic(
   { ssr: false }
 )
 const HAS_MAP = !!process.env.NEXT_PUBLIC_MAPBOX_TOKEN
+// 숫자가 작으면 빈 방처럼 읽혀서 숫자 없이 말한다 (로스트 2차)
+const MIN_ACTIVE_TO_SHOW = 3
+const MIN_RECENT_TO_SHOW = 30
 
 // 닉네임 빈칸 타이핑 데모 — 입력란임을 안내 문구 없이 시각적으로 알려준다
 const DEMO_START_MS = 600
@@ -128,6 +133,8 @@ export default function OnboardingPage() {
   const [loading, setLoading] = useState(false)
   const [authReady, setAuthReady] = useState(false)
   const [previewPoints, setPreviewPoints] = useState<PrayerPoint[]>([])
+  // 교회 초대 링크로 왔으면 그 교회 (0020)
+  const [invite, setInvite] = useState<ChurchInvite | null>(null)
   const router = useRouter()
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -200,12 +207,16 @@ export default function OnboardingPage() {
 
       setAuthReady(true)
 
-      // 미리보기 피드 — 실패해도 온보딩은 그대로
-      const [, { data: feed }] = await Promise.all([
+      // 미리보기 피드·초대한 교회 — 실패해도 온보딩은 그대로
+      const inviteCode = readPendingInvite()
+      const [, { data: feed }, invited] = await Promise.all([
         loadAppConfig(supabase),
         supabase.rpc('get_prayer_feed'),
+        inviteCode ? fetchChurchInvite(supabase, inviteCode) : Promise.resolve(null),
       ])
       if (feed && feed.length > 0) setPreviewPoints([...feed].reverse().map(feedRowToPoint))
+      if (invited) setInvite(invited)
+      else if (inviteCode) clearPendingInvite()
     }
     init()
   }, [router])
@@ -226,12 +237,17 @@ export default function OnboardingPage() {
         .eq('id', user.id)
 
       if (error) throw error
+      // 초대받은 교회를 섬기는 교회로 — 실패해도 가입은 진행 (교회는 나중에 찾을 수 있다)
+      if (invite) {
+        await setMyChurch(supabase, invite.id).catch(() => {})
+        clearPendingInvite()
+      }
       router.push('/')
     } catch (err) {
       console.error('Failed to update nickname:', err)
       setLoading(false)
     }
-  }, [nickname, loading, authReady, router])
+  }, [nickname, loading, authReady, router, invite])
 
   const isValid = nickname.trim().length >= 1
   const activeNow = previewPoints.filter((p) => p.isActive).length
@@ -256,13 +272,27 @@ export default function OnboardingPage() {
           <Image src="/logo-en-lg.svg" alt="ON-GI" width={113} height={40} priority />
         </div>
 
-        {/* 지금 지구본 위의 기도 — 0명이면 최근 기록으로 */}
+        {/* 초대 링크로 왔으면 그 교회, 아니면 지금 지구본 위의 기도 */}
+        {invite ? (
+          <div className="mb-4 flex flex-col items-center gap-1">
+            <p className="flex items-center gap-2 text-sm font-semibold text-gold-light">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-gold drop-shadow-glow" aria-hidden="true" />
+              {t('invitedBy', { church: invite.name })}
+            </p>
+            {invite.litRecent > 0 && (
+              <p className="text-xs text-ivory/45">{t('invitedLit', { count: invite.litRecent })}</p>
+            )}
+          </div>
+        ) : (
         <p className={`mb-4 flex items-center gap-2 text-sm text-gold-light transition-opacity duration-300 ease-weighted ${recentCount > 0 ? 'opacity-100' : 'opacity-0'}`}>
           <span className="h-2 w-2 animate-pulse rounded-full bg-gold drop-shadow-glow" aria-hidden="true" />
-          {activeNow > 0
+          {activeNow >= MIN_ACTIVE_TO_SHOW
             ? t('liveNow', { count: activeNow })
-            : t('liveRecent', { count: recentCount, days: appConfig.decay.days })}
+            : recentCount >= MIN_RECENT_TO_SHOW
+              ? t('liveRecent', { count: recentCount, days: appConfig.decay.days })
+              : t('liveQuiet')}
         </p>
+        )}
 
         {/* Description */}
         <p className="text-base text-ivory/70 mb-12">

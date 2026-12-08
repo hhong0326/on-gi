@@ -23,13 +23,15 @@ type LatLng = { lat: number; lng: number };
 interface PrayerLocationSheetProps {
   /** 'map'이면 바로 지도 고르기로 연다 (현재 위치를 못 가져왔을 때) */
   initialStep?: 'intro' | 'map';
+  /** 버튼을 누른 순간(await 이전)에 불린다 — iOS는 제스처 안에서만 소리 재생을 허용한다 */
+  onGesture?: () => void;
   onChoose: (position: LatLng) => void;
   onClose: () => void;
 }
 
 // 기도 위치 안내 + 현재 위치 / 지도에서 직접 고르기 (0019).
 // 권한 창을 띄우기 전에 왜 필요한지, 얼마나 흐리게 저장되는지 먼저 말한다
-export function PrayerLocationSheet({ initialStep = 'intro', onChoose, onClose }: PrayerLocationSheetProps) {
+export function PrayerLocationSheet({ initialStep = 'intro', onGesture, onChoose, onClose }: PrayerLocationSheetProps) {
   const t = useTranslations('location');
   const [step, setStep] = useState<'intro' | 'map'>(initialStep);
   const [locating, setLocating] = useState(false);
@@ -41,6 +43,7 @@ export function PrayerLocationSheet({ initialStep = 'intro', onChoose, onClose }
   });
 
   const useCurrent = async () => {
+    onGesture?.();
     setLocating(true);
     const pos = await requestPosition();
     setLocating(false);
@@ -54,6 +57,7 @@ export function PrayerLocationSheet({ initialStep = 'intro', onChoose, onClose }
   };
 
   const confirmMap = () => {
+    onGesture?.();
     const c = centerRef.current ?? mapCenter;
     writePrayerLocation({ mode: 'manual', lat: c.lat, lng: c.lng });
     onChoose(c);

@@ -12,6 +12,9 @@ import { appConfig } from '@/lib/app-config';
 import { getPrayerAudio } from '@/lib/audio';
 import { requestPosition } from '@/lib/bridge';
 import { readPrayerLocation } from '@/lib/prayer-location';
+import { fetchChurchInvite, setMyChurch, type ChurchInvite } from '@/lib/church';
+import { clearPendingInvite, readPendingInvite } from '@/lib/church-invite';
+import { createClient } from '@/lib/supabase/client';
 import { LogoPulse } from '@/components/ui/LogoPulse';
 import { PrayerOverlay } from '@/components/ui/PrayerOverlay';
 import { TabBar } from '@/components/ui/TabBar';
@@ -21,6 +24,7 @@ import { SettingsView } from '@/components/ui/SettingsView';
 import { EasterEggModal } from '@/components/ui/EasterEggModal';
 import { ChurchView } from '@/components/church/ChurchView';
 import { PrayerLocationSheet } from '@/components/ui/PrayerLocationSheet';
+import { ChurchInviteSheet } from '@/components/church/ChurchInviteSheet';
 
 // 내 교회가 없는 사람에게 기도 시작 시 안내는 하루 한 번만 (기기 로컬 기록)
 const CHURCH_NUDGE_KEY = 'ongi-church-nudge-date';
@@ -124,10 +128,21 @@ export default function MainPage() {
     await state.handleTogglePrayer(pos);
   };
 
+  // 시트의 버튼을 누른 순간 음악을 튼다 (위치를 기다린 뒤엔 iOS가 막는다)
+  const handleLocationGesture = () => {
+    if (locationSheet?.purpose === 'start') startAudio();
+  };
+
   const handleLocationChosen = (pos: { lat: number; lng: number }) => {
     const purpose = locationSheet?.purpose;
     setLocationSheet(null);
-    if (purpose === 'start') startPrayerAt(pos);
+    if (purpose === 'start') startPrayerAt(pos, true);
+  };
+
+  const handleLocationClose = () => {
+    // 현재 위치를 못 가져와 지도 고르기에서 닫으면 미리 튼 음악도 멈춘다
+    if (locationSheet?.purpose === 'start') getPrayerAudio().stop();
+    setLocationSheet(null);
   };
 
   const closeCompleteModal = useCallback(() => {
@@ -173,6 +188,38 @@ export default function MainPage() {
   const neighborChurches = usePrayerNeighbors(activePrayerId);
   const handleChurchChanged = async () => {
     await Promise.all([refreshChurch(), refreshChurchMap()]);
+  };
+
+  // 이미 가입한 사람이 교회 초대 링크로 들어왔으면 그 교회를 섬길지 묻는다 (0020)
+  const [churchInvite, setChurchInvite] = useState<ChurchInvite | null>(null);
+  const myChurchId = myChurch?.id ?? null;
+  useEffect(() => {
+    if (!uiReady || !churchLoaded) return;
+    const code = readPendingInvite();
+    if (!code) return;
+    let cancelled = false;
+    fetchChurchInvite(createClient(), code).then((inv) => {
+      if (cancelled) return;
+      if (!inv || inv.id === myChurchId) {
+        clearPendingInvite();
+        return;
+      }
+      setChurchInvite(inv);
+    });
+    return () => { cancelled = true; };
+  }, [uiReady, churchLoaded, myChurchId]);
+
+  const acceptChurchInvite = async () => {
+    if (!churchInvite) return;
+    await setMyChurch(createClient(), churchInvite.id);
+    clearPendingInvite();
+    setChurchInvite(null);
+    await handleChurchChanged();
+  };
+
+  const dismissChurchInvite = () => {
+    clearPendingInvite();
+    setChurchInvite(null);
   };
 
   // Splash cover: 신규 유저(닉네임 없음)는 커버가 유지된 채 온보딩으로 넘어가
@@ -239,12 +286,22 @@ export default function MainPage() {
         />
       )}
 
+      {churchInvite && (
+        <ChurchInviteSheet
+          invite={churchInvite}
+          currentChurchName={myChurch?.name ?? null}
+          onAccept={acceptChurchInvite}
+          onDismiss={dismissChurchInvite}
+        />
+      )}
+
       {locationSheet && (
         <PrayerLocationSheet
           key={`${locationSheet.purpose}-${locationSheet.step}`}
           initialStep={locationSheet.step}
+          onGesture={handleLocationGesture}
           onChoose={handleLocationChosen}
-          onClose={() => setLocationSheet(null)}
+          onClose={handleLocationClose}
         />
       )}
 

@@ -1,7 +1,7 @@
 {
   "onboarding": {
-    "tagline1": "Vous etes la lumiere du monde,",
-    "tagline2": "Eclairons les tenebres par la chaleur de la priere",
+    "tagline1": "Pendant que vous priez, votre lumière brille sur la terre,",
+    "tagline2": "et ce temps édifie l’église où vous servez",
     "verse": "est la lumiere du monde",
     "verseBatchim": "est la lumiere du monde",
     "verseRef": "-Matthieu 5:14",
@@ -9,7 +9,10 @@
     "title": "ON-GI — Prier Ensemble",
     "demoNames": ["Grâce", "Anne", "Sarah"],
     "liveNow": "{count, plural, one {# personne prie sur toute la terre en ce moment} other {# personnes prient sur toute la terre en ce moment}}",
-    "liveRecent": "{count, plural, one {# prière des {days} derniers jours brille encore} other {# prières des {days} derniers jours brillent encore}}"
+    "liveRecent": "{count, plural, one {# prière des {days} derniers jours brille encore} other {# prières des {days} derniers jours brillent encore}}",
+    "liveQuiet": "En ce moment, des lumières de prière s’allument sur toute la terre",
+    "invitedBy": "{church} vous invite à prier ensemble",
+    "invitedLit": "{count, plural, one {# personne a allumé une lumière ces dernières 24 heures} other {# personnes ont allumé une lumière ces dernières 24 heures}}"
   },
   "prayer": {
     "start": "Prier Ensemble Maintenant",
@@ -20,7 +23,8 @@
     "prayedAt": "A prie il y a {time}",
     "praying": "En priere",
     "soundOn": "Activer le son",
-    "soundOff": "Couper le son"
+    "soundOff": "Couper le son",
+    "weekDays": "{count, plural, =1 {Votre première prière de la semaine} other {# jours de prière cette semaine}}"
   },
   "tab": {
     "home": "Toute la terre",
@@ -79,7 +83,8 @@
   "meta": {
     "title": "ON-GI",
     "description": "Voyez en ce moment les personnes qui prient sur toute la terre, comme des lumières. Votre temps de prière aide à bâtir votre église.",
-    "inviteDescription": "Voyez en ce moment les personnes qui prient sur toute la terre, comme des lumières. Rejoignez-nous avec ce lien et allumez votre lumière."
+    "inviteDescription": "Voyez en ce moment les personnes qui prient sur toute la terre, comme des lumières. Rejoignez-nous avec ce lien et allumez votre lumière.",
+    "churchInviteDescription": "Vous êtes invité à prier ensemble. Voyez en ce moment les personnes qui prient sur toute la terre, comme des lumières."
   },
   "easter": {
     "verse1": "Vous etes la lumiere du monde.\nUne ville situee sur une montagne ne peut etre cachee.",
@@ -194,11 +199,22 @@
     ],
     "meaning": "L’Église n’est pas un bâtiment, mais le corps du Christ. Là où deux ou trois sont réunis en son nom, le Seigneur est au milieu d’eux. Ce que nous bâtissons ensemble dans la prière n’est pas un bâtiment, mais ce corps.",
     "meaningRef": "Éphésiens 4:12 · Matthieu 18:20",
-    "meaningVerse": "pour l’édification du corps du Christ"
+    "meaningVerse": "pour l’édification du corps du Christ",
+    "inviteTitle": "{church} vous invite à prier ensemble",
+    "inviteLit": "{count, plural, one {# personne a allumé une lumière ces dernières 24 heures} other {# personnes ont allumé une lumière ces dernières 24 heures}}",
+    "inviteSwitch": "Église où vous servez : {church} · Si vous changez, vos prochaines prières iront à la nouvelle église",
+    "inviteLater": "Plus tard",
+    "inviteHint": "Partagez ce lien dans le groupe de votre petit groupe pour qu’on rejoigne cette église tout de suite",
+    "inviteCopy": "Copier le lien d’invitation",
+    "inviteCopied": "Copié",
+    "inviteNoChurchTitle": "Ajoutez une église pour obtenir un lien d’invitation",
+    "inviteNoChurchBody": "Ajoutez l’église où vous servez : son lien invitera d’autres personnes à prier avec vous. Un petit groupe peut aussi être une église.",
+    "inviteNoChurchFind": "Trouver ou fonder une église",
+    "inviteAppOnly": "Copier seulement le lien de l’app"
   },
   "location": {
     "title": "Où votre lumière doit-elle briller ?",
-    "body": "C’est là que votre lumière apparaît sur la terre. Elle est floutée à environ 10 km et votre position exacte n’est jamais enregistrée.",
+    "body": "Votre position exacte n’est jamais enregistrée. Elle est floutée à environ 10 km et sert seulement à placer votre lumière sur la terre.",
     "useCurrent": "Utiliser ma position",
     "locating": "Recherche de la position",
     "pickOnMap": "Choisir sur la carte",

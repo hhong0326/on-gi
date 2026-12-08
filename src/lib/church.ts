@@ -180,6 +180,26 @@ export async function createChurch(
   return { id: data };
 }
 
+// 교회 초대 링크로 들어온 사람에게 보여 줄 교회 (0020). 누적 시간·성도 수는 오지 않는다
+export interface ChurchInvite {
+  id: string;
+  name: string;
+  /** 최근 24시간 동안 이 교회에서 불을 켠 사람 수 */
+  litRecent: number;
+}
+
+export async function fetchChurchInvite(supabase: SupabaseClient, code: string): Promise<ChurchInvite | null> {
+  const { data, error } = await supabase.rpc('get_church_invite', { p_code: code });
+  if (error || !data) return null;
+  const row = data as unknown as { id: string; name: string; lit_recent: number };
+  return { id: row.id, name: row.name, litRecent: row.lit_recent };
+}
+
+// 공유용 링크 — 로케일 없이 두면 받는 사람의 언어로 next-intl이 맞춰 준다
+export function churchInviteUrl(origin: string, code: string): string {
+  return `${origin}/join/${encodeURIComponent(code)}`;
+}
+
 export async function setMyChurch(supabase: SupabaseClient, churchId: string): Promise<void> {
   const { error } = await supabase.rpc('set_my_church', { p_church_id: churchId });
   if (error) throw error;

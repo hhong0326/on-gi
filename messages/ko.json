@@ -1,7 +1,7 @@
 {
   "onboarding": {
-    "tagline1": "세상의 빛인 당신,",
-    "tagline2": "기도의 온기로 함께 어둠을 밝혀요",
+    "tagline1": "기도하는 동안 내 불빛이 온 땅 위에 켜지고,",
+    "tagline2": "그 시간이 섬기는 교회를 세워요",
     "verse": "는 세상의 빛이라",
     "verseBatchim": "은 세상의 빛이라",
     "verseRef": "-마태복음 5:14",
@@ -9,7 +9,10 @@
     "title": "ON-GI",
     "demoNames": ["은혜", "한나", "사라"],
     "liveNow": "지금 {count}명이 온 땅에서 기도하고 있어요",
-    "liveRecent": "최근 {days}일 동안 {count}번의 기도가 불빛으로 남아 있어요"
+    "liveRecent": "최근 {days}일 동안 {count}번의 기도가 불빛으로 남아 있어요",
+    "liveQuiet": "지금 온 땅 위에 기도의 불빛이 켜지고 있어요",
+    "invitedBy": "{church}에서 함께 기도하자고 불렀어요",
+    "invitedLit": "최근 24시간 동안 {count}명이 불을 켰어요"
   },
   "prayer": {
     "start": "지금 함께 기도하기",
@@ -20,7 +23,8 @@
     "prayedAt": "{time}에 기도",
     "praying": "기도 중",
     "soundOn": "소리 켜기",
-    "soundOff": "소리 끄기"
+    "soundOff": "소리 끄기",
+    "weekDays": "{count, plural, =1 {이번 주 첫 기도예요} other {이번 주 #일째 기도했어요}}"
   },
   "tab": {
     "home": "온 땅",
@@ -79,7 +83,8 @@
   "meta": {
     "title": "ON-GI",
     "description": "지금 온 땅에서 기도하는 사람들이 불빛으로 보여요. 내 기도 시간은 우리 교회를 세워요.",
-    "inviteDescription": "지금 온 땅에서 기도하는 사람들이 불빛으로 보여요. 초대 링크로 함께 불을 밝혀요."
+    "inviteDescription": "지금 온 땅에서 기도하는 사람들이 불빛으로 보여요. 초대 링크로 함께 불을 밝혀요.",
+    "churchInviteDescription": "함께 기도하자는 초대가 왔어요. 지금 온 땅에서 기도하는 사람들이 불빛으로 보여요."
   },
   "easter": {
     "verse1": "너희는 세상의 빛이라\n산 위에 있는 동네가 숨겨지지 못할 것이요",
@@ -194,11 +199,22 @@
     ],
     "meaning": "교회는 건물이 아니라 그리스도의 몸이에요. 두세 사람이 주의 이름으로 모인 곳에 주님이 함께하세요. 우리가 기도로 함께 세워 가는 것도 건물이 아니라 그 몸이에요.",
     "meaningRef": "에베소서 4:12 · 마태복음 18:20",
-    "meaningVerse": "그리스도의 몸을 세우려 하심이라"
+    "meaningVerse": "그리스도의 몸을 세우려 하심이라",
+    "inviteTitle": "{church}에서 함께 기도하자고 불렀어요",
+    "inviteLit": "최근 24시간 동안 {count}명이 불을 켰어요",
+    "inviteSwitch": "지금 섬기는 교회: {church} · 바꾸면 이후 기도는 새 교회에 더해져요",
+    "inviteLater": "나중에",
+    "inviteHint": "셀·목장 단톡방에 링크를 올리면 함께 기도하는 사람들이 이 교회로 바로 들어와요",
+    "inviteCopy": "초대 링크 복사",
+    "inviteCopied": "복사했어요",
+    "inviteNoChurchTitle": "교회를 등록하면 초대 링크가 돼요",
+    "inviteNoChurchBody": "섬기는 교회를 등록하면 그 교회 초대 링크로 함께 기도할 사람을 부를 수 있어요. 셀·목장 같은 작은 모임도 교회로 세울 수 있어요.",
+    "inviteNoChurchFind": "교회 찾기·세우기",
+    "inviteAppOnly": "앱 링크만 복사"
   },
   "location": {
     "title": "기도 불빛을 어디에 밝힐까요?",
-    "body": "이 땅 위에 내 불빛이 놓일 곳이에요. 약 10km 단위로 흐려 저장되고, 정확한 위치는 남지 않아요.",
+    "body": "정확한 위치는 남기지 않아요. 약 10km 단위로 흐려서, 이 땅 위 내 불빛 자리로만 써요.",
     "useCurrent": "현재 위치 사용",
     "locating": "위치 확인 중",
     "pickOnMap": "지도에서 직접 고르기",

@@ -1,10 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import {useTranslations} from 'next-intl';
 import { CaretRight } from '@phosphor-icons/react';
-import { churchArtSrc, type MyChurch } from '@/lib/church';
+import { churchArtSrc, churchInviteUrl, type MyChurch } from '@/lib/church';
 import { readPrayerLocation } from '@/lib/prayer-location';
 import { createClient } from '@/lib/supabase/client';
 import { LanguageSelector } from '@/components/ui/LanguageSelector';
@@ -47,9 +48,23 @@ export function SettingsView({ nickname, church, onOpenChurch, onNicknameSaved, 
     setEditingNickname(false);
   };
 
-  const handleShareInvite = async () => {
-    const url = `${window.location.origin}?code=ONGI2026`;
-    await navigator.clipboard.writeText(url);
+  // 교회가 없으면 먼저 교회 등록을 권한다 — 나중에 / 앱 링크만 복사도 고를 수 있다 (0020)
+  const [inviteChoice, setInviteChoice] = useState(false);
+
+  const handleShareInvite = () => {
+    if (!church) {
+      setInviteChoice(true);
+      return;
+    }
+    copyLink(churchInviteUrl(window.location.origin, church.inviteCode));
+  };
+
+  const copyLink = async (url: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      return;
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -157,6 +172,37 @@ export function SettingsView({ nickname, church, onOpenChurch, onNicknameSaved, 
           </p>
         </div>
       </div>
+
+      {inviteChoice && createPortal(
+        <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="invite-choice-title">
+          <div className="fixed inset-0 bg-night/80" onClick={() => setInviteChoice(false)} />
+          <div className="relative mx-4 mb-4 w-full max-w-sm rounded-3xl border border-gold/15 bg-night p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+            <h2 id="invite-choice-title" className="text-lg font-semibold text-ivory">{tch('inviteNoChurchTitle')}</h2>
+            <p className="mt-2 text-sm text-ivory/70">{tch('inviteNoChurchBody')}</p>
+            <div className="mt-8 flex flex-col gap-2">
+              <button
+                onClick={() => { setInviteChoice(false); onOpenChurch(); }}
+                className="flex h-12 w-full items-center justify-center rounded-full border border-gold/60 bg-gold/10 text-base font-semibold text-gold-light transition-[background-color,transform] duration-300 ease-weighted hover:bg-gold/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 active:scale-[0.98]"
+              >
+                {tch('inviteNoChurchFind')}
+              </button>
+              <button
+                onClick={() => { setInviteChoice(false); copyLink(window.location.origin); }}
+                className="flex h-12 w-full items-center justify-center rounded-full text-base text-gold transition-[background-color,transform] duration-300 ease-weighted hover:bg-gold/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 active:scale-[0.98]"
+              >
+                {tch('inviteAppOnly')}
+              </button>
+              <button
+                onClick={() => setInviteChoice(false)}
+                className="flex h-12 w-full items-center justify-center rounded-full text-base text-ivory/45 transition-[background-color,transform] duration-300 ease-weighted hover:bg-gold/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 active:scale-[0.98]"
+              >
+                {tch('inviteLater')}
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   );
 }

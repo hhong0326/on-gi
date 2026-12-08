@@ -1,7 +1,7 @@
 {
   "onboarding": {
-    "tagline1": "Tu eres la luz del mundo,",
-    "tagline2": "Iluminemos la oscuridad con la calidez de la oracion",
+    "tagline1": "Mientras oras, tu luz brilla sobre la tierra,",
+    "tagline2": "y ese tiempo edifica la iglesia donde sirves",
     "verse": "es la luz del mundo",
     "verseBatchim": "es la luz del mundo",
     "verseRef": "-Mateo 5:14",
@@ -9,7 +9,10 @@
     "title": "ON-GI — Orar Juntos",
     "demoNames": ["Gracia", "Ana", "Sara"],
     "liveNow": "{count, plural, one {# persona está orando en toda la tierra ahora} other {# personas están orando en toda la tierra ahora}}",
-    "liveRecent": "{count, plural, one {# oración de los últimos {days} días sigue brillando} other {# oraciones de los últimos {days} días siguen brillando}}"
+    "liveRecent": "{count, plural, one {# oración de los últimos {days} días sigue brillando} other {# oraciones de los últimos {days} días siguen brillando}}",
+    "liveQuiet": "Ahora mismo se encienden luces de oración en toda la tierra",
+    "invitedBy": "{church} te invitó a orar juntos",
+    "invitedLit": "{count, plural, one {# persona encendió una luz en las últimas 24 horas} other {# personas encendieron una luz en las últimas 24 horas}}"
   },
   "prayer": {
     "start": "Orar Juntos Ahora",
@@ -20,7 +23,8 @@
     "prayedAt": "Oro hace {time}",
     "praying": "Orando",
     "soundOn": "Activar sonido",
-    "soundOff": "Desactivar sonido"
+    "soundOff": "Desactivar sonido",
+    "weekDays": "{count, plural, =1 {Tu primera oración de esta semana} other {# días de oración esta semana}}"
   },
   "tab": {
     "home": "Toda la tierra",
@@ -79,7 +83,8 @@
   "meta": {
     "title": "ON-GI",
     "description": "Mira ahora a personas orando en toda la tierra como luces. Tu tiempo de oración ayuda a edificar tu iglesia.",
-    "inviteDescription": "Mira ahora a personas orando en toda la tierra como luces. Únete con este enlace y enciende tu luz."
+    "inviteDescription": "Mira ahora a personas orando en toda la tierra como luces. Únete con este enlace y enciende tu luz.",
+    "churchInviteDescription": "Te invitaron a orar juntos. Mira ahora a personas orando en toda la tierra como luces."
   },
   "easter": {
     "verse1": "Vosotros sois la luz del mundo.\nUna ciudad asentada sobre un monte no se puede esconder.",
@@ -194,11 +199,22 @@
     ],
     "meaning": "La iglesia no es un edificio, sino el cuerpo de Cristo. Donde dos o tres se reúnen en su nombre, allí está el Señor con ellos. Lo que edificamos juntos en oración no es un edificio, sino ese cuerpo.",
     "meaningRef": "Efesios 4:12 · Mateo 18:20",
-    "meaningVerse": "para la edificación del cuerpo de Cristo"
+    "meaningVerse": "para la edificación del cuerpo de Cristo",
+    "inviteTitle": "{church} te invitó a orar juntos",
+    "inviteLit": "{count, plural, one {# persona encendió una luz en las últimas 24 horas} other {# personas encendieron una luz en las últimas 24 horas}}",
+    "inviteSwitch": "Iglesia donde sirves ahora: {church} · Si cambias, tus próximas oraciones irán a la nueva iglesia",
+    "inviteLater": "Más tarde",
+    "inviteHint": "Comparte este enlace en el chat de tu grupo pequeño y podrán unirse a esta iglesia enseguida",
+    "inviteCopy": "Copiar enlace de invitación",
+    "inviteCopied": "Copiado",
+    "inviteNoChurchTitle": "Agrega una iglesia para tener un enlace de invitación",
+    "inviteNoChurchBody": "Agrega la iglesia donde sirves y su enlace invitará a otros a orar contigo. Un grupo pequeño también puede ser una iglesia.",
+    "inviteNoChurchFind": "Buscar o fundar una iglesia",
+    "inviteAppOnly": "Copiar solo el enlace de la app"
   },
   "location": {
     "title": "¿Dónde quieres que brille tu luz?",
-    "body": "Aquí aparecerá tu luz sobre la tierra. Se guarda difuminada a unos 10 km y nunca tu ubicación exacta.",
+    "body": "Nunca guardamos tu ubicación exacta. Se difumina a unos 10 km y solo sirve para colocar tu luz sobre la tierra.",
     "useCurrent": "Usar ubicación actual",
     "locating": "Buscando ubicación",
     "pickOnMap": "Elegir en el mapa",
