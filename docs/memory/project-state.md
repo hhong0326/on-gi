@@ -35,6 +35,7 @@
 | 지도 | Mapbox (`NEXT_PUBLIC_MAPBOX_TOKEN`) |
 | CLI | `npx -y supabase@2.122.0` 고정 ([0012](../decisions/0012-pin-supabase-cli.md)) |
 | 운영 튜닝 | `app_config` 테이블 ([docs/app-config.md](../app-config.md)) |
+| 비용 | 모든 기능을 무료 티어 안에서 — 한도·가드레일 [docs/free-tier.md](../free-tier.md) ([0021](../decisions/0021-free-tier-only.md)) |
 
 **보안 잠금 완료 (0014)**: 2026-11-22 `prayer_lockdown` 운영 적용 (`supabase/migrations/20261122000000_prayer_lockdown.sql`). 운영 로그에서 옛 폴링이 이틀간 0건인 것을 확인한 뒤 적용. `prayers`는 본인 행 읽기만, `churches`는 직접 접근 불가, `users`는 닉네임만 직접 수정. 이후 기도·교회 데이터는 RPC로만 다룬다.
 
@@ -75,6 +76,11 @@
 - [ ] `church_sharing` 비율·반경 확정, 단계 기준 시간 실제 데이터 보고 조정
 - [ ] 외국어 성경 구절 검토 (특히 fr 시편 96:6)
 
+**무료 티어 가드레일 (0021)**
+- [ ] (보류) 폴링 간격을 상황에 맞게 (기도 중 3초, 그 외 더 길게) — 지금은 사용자가 적어 5GB/월에 한참 못 미침. 매달 확인에서 나가는 데이터가 한도 70%에 닿으면 착수
+- [ ] (보류) Supabase 일시 정지 방지 예약 작업 — 운영자가 매일 직접 써서 1주일 무활동이 생기지 않음. 운영자가 쓰지 않게 되면 착수
+- [ ] 매달 사용량 확인 (Supabase · Vercel · Mapbox)
+
 **기술 부채**
 - [ ] `src/hooks/usePrayerStats.ts` 린트 에러 (effect 안 동기 setState)
 - [x] 오늘 기도 조회 406 — `start_prayer` RPC로 대체되며 해소
@@ -86,7 +92,8 @@
 - [ ] 운영 DB에 생긴 테스트 데이터가 있으면 정리 — 2026-11-18~22 화면·API 검증으로 닉네임 `검증` 익명 사용자 여러 명과 그 기도(서울 37.6/127.0) 생성
 
 **로스트(2026-12-08) 후속**
-- [x] 완료 화면 이번 주 N일째 (0020). [ ] 연속 기록·푸시 알림은 별도 검토
+- [x] 완료 화면 이번 주 N일째 (0020). [ ] 연속 기록
+- [ ] 기도 알림(웹 푸시) — 계획: [specs/2026-12-09-push-notifications-design.md](../superpowers/specs/2026-12-09-push-notifications-design.md)
 - [x] 셀 단위 교회 초대 링크 (0020). [ ] 7일 실험: 셀 리더 1명에게 링크, 7일간 이틀 이상 기도한 인원 측정
 - [ ] 교회 검색의 `getCurrentPosition()` 서울 대체도 `requestPosition()`으로 정리
 
