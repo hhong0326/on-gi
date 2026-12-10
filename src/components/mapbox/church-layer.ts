@@ -7,6 +7,13 @@ import type { ChurchMarker } from '@/lib/church';
 
 const SOURCE_ID = 'ongi-churches';
 const LAYER_ID = 'ongi-church-icons';
+const MINE_SOURCE_ID = 'ongi-church-mine';
+const MINE_LAYER_ID = 'ongi-church-mine-icon';
+const CLUSTER_LAYER_ID = 'ongi-church-clusters';
+const COUNT_LAYER_ID = 'ongi-church-cluster-count';
+// 가까운 교회 묶기: 화면에서 40px 안이면 묶고, 줌 12부터는 모두 낱개로
+const CLUSTER_RADIUS = 40;
+const CLUSTER_MAX_ZOOM = 11;
 const ICON = 'ongi-church';
 const ICON_MINE = 'ongi-church-mine';
 const ICON_PX = 24;
@@ -68,8 +75,26 @@ function toGeoJSON(churches: ChurchMarker[]): GeoJSON.FeatureCollection<GeoJSON.
   };
 }
 
+// 줌에 따른 아이콘 크기 (다른 교회 / 묶음 / 섬기는 교회)
+const sizeByZoom = (z1: number, z6: number, z12: number): mapboxgl.ExpressionSpecification =>
+  ['interpolate', ['linear'], ['zoom'], 1, z1, 6, z6, 12, z12];
+const OPACITY_BY_ZOOM: mapboxgl.ExpressionSpecification = ['interpolate', ['linear'], ['zoom'], 1, 0.75, 4, 1];
+const HAS_COUNT: mapboxgl.ExpressionSpecification = ['has', 'point_count'];
+
+function setSource(map: mapboxgl.Map, id: string, data: GeoJSON.FeatureCollection, cluster: boolean) {
+  const source = map.getSource(id) as mapboxgl.GeoJSONSource | undefined;
+  if (source) {
+    source.setData(data);
+  } else {
+    map.addSource(id, cluster
+      ? { type: 'geojson', data, cluster: true, clusterRadius: CLUSTER_RADIUS, clusterMaxZoom: CLUSTER_MAX_ZOOM }
+      : { type: 'geojson', data });
+  }
+}
+
 // 스타일 로드(style.load) 이후에만 호출한다 — 이미지·소스·레이어가 없으면 만들고, 있으면 데이터만 바꾼다.
-// isStyleLoaded()는 타일을 받는 동안 false라 가드로 쓰지 않는다
+// isStyleLoaded()는 타일을 받는 동안 false라 가드로 쓰지 않는다.
+// 다른 교회는 축소하면 가까운 것끼리 숫자 하나로 묶이고, 섬기는 교회는 묶지 않고 늘 맨 위에 따로 그린다
 export function syncChurchLayer(map: mapboxgl.Map, churches: ChurchMarker[]) {
   for (const [id, mine] of [[ICON, false], [ICON_MINE, true]] as const) {
     if (map.hasImage(id)) continue;
@@ -77,35 +102,72 @@ export function syncChurchLayer(map: mapboxgl.Map, churches: ChurchMarker[]) {
     if (image) map.addImage(id, image, { pixelRatio: PIXEL_RATIO });
   }
 
-  const data = toGeoJSON(churches);
-  const source = map.getSource(SOURCE_ID) as mapboxgl.GeoJSONSource | undefined;
-  if (source) {
-    source.setData(data);
-  } else {
-    map.addSource(SOURCE_ID, { type: 'geojson', data });
-  }
+  setSource(map, SOURCE_ID, toGeoJSON(churches.filter((c) => !c.isMine)), true);
+  setSource(map, MINE_SOURCE_ID, toGeoJSON(churches.filter((c) => c.isMine)), false);
 
+  if (!map.getLayer(CLUSTER_LAYER_ID)) {
+    map.addLayer({
+      id: CLUSTER_LAYER_ID,
+      type: 'symbol',
+      source: SOURCE_ID,
+      filter: HAS_COUNT,
+      layout: {
+        'icon-image': ICON,
+        'icon-size': sizeByZoom(0.52, 0.8, 1.04),
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true,
+      },
+      paint: { 'icon-opacity': OPACITY_BY_ZOOM },
+    });
+  }
+  if (!map.getLayer(COUNT_LAYER_ID)) {
+    map.addLayer({
+      id: COUNT_LAYER_ID,
+      type: 'symbol',
+      source: SOURCE_ID,
+      filter: HAS_COUNT,
+      layout: {
+        'text-field': ['get', 'point_count_abbreviated'],
+        'text-font': ['DIN Pro Medium', 'Arial Unicode MS Regular'],
+        'text-size': 11,
+        'text-offset': [0.9, -0.9],
+        'text-allow-overlap': true,
+        'text-ignore-placement': true,
+      },
+      paint: {
+        'text-color': GOLD_LIGHT,
+        'text-halo-color': NIGHT,
+        'text-halo-width': 1.5,
+      },
+    });
+  }
   if (!map.getLayer(LAYER_ID)) {
     map.addLayer({
       id: LAYER_ID,
       type: 'symbol',
       source: SOURCE_ID,
+      filter: ['!', HAS_COUNT],
       layout: {
-        'icon-image': ['case', ['get', 'mine'], ICON_MINE, ICON],
-        'icon-size': [
-          'interpolate', ['linear'], ['zoom'],
-          1, ['case', ['get', 'mine'], 0.7, 0.45],
-          6, ['case', ['get', 'mine'], 1, 0.7],
-          12, ['case', ['get', 'mine'], 1.2, 0.9],
-        ],
+        'icon-image': ICON,
+        'icon-size': sizeByZoom(0.45, 0.7, 0.9),
         'icon-allow-overlap': true,
         'icon-ignore-placement': true,
-        // 내 교회가 겹친 교회들 위로
-        'symbol-sort-key': ['case', ['get', 'mine'], 1, 0],
       },
-      paint: {
-        'icon-opacity': ['interpolate', ['linear'], ['zoom'], 1, 0.75, 4, 1],
+      paint: { 'icon-opacity': OPACITY_BY_ZOOM },
+    });
+  }
+  if (!map.getLayer(MINE_LAYER_ID)) {
+    map.addLayer({
+      id: MINE_LAYER_ID,
+      type: 'symbol',
+      source: MINE_SOURCE_ID,
+      layout: {
+        'icon-image': ICON_MINE,
+        'icon-size': sizeByZoom(0.7, 1, 1.2),
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true,
       },
+      paint: { 'icon-opacity': OPACITY_BY_ZOOM },
     });
   }
 }
@@ -155,17 +217,38 @@ export function bindChurchPopup(map: mapboxgl.Map, getMineLabel: () => string) {
       .setDOMContent(buildPopup(name, description, mine ? getMineLabel() : null))
       .addTo(map);
   };
+  // 묶음을 누르면 갈라지는 줌까지 확대
+  const onClusterClick = (e: mapboxgl.MapLayerMouseEvent) => {
+    const feature = e.features?.[0];
+    if (!feature || feature.geometry.type !== 'Point') return;
+    const clusterId = feature.properties?.cluster_id as number | undefined;
+    const source = map.getSource(SOURCE_ID) as mapboxgl.GeoJSONSource | undefined;
+    if (clusterId === undefined || !source) return;
+    const center = feature.geometry.coordinates as [number, number];
+    source.getClusterExpansionZoom(clusterId, (err, zoom) => {
+      if (err || zoom == null) return;
+      map.easeTo({ center, zoom, duration: 500 });
+    });
+  };
   const onEnter = () => { map.getCanvas().style.cursor = 'pointer'; };
   const onLeave = () => { map.getCanvas().style.cursor = ''; };
 
-  map.on('click', LAYER_ID, onClick);
-  map.on('mouseenter', LAYER_ID, onEnter);
-  map.on('mouseleave', LAYER_ID, onLeave);
+  const iconLayers = [LAYER_ID, MINE_LAYER_ID];
+  const allLayers = [...iconLayers, CLUSTER_LAYER_ID];
+  iconLayers.forEach((id) => map.on('click', id, onClick));
+  map.on('click', CLUSTER_LAYER_ID, onClusterClick);
+  allLayers.forEach((id) => {
+    map.on('mouseenter', id, onEnter);
+    map.on('mouseleave', id, onLeave);
+  });
 
   return () => {
-    map.off('click', LAYER_ID, onClick);
-    map.off('mouseenter', LAYER_ID, onEnter);
-    map.off('mouseleave', LAYER_ID, onLeave);
+    iconLayers.forEach((id) => map.off('click', id, onClick));
+    map.off('click', CLUSTER_LAYER_ID, onClusterClick);
+    allLayers.forEach((id) => {
+      map.off('mouseenter', id, onEnter);
+      map.off('mouseleave', id, onLeave);
+    });
     popup.remove();
   };
 }
