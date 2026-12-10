@@ -94,7 +94,7 @@ function setSource(map: mapboxgl.Map, id: string, data: GeoJSON.FeatureCollectio
 
 // 스타일 로드(style.load) 이후에만 호출한다 — 이미지·소스·레이어가 없으면 만들고, 있으면 데이터만 바꾼다.
 // isStyleLoaded()는 타일을 받는 동안 false라 가드로 쓰지 않는다.
-// 다른 교회는 축소하면 가까운 것끼리 숫자 하나로 묶이고, 섬기는 교회는 묶지 않고 늘 맨 위에 따로 그린다
+// 축소하면 가까운 교회끼리 숫자 하나로 묶인다. 섬기는 교회는 숫자에 들어가되 아이콘은 늘 맨 위에 따로 그린다
 export function syncChurchLayer(map: mapboxgl.Map, churches: ChurchMarker[]) {
   for (const [id, mine] of [[ICON, false], [ICON_MINE, true]] as const) {
     if (map.hasImage(id)) continue;
@@ -102,7 +102,8 @@ export function syncChurchLayer(map: mapboxgl.Map, churches: ChurchMarker[]) {
     if (image) map.addImage(id, image, { pixelRatio: PIXEL_RATIO });
   }
 
-  setSource(map, SOURCE_ID, toGeoJSON(churches.filter((c) => !c.isMine)), true);
+  // 묶음 숫자에는 섬기는 교회도 센다. 아이콘은 묶음과 상관없이 MINE 레이어가 따로 그린다
+  setSource(map, SOURCE_ID, toGeoJSON(churches), true);
   setSource(map, MINE_SOURCE_ID, toGeoJSON(churches.filter((c) => c.isMine)), false);
 
   if (!map.getLayer(CLUSTER_LAYER_ID)) {
@@ -146,7 +147,7 @@ export function syncChurchLayer(map: mapboxgl.Map, churches: ChurchMarker[]) {
       id: LAYER_ID,
       type: 'symbol',
       source: SOURCE_ID,
-      filter: ['!', HAS_COUNT],
+      filter: ['all', ['!', HAS_COUNT], ['!', ['get', 'mine']]],
       layout: {
         'icon-image': ICON,
         'icon-size': sizeByZoom(0.45, 0.7, 0.9),
@@ -219,6 +220,8 @@ export function bindChurchPopup(map: mapboxgl.Map, getMineLabel: () => string) {
   };
   // 묶음을 누르면 갈라지는 줌까지 확대
   const onClusterClick = (e: mapboxgl.MapLayerMouseEvent) => {
+    // 섬기는 교회 아이콘이 묶음 위에 겹쳐 있으면 그 교회 팝업이 먼저 (확대는 손가락으로)
+    if (map.queryRenderedFeatures(e.point, { layers: [MINE_LAYER_ID] }).length > 0) return;
     const feature = e.features?.[0];
     if (!feature || feature.geometry.type !== 'Point') return;
     const clusterId = feature.properties?.cluster_id as number | undefined;
