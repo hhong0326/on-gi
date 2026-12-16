@@ -11,7 +11,7 @@
 
 - **익명 온보딩**: Supabase 익명 인증 + 닉네임. 빈칸 타이핑 데모로 입력 안내. 뒤에 실제 지구본·불빛을 흐리게 깔고 "지금 N명 기도 중" 한 줄 ([0002](../decisions/0002-remove-invite-code-input.md), [0008](../decisions/0008-onboarding-typing-demo.md), [0019](../decisions/0019-onboarding-preview-prayer-location.md))
 - **지구본**: Mapbox GL globe, 첫 터치까지 자동 회전, 회전 재개 버튼(줌 2 이하), 웜 톤 ([0001](../decisions/0001-map-engine-mapbox.md), [0007](../decisions/0007-globe-warm-tone.md))
-- **기도**: 시작 시 내 위치로 flyTo(줌 8), 3초 폴링(`get_prayer_feed`, 화면 가려지면 쉼)으로 다른 사람 기도 표시, 백그라운드에서도 시간 유지, 잔광(7일 감쇠), 마커 탭 툴팁. 시작·마치기는 `start_prayer`/`end_prayer` RPC, 시간 상한은 서버 ([0014](../decisions/0014-prayer-writes-via-rpc.md)). 마치기 없이 닫아도 마지막으로 살아 있던 시각까지 저장 ([0018](../decisions/0018-save-prayer-on-exit.md)). 기도 위치는 첫 기도 때 안내 후 현재 위치 또는 지도에서 직접 고르기, 설정에서 변경 ([0019](../decisions/0019-onboarding-preview-prayer-location.md))
+- **기도**: 시작 시 내 위치로 flyTo(줌 8), 폴링(`get_prayer_feed`, 기도 중 3초·그 외 15초, `app_config` `polling`으로 조정, 화면 가려지면 쉼)으로 다른 사람 기도 표시, 백그라운드에서도 시간 유지, 잔광(7일 감쇠), 마커 탭 툴팁. 시작·마치기는 `start_prayer`/`end_prayer` RPC, 시간 상한은 서버 ([0014](../decisions/0014-prayer-writes-via-rpc.md)). 마치기 없이 닫아도 마지막으로 살아 있던 시각까지 저장 ([0018](../decisions/0018-save-prayer-on-exit.md)). 기도 위치는 첫 기도 때 안내 후 현재 위치 또는 지도에서 직접 고르기, 설정에서 변경 ([0019](../decisions/0019-onboarding-preview-prayer-location.md))
 - **기도 음원**: 10분 루프, `features.audio` 플래그로 켜고 끔
 - **기도 기록**: 기간별 통계와 목록
 - **설정**: 우리 교회 카드, 닉네임, 초대 링크 복사, 언어
@@ -77,7 +77,7 @@
 - [ ] 외국어 성경 구절 검토 (특히 fr 시편 96:6)
 
 **무료 티어 가드레일 (0021)**
-- [ ] (글로벌 출시 전 필수, 0022) 폴링 간격을 상황에 맞게 (기도 중 3초, 그 외 더 길게) — 지금은 사용자가 적어 5GB/월에 한참 못 미침. 매달 확인에서 나가는 데이터가 한도 70%에 닿으면 착수
+- [x] 폴링 간격을 상황에 맞게 — 기도 중 3초, 그 외 15초 (2026-12-17, 0022)
 - [ ] (보류) Supabase 일시 정지 방지 예약 작업 — 운영자가 매일 직접 써서 1주일 무활동이 생기지 않음. 운영자가 쓰지 않게 되면 착수
 - [ ] 매달 사용량 확인 (Supabase · Vercel · Mapbox)
 
@@ -98,5 +98,5 @@
 - [ ] 교회 검색의 `getCurrentPosition()` 서울 대체도 `requestPosition()`으로 정리
 
 **예정**
-- [ ] 나라를 위한 기도 · 글로벌 출시 ([0022](../decisions/0022-nation-prayer.md)) — 순서: 폴링 간격 조절 → 나라 빛 → 기도 제목 → 번역 → 박해 지역 위치 숨김 → 출시 점검. 기획 [specs/2026-12-17-nation-prayer-design.md](../superpowers/specs/2026-12-17-nation-prayer-design.md)
+- [ ] 나라를 위한 기도 · 글로벌 출시 ([0022](../decisions/0022-nation-prayer.md)) — 순서: ~~폴링 간격 조절~~(완료) → 나라 빛 → 기도 제목 → 번역 → 박해 지역 위치 숨김 → 출시 점검. 기획 [specs/2026-12-17-nation-prayer-design.md](../superpowers/specs/2026-12-17-nation-prayer-design.md)
 - [ ] 네이티브 앱 웹뷰 임베딩 (`src/lib/bridge.ts` 브릿지 교체)

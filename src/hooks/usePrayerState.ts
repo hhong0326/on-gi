@@ -2,14 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { loadAppConfig } from '@/lib/app-config';
+import { appConfig, loadAppConfig } from '@/lib/app-config';
 import { createClient } from '@/lib/supabase/client';
 import type { PrayerFeedRow, PrayerPoint } from '@/types/prayer';
 import { feedRowToPoint, hashJitter, isWithinActiveWindow } from '@/types/prayer';
 
 export type ViewTab = 'home' | 'history' | 'settings';
 
-const POLL_INTERVAL_MS = 3000;
 const FEED_EPOCH = new Date(0).toISOString();
 // 저장 실패한 기도 마치기 — 이번 기도 시간(초)만 기록한다. 서버가 경과 시간으로 상한을 건다
 const PENDING_END_KEY = 'ongi-pending-prayer-end';
@@ -202,12 +201,24 @@ export function usePrayerState(defaultTab: ViewTab = 'home') {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Poll every 3s — 시작·마치기·재시작 모두 updated_at으로 잡힌다.
-  // 화면이 가려져 있으면 쉬고(요청 절약), 돌아오면 그동안 바뀐 것을 한 번에 받는다
+  // 기도 중에는 짧게(기본 3초), 그 외에는 길게(기본 15초) — 간격은 app_config `polling` (0022).
+  // 시작·마치기·재시작 모두 updated_at으로 잡힌다.
+  // 화면이 가려져 있으면 쉬고(요청 절약), 돌아오거나 기도를 시작하면 바로 한 번 받는다
+  const isPrayingRef = useRef(false);
+  const pollNowRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    isPrayingRef.current = isPraying;
+    if (isPraying) pollNowRef.current?.();
+  }, [isPraying]);
+
   useEffect(() => {
     if (!ready || !userIdRef.current) return;
 
-    const interval = setInterval(async () => {
+    let timeout: ReturnType<typeof setTimeout> | null = null;
+    let stopped = false;
+
+    const poll = async () => {
       if (document.visibilityState === 'hidden' || pollInFlightRef.current) return;
       pollInFlightRef.current = true;
       try {
@@ -235,9 +246,39 @@ export function usePrayerState(defaultTab: ViewTab = 'home') {
       } finally {
         pollInFlightRef.current = false;
       }
-    }, POLL_INTERVAL_MS);
+    };
 
-    return () => clearInterval(interval);
+    const schedule = () => {
+      if (stopped) return;
+      const ms = isPrayingRef.current ? appConfig.polling.prayingMs : appConfig.polling.idleMs;
+      // 진행 중인 요청과 pollNow가 겹쳐도 타이머는 늘 하나만 남는다
+      if (timeout) clearTimeout(timeout);
+      timeout = setTimeout(async () => {
+        await poll();
+        schedule();
+      }, ms);
+    };
+
+    // 지금 바로 한 번 받고 간격을 새로 잡는다
+    const pollNow = () => {
+      if (stopped) return;
+      if (timeout) clearTimeout(timeout);
+      poll().finally(schedule);
+    };
+    pollNowRef.current = pollNow;
+
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') pollNow();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    schedule();
+
+    return () => {
+      stopped = true;
+      if (timeout) clearTimeout(timeout);
+      pollNowRef.current = null;
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 

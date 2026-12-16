@@ -20,6 +20,11 @@ export interface AppConfig {
   features: {
     audio: boolean;
   };
+  // 다른 사람 기도 가져오는 간격 — 무료 티어 나가는 데이터를 아끼려고 기도 중에만 짧게 (0021, 0022)
+  polling: {
+    prayingMs: number;
+    idleMs: number;
+  };
 }
 
 const DEFAULTS: AppConfig = {
@@ -29,6 +34,7 @@ const DEFAULTS: AppConfig = {
   },
   decay: { days: 7, minIntensity: 0.1 },
   features: { audio: false },
+  polling: { prayingMs: 3000, idleMs: 15000 },
 };
 
 // 모듈 싱글턴 — prayer-light 등 렌더러가 동기적으로 읽는다.
@@ -40,6 +46,7 @@ export const appConfig: AppConfig = {
   },
   decay: { ...DEFAULTS.decay },
   features: { ...DEFAULTS.features },
+  polling: { ...DEFAULTS.polling },
 };
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -77,6 +84,11 @@ export async function loadAppConfig(supabase: ReturnType<typeof createClient>): 
       }
     } else if (row.key === 'features') {
       if (typeof v.audio === 'boolean') appConfig.features.audio = v.audio;
+    } else if (row.key === 'polling') {
+      // 너무 짧은 값으로 한도를 태우지 않게 하한 2초, 상한 5분
+      const ok = (n: unknown): n is number => isFiniteNumber(n) && n >= 2000 && n <= 300000;
+      if (ok(v.prayingMs)) appConfig.polling.prayingMs = v.prayingMs;
+      if (ok(v.idleMs)) appConfig.polling.idleMs = v.idleMs;
     }
   }
 }

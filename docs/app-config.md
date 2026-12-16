@@ -133,3 +133,14 @@ select key, value, updated_at from app_config;
 2. 시드 마이그레이션 생성: `npx supabase migration new <name>` → `insert into app_config ...`
 3. 로컬 적용·확인: `npx supabase migration up`
 4. 클라우드 적용: `npx supabase db push` (사전에 `npx supabase login` 필요)
+
+### `polling` — 다른 사람 기도 가져오는 간격
+
+`prayingMs`: 기도 중 간격, `idleMs`: 그 외 간격 (밀리초, 2000~300000 밖의 값은 무시). 기본 3000 / 15000.
+Supabase 무료 티어의 나가는 데이터(월 5GB)를 아끼는 값이다 ([docs/free-tier.md](free-tier.md)). 화면이 가려지면 쉬고, 돌아오거나 기도를 시작하면 바로 한 번 받는다.
+
+```sql
+-- 사용량이 한도에 가까우면 쉴 때 간격을 늘린다
+insert into app_config (key, value) values ('polling', '{"prayingMs": 3000, "idleMs": 30000}')
+on conflict (key) do update set value = excluded.value, updated_at = now();
+```
