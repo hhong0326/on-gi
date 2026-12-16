@@ -224,5 +224,11 @@
     "confirm": "Pray from here",
     "back": "Back",
     "close": "Close"
+  },
+  "nation": {
+    "cardHint": "Pray together for this land",
+    "pray": "Pray for this land",
+    "prayingFor": "Praying for {nation}",
+    "close": "Close"
   }
 }

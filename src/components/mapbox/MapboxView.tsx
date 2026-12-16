@@ -9,9 +9,11 @@ import '@/components/mapbox/church-popup.css';
 import '@/components/shared/prayer-light.css';
 import { bindChurchPopup, syncChurchLayer } from '@/components/mapbox/church-layer';
 import { createChurchRoute, type ChurchRoute } from '@/components/mapbox/church-route';
+import { bindNationClick, createNationLayer, type NationLayer } from '@/components/mapbox/nation-layer';
 import { createPrayerLightElement } from '@/components/shared/prayer-light';
 import { applyToneOnTone } from '@/lib/map-tone';
 import type { ChurchMarker } from '@/lib/church';
+import type { Nation, NationGlow } from '@/lib/nation';
 import type { PrayerPoint } from '@/types/prayer';
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? '';
@@ -65,6 +67,14 @@ interface MapboxViewProps {
   churches?: ChurchMarker[];
   /** 기도 중 온기를 나누는 이웃 교회 위치 (0017) */
   neighborChurches?: { lat: number; lng: number }[];
+  /** 기도받는 나라와 밝기 단계 (0022) */
+  nationGlow?: NationGlow;
+  /** 지금 기도하는 나라 — 있으면 교회 빛 대신 이 나라로 빛이 흐른다 */
+  prayingNation?: Nation | null;
+  /** 카드로 고른 나라 (국경선을 밝힌다) */
+  selectedNation?: string | null;
+  /** 땅을 누르면 나라 코드, 바다를 누르면 null */
+  onNationClick?: (code: string | null) => void;
   mapStyle?: MapboxStyle;
   fogPreset?: FogPreset;
   hideLabels?: boolean;
@@ -77,6 +87,7 @@ interface MapboxViewProps {
 
 const NO_CHURCHES: ChurchMarker[] = [];
 const NO_NEIGHBORS: { lat: number; lng: number }[] = [];
+const NO_GLOW: NationGlow = {};
 
 // Jerusalem easter egg marker
 const JERUSALEM: [number, number] = [35.2137, 31.7683];
@@ -104,7 +115,7 @@ function createBulbMarkerElement(onClick?: () => void): HTMLElement {
   return el;
 }
 
-export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = NO_NEIGHBORS, mapStyle = 'dark', fogPreset = 'ember', hideLabels = false, isPraying = false, userPosition = null, onEasterEggClick, onSpinAvailableChange, resumeSpinRef }: MapboxViewProps) {
+export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = NO_NEIGHBORS, nationGlow = NO_GLOW, prayingNation = null, selectedNation = null, onNationClick, mapStyle = 'dark', fogPreset = 'ember', hideLabels = false, isPraying = false, userPosition = null, onEasterEggClick, onSpinAvailableChange, resumeSpinRef }: MapboxViewProps) {
   const t = useTranslations('common');
   const ttime = useTranslations('time');
   const tprayer = useTranslations('prayer');
@@ -115,6 +126,10 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
   const styleReadyRef = useRef(false);
   const routeRef = useRef<ChurchRoute | null>(null);
   const neighborRouteRef = useRef<ChurchRoute | null>(null);
+  const nationRouteRef = useRef<ChurchRoute | null>(null);
+  const nationLayerRef = useRef<NationLayer | null>(null);
+  const onNationClickRef = useRef(onNationClick);
+  onNationClickRef.current = onNationClick;
   churchesRef.current = churches;
   const tooltipLabelsRef = useRef({justNow: '', minutesAgo: '', hoursAgo: '', daysAgo: '', prayedAt: ''});
   tooltipLabelsRef.current = {
@@ -163,12 +178,17 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
       }
       styleReadyRef.current = true;
       syncChurchLayer(map, churchesRef.current);
+      nationLayerRef.current?.setup();
       routeRef.current?.restore();
       neighborRouteRef.current?.restore();
+      nationRouteRef.current?.restore();
     });
     routeRef.current = createChurchRoute(map);
     neighborRouteRef.current = createChurchRoute(map, 'neighbors');
+    nationRouteRef.current = createChurchRoute(map, 'nation');
+    nationLayerRef.current = createNationLayer(map);
     const unbindChurchPopup = bindChurchPopup(map, () => mineLabelRef.current);
+    const unbindNationClick = bindNationClick(map, (code) => onNationClickRef.current?.(code));
 
     // Auto-spin: only on initial load, stops permanently on first touch
     function spin() {
@@ -217,6 +237,11 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
       easterMarkerRef.current?.remove();
       easterMarkerRef.current = null;
       unbindChurchPopup();
+      unbindNationClick();
+      nationLayerRef.current?.destroy();
+      nationLayerRef.current = null;
+      nationRouteRef.current?.hide();
+      nationRouteRef.current = null;
       routeRef.current?.hide();
       routeRef.current = null;
       neighborRouteRef.current?.hide();
@@ -248,8 +273,10 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
       }
       styleReadyRef.current = true;
       syncChurchLayer(map, churchesRef.current);
+      nationLayerRef.current?.setup();
       routeRef.current?.restore();
       neighborRouteRef.current?.restore();
+      nationRouteRef.current?.restore();
       // Re-add markers after style change
       markersRef.current.forEach(({ marker }) => marker.addTo(map));
       easterMarkerRef.current?.addTo(map);
@@ -275,22 +302,26 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
   const myLightLat = myLight?.lat;
   const myLightLng = myLight?.lng;
 
-  // Handle prayer state: 내 위치로 이동. 내 교회가 있으면 내 위치와 교회가 함께 보이게 맞춘다
+  // 나라를 위해 기도하면 교회 대신 그 나라 가운데가 빛의 종착지 (0022)
+  const targetLat = prayingNation ? prayingNation.lat : myChurchLat;
+  const targetLng = prayingNation ? prayingNation.lng : myChurchLng;
+
+  // Handle prayer state: 내 위치로 이동. 기도하는 나라나 내 교회가 있으면 내 위치와 함께 보이게 맞춘다
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
 
     if (isPraying && userPosition) {
       spinningRef.current = false;
-      if (myChurchLat !== undefined && myChurchLng !== undefined) {
-        // 날짜변경선 너머 교회도 가까운 쪽으로 감싸도록 경도를 편다
-        let churchLng = myChurchLng;
-        while (churchLng - userPosition.lng > 180) churchLng -= 360;
-        while (churchLng - userPosition.lng < -180) churchLng += 360;
+      if (targetLat !== undefined && targetLng !== undefined) {
+        // 날짜변경선 너머 목적지도 가까운 쪽으로 감싸도록 경도를 편다
+        let toLng = targetLng;
+        while (toLng - userPosition.lng > 180) toLng -= 360;
+        while (toLng - userPosition.lng < -180) toLng += 360;
         map.fitBounds(
           [
-            [Math.min(userPosition.lng, churchLng), Math.min(userPosition.lat, myChurchLat)],
-            [Math.max(userPosition.lng, churchLng), Math.max(userPosition.lat, myChurchLat)],
+            [Math.min(userPosition.lng, toLng), Math.min(userPosition.lat, targetLat)],
+            [Math.max(userPosition.lng, toLng), Math.max(userPosition.lat, targetLat)],
           ],
           { padding: { top: 160, bottom: 240, left: 56, right: 56 }, maxZoom: 8, duration: 2000 },
         );
@@ -304,14 +335,14 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
     } else if (!isPraying) {
       map.flyTo({ zoom: 1.5, duration: 2000 });
     }
-  }, [isPraying, userPosition, myChurchLat, myChurchLng]);
+  }, [isPraying, userPosition, targetLat, targetLng]);
 
   // 기도 중 내 불빛 → 내 교회로 가는 빛 (0016)
   useEffect(() => {
     const route = routeRef.current;
     if (!route || !styleReadyRef.current) return;
     if (
-      isPraying
+      isPraying && !prayingNation
       && myLightLat !== undefined && myLightLng !== undefined
       && myChurchLat !== undefined && myChurchLng !== undefined
     ) {
@@ -319,14 +350,44 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
     } else {
       route.hide();
     }
-  }, [isPraying, myLightLat, myLightLng, myChurchLat, myChurchLng]);
+  }, [isPraying, prayingNation, myLightLat, myLightLng, myChurchLat, myChurchLng]);
+
+  // 기도 중 내 불빛 → 기도하는 나라의 가운데 (0022). 이때 교회·이웃 교회 빛은 끈다
+  useEffect(() => {
+    const route = nationRouteRef.current;
+    if (!route || !styleReadyRef.current) return;
+    if (isPraying && myLightLat !== undefined && myLightLng !== undefined && targetLat !== undefined && targetLng !== undefined && prayingNation) {
+      route.show({ lat: myLightLat, lng: myLightLng }, [{ lat: targetLat, lng: targetLng }]);
+    } else {
+      route.hide();
+    }
+  }, [isPraying, prayingNation, myLightLat, myLightLng, targetLat, targetLng]);
+
+  // 나라 빛 — 지금 기도하는 나라는 서버 집계가 오기 전에도 바로 빛나게 한다
+  const glowKey = Object.entries(nationGlow).sort().map(([c, l]) => `${c}:${l}`).join(',');
+  const prayingNationCode = isPraying ? prayingNation?.code ?? null : null;
+  useEffect(() => {
+    const layer = nationLayerRef.current;
+    if (!layer) return;
+    const glow: NationGlow = {};
+    for (const part of glowKey ? glowKey.split(',') : []) {
+      const [c, l] = part.split(':');
+      glow[c] = Number(l);
+    }
+    if (prayingNationCode && !glow[prayingNationCode]) glow[prayingNationCode] = 1;
+    layer.setGlow(glow);
+  }, [glowKey, prayingNationCode]);
+
+  useEffect(() => {
+    nationLayerRef.current?.setSelected(selectedNation ?? prayingNationCode);
+  }, [selectedNation, prayingNationCode]);
 
   // 기도 중 내 불빛 → 이웃 교회들로 가는 희미한 빛 (0017). 좌표 문자열로 바꿔 같은 목록이면 다시 그리지 않는다
   const neighborKey = neighborChurches.map((n) => `${n.lat},${n.lng}`).join(';');
   useEffect(() => {
     const route = neighborRouteRef.current;
     if (!route || !styleReadyRef.current) return;
-    if (isPraying && myLightLat !== undefined && myLightLng !== undefined && neighborKey) {
+    if (isPraying && !prayingNation && myLightLat !== undefined && myLightLng !== undefined && neighborKey) {
       const to = neighborKey.split(';').map((s) => {
         const [lat, lng] = s.split(',').map(Number);
         return { lat, lng };
@@ -335,7 +396,7 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
     } else {
       route.hide();
     }
-  }, [isPraying, myLightLat, myLightLng, neighborKey]);
+  }, [isPraying, prayingNation, myLightLat, myLightLng, neighborKey]);
 
   // Update label visibility
   useEffect(() => {

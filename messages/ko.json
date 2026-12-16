@@ -224,5 +224,11 @@
     "confirm": "이곳에서 기도하기",
     "back": "뒤로",
     "close": "닫기"
+  },
+  "nation": {
+    "cardHint": "이 땅을 위해 함께 기도해요",
+    "pray": "이 땅을 위해 기도하기",
+    "prayingFor": "{nation}{particle} 위해 기도 중",
+    "close": "닫기"
   }
 }

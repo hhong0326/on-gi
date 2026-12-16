@@ -1,17 +1,20 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { useLocale } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 
 import { usePrayerState, type ViewTab } from '@/hooks/usePrayerState';
 import { useChurchMap } from '@/hooks/useChurchMap';
 import { usePrayerNeighbors } from '@/hooks/usePrayerNeighbors';
 import { useMyChurch } from '@/hooks/useMyChurch';
+import { useNationGlow } from '@/hooks/useNationGlow';
 import { appConfig } from '@/lib/app-config';
 import { getPrayerAudio } from '@/lib/audio';
 import { requestPosition } from '@/lib/bridge';
 import { readPrayerLocation } from '@/lib/prayer-location';
+import { nationName, nationOf, prayForNation } from '@/lib/nation';
 import { fetchChurchInvite, setMyChurch, type ChurchInvite } from '@/lib/church';
 import { clearPendingInvite, readPendingInvite } from '@/lib/church-invite';
 import { createClient } from '@/lib/supabase/client';
@@ -49,6 +52,11 @@ const MapboxView = dynamic(
 export default function MainPage() {
   const state = usePrayerState('home');
   const router = useRouter();
+  const locale = useLocale();
+  // 땅을 눌러 고른 나라(카드)와 지금 기도하는 나라 (0022)
+  const [selectedNation, setSelectedNation] = useState<string | null>(null);
+  const [prayerNationCode, setPrayerNationCode] = useState<string | null>(null);
+  const prayerNation = useMemo(() => nationOf(prayerNationCode), [prayerNationCode]);
   const [showSettings, setShowSettings] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const [completedDuration, setCompletedDuration] = useState<number | null>(null);
@@ -78,8 +86,10 @@ export default function MainPage() {
     }
   };
 
-  const handleTogglePrayer = async () => {
+  // nation이 있으면 그 나라를 위한 기도, 없으면 일반 기도
+  const handleTogglePrayer = async (nation: string | null = null) => {
     if (state.isPraying) {
+      setPrayerNationCode(null);
       getPrayerAudio().stop();
       // Capture elapsed before state resets
       const elapsed = state.elapsedSeconds;
@@ -95,6 +105,8 @@ export default function MainPage() {
       refreshChurch();
       return;
     }
+    setSelectedNation(null);
+    setPrayerNationCode(nation);
     // 기도 위치: 처음이면 안내 시트, 현재 위치를 못 가져오면 지도 고르기로 (서울로 대신하지 않는다)
     const saved = readPrayerLocation();
     if (!saved) {
@@ -141,7 +153,10 @@ export default function MainPage() {
 
   const handleLocationClose = () => {
     // 현재 위치를 못 가져와 지도 고르기에서 닫으면 미리 튼 음악도 멈춘다
-    if (locationSheet?.purpose === 'start') getPrayerAudio().stop();
+    if (locationSheet?.purpose === 'start') {
+      getPrayerAudio().stop();
+      setPrayerNationCode(null);
+    }
     setLocationSheet(null);
   };
 
@@ -186,6 +201,22 @@ export default function MainPage() {
   const { churches: churchMarkers, refresh: refreshChurchMap } = useChurchMap(uiReady);
   const activePrayerId = state.isPraying ? state.points.find((p) => p.isUser && p.isActive)?.id ?? null : null;
   const neighborChurches = usePrayerNeighbors(activePrayerId);
+  const { glow: nationGlow, refresh: refreshNationGlow } = useNationGlow(uiReady);
+
+  // 기도가 시작되면 그 나라를 위해 기도했다고 남긴다 (기도 하나에 한 번)
+  const recordedPrayerRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!activePrayerId || !prayerNationCode || recordedPrayerRef.current === activePrayerId) return;
+    recordedPrayerRef.current = activePrayerId;
+    prayForNation(createClient(), prayerNationCode)
+      .then(refreshNationGlow)
+      .catch(() => {}); // 기록이 실패해도 기도는 그대로
+  }, [activePrayerId, prayerNationCode, refreshNationGlow]);
+
+  const handleNationClick = useCallback((code: string | null) => {
+    if (state.isPraying) return;
+    setSelectedNation(code);
+  }, [state.isPraying]);
   const handleChurchChanged = async () => {
     await Promise.all([refreshChurch(), refreshChurchMap()]);
   };
@@ -238,6 +269,10 @@ export default function MainPage() {
           points={state.points}
           churches={churchMarkers}
           neighborChurches={neighborChurches}
+          nationGlow={nationGlow}
+          prayingNation={state.isPraying ? prayerNation : null}
+          selectedNation={selectedNation}
+          onNationClick={handleNationClick}
           isPraying={state.isPraying}
           userPosition={state.userPosition}
           onEasterEggClick={() => setShowEasterEgg(true)}
@@ -321,7 +356,11 @@ export default function MainPage() {
             prayerCount={state.points.filter((p) => p.isActive).length}
             isPraying={state.isPraying}
             elapsedSeconds={state.elapsedSeconds}
-            onTogglePrayer={handleTogglePrayer}
+            onTogglePrayer={() => handleTogglePrayer()}
+            selectedNationName={selectedNation ? nationName(selectedNation, locale) : null}
+            onPrayForNation={() => handleTogglePrayer(selectedNation)}
+            onCloseNation={() => setSelectedNation(null)}
+            prayingNationName={state.isPraying && prayerNationCode ? nationName(prayerNationCode, locale) : null}
             nickname={state.nickname}
             showSpinButton={spinAvailable}
             onSpinClick={() => resumeSpinRef.current?.()}

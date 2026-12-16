@@ -224,5 +224,11 @@
     "confirm": "Orar desde aquí",
     "back": "Atrás",
     "close": "Cerrar"
+  },
+  "nation": {
+    "cardHint": "Oremos juntos por esta tierra",
+    "pray": "Orar por esta tierra",
+    "prayingFor": "Orando por {nation}",
+    "close": "Cerrar"
   }
 }

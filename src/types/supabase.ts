@@ -209,6 +209,14 @@ isOneToOne: false
 "get_prayer_contribution":
 { Args: { "p_prayer_id": string }; Returns: Json
                            },
+"pray_for_nation":
+{ Args: { "p_code": string }; Returns: undefined
+                           },
+"get_nation_glow":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "level": number,"nation_code": string
+            }[]
+                           },
 "get_prayer_neighbors":
 { Args: { "p_prayer_id": string }; Returns: {
               "id": string,"lat": number,"lng": number

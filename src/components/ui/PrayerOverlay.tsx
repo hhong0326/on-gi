@@ -2,10 +2,11 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import { ArrowsClockwise, SpeakerHigh, SpeakerSlash, X } from '@phosphor-icons/react';
 import { appConfig } from '@/lib/app-config';
 import { getPrayerAudio } from '@/lib/audio';
+import { hasBatchim } from '@/lib/format';
 
 interface PrayerOverlayProps {
   prayerCount: number;
@@ -19,6 +20,12 @@ interface PrayerOverlayProps {
   showChurchNudge?: boolean;
   onChurchNudgeFind?: () => void;
   onChurchNudgeDismiss?: () => void;
+  // 땅을 눌러 고른 나라 (0022) — 이름이 있으면 시작 버튼 대신 나라 카드
+  selectedNationName?: string | null;
+  onPrayForNation?: () => void;
+  onCloseNation?: () => void;
+  /** 지금 기도하는 나라 이름 (기도 중 버튼 위에 표시) */
+  prayingNationName?: string | null;
 }
 
 function formatTime(seconds: number): string {
@@ -41,7 +48,16 @@ export function PrayerOverlay({
   showChurchNudge = false,
   onChurchNudgeFind,
   onChurchNudgeDismiss,
+  selectedNationName = null,
+  onPrayForNation,
+  onCloseNation,
+  prayingNationName = null,
 }: PrayerOverlayProps) {
+  const tn = useTranslations('nation');
+  const locale = useLocale();
+  // 한국어 조사: "북한을 / 미국을 / 브라질을 / 중국을" — 받침에 따라 을/를
+  const forNation = (name: string) =>
+    tn('prayingFor', { nation: name, particle: locale === 'ko' ? (hasBatchim(name) ? '을' : '를') : '' });
   const t = useTranslations('prayer');
   const tch = useTranslations('church');
   const tc = useTranslations('common');
@@ -99,7 +115,44 @@ export function PrayerOverlay({
         </div>
       )}
 
+      {/* 나라 카드 — 땅을 누르면 그 나라를 위해 기도할지 묻는다 (0022) */}
+      {selectedNationName && !isPraying && (
+        <div className="pointer-events-auto mb-[env(safe-area-inset-bottom)] px-6 pb-24">
+        <div
+          role="dialog"
+          aria-labelledby="nation-card-title"
+          className="rounded-3xl border border-gold/20 bg-night/85 p-4 backdrop-blur-md motion-safe:animate-[nudge-in_500ms_cubic-bezier(0.22,1,0.36,1)]"
+        >
+          <div className="flex items-start gap-2">
+            <div className="flex-1">
+              <h2 id="nation-card-title" className="text-lg font-semibold text-ivory">{selectedNationName}</h2>
+              <p className="mt-1 text-sm text-ivory/70">{tn('cardHint')}</p>
+            </div>
+            <button
+              onClick={onCloseNation}
+              aria-label={tn('close')}
+              className="-mr-2 -mt-2 flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-ivory/45 transition-colors duration-300 ease-weighted hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+            >
+              <X size={16} />
+            </button>
+          </div>
+          <button
+            onClick={onPrayForNation}
+            className="mt-4 h-12 w-full rounded-full border border-gold/60 bg-gold/10 text-base font-semibold text-gold-light transition-[background-color,transform] duration-300 ease-weighted hover:bg-gold/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 active:scale-[0.98]"
+          >
+            {tn('pray')}
+          </button>
+        </div>
+        </div>
+      )}
+
+      {/* 기도하는 나라 */}
+      {isPraying && prayingNationName && (
+        <p className="mb-3 text-center text-sm text-gold-light drop-shadow-glow-sm">{forNation(prayingNationName)}</p>
+      )}
+
       {/* CTA Button — pb-24: 하단 플로팅 탭바(bottom-4 + 높이 64px) 위로 16px 간격 */}
+      {!(selectedNationName && !isPraying) && (
       <div className="pointer-events-auto relative mb-[env(safe-area-inset-bottom)] flex items-center justify-center px-6 pb-24">
         <button
           onClick={onTogglePrayer}
@@ -134,6 +187,7 @@ export function PrayerOverlay({
           </button>
         )}
       </div>
+      )}
     </div>
   );
 }

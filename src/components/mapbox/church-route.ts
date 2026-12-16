@@ -2,14 +2,15 @@ import type mapboxgl from 'mapbox-gl';
 
 // 기도 중 내 불빛 → 교회로 가는 빛 (교회에 빛 보내기 2·3단계).
 // 대권(지구 위 최단) 곡선을 희미한 길 + 그 위를 흘러가는 빛 한 줄기로 그린다.
-// 'church'는 내 교회로 가는 또렷한 빛 한 줄(0016), 'neighbors'는 온기를 나누는 이웃 교회로 가는 희미한 빛(0017).
+// 'church'는 내 교회로 가는 또렷한 빛 한 줄(0016), 'neighbors'는 온기를 나누는 이웃 교회로 가는 희미한 빛(0017),
+// 'nation'은 기도하는 나라의 가운데로 가는 빛(0022).
 // 출발점은 화면 위 내 불빛(0.1도 격자 + 지터)이라 실제 GPS가 드러나지 않는다 (0004).
 
 const SEGMENTS = 96;
 const GOLD_LIGHT = 'rgba(245, 217, 138, 1)';
 const CLEAR = 'rgba(245, 217, 138, 0)';
 
-export type RouteKind = 'church' | 'neighbors';
+export type RouteKind = 'church' | 'neighbors' | 'nation';
 
 const STYLE = {
   church: {
@@ -29,6 +30,16 @@ const STYLE = {
     glowOpacity: 0.6,
     pulseMs: 5400,
     tail: 0.25,
+  },
+  // 나라를 위해 기도할 때 나라 가운데로 가는 빛 (0022). 교회 빛 대신 혼자 흐른다
+  nation: {
+    prefix: 'ongi-nation-route',
+    base: 'rgba(212, 164, 76, 0.35)',
+    baseWidth: [1, 2],
+    glowWidth: [2.5, 4],
+    glowOpacity: 0.9,
+    pulseMs: 4200,
+    tail: 0.18,
   },
 } as const;
 

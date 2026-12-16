@@ -224,5 +224,11 @@
     "confirm": "Prier d’ici",
     "back": "Retour",
     "close": "Fermer"
+  },
+  "nation": {
+    "cardHint": "Prions ensemble pour cette terre",
+    "pray": "Prier pour cette terre",
+    "prayingFor": "En prière pour {nation}",
+    "close": "Fermer"
   }
 }

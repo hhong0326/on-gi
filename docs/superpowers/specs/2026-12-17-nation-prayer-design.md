@@ -32,11 +32,11 @@
 
 **출시 범위**
 - 처음부터 글로벌 출시. 모든 나라를 고를 수 있고, 박해 지역 위치 숨김도 출시 전에 넣는다
-- 국경은 공개 도메인 Natural Earth의 실효 지배 기준 경계를 쓴다. 분쟁 지역은 따로 고를 수 있는 나라로 만들지 않는다
+- 국경은 Mapbox Countries v1(worldview US)을 쓴다. 분쟁 지역은 따로 고를 수 있는 나라로 만들지 않는다 ([0023](../../decisions/0023-nation-boundaries-mapbox.md))
 
 ## 만드는 방법
 **화면**
-- 나라 모양: Natural Earth 저해상도(1:110m) 국경을 `public/`에 둔다. 누르기 판정과 종착지(가운데 점) 계산에 쓴다
+- 나라 모양: Mapbox Countries v1 타일. 종착지(가운데 점)는 Natural Earth 대표점을 `src/lib/nation-centers.ts`에 둔다 (0023)
 - 그라데이션 빛: 나라 안에 미리 뿌린 점들을 Mapbox heatmap 레이어로 그린다 → 가운데가 진하고 가장자리가 옅어진다. 밝기를 천천히 바꿔 켜졌다 꺼지게 한다. 레이어 id는 `ongi-`로 시작. 새 의존성 없음
 - 나라로 가는 빛: `church-route` 방식을 다시 쓴다
 - 목록 시트: 기존 바닥 시트 규약(톤온톤 [0006](../../decisions/0006-tone-on-tone-design.md)), 문구 5개 언어
@@ -58,7 +58,7 @@
 
 ## 순서 (출시는 모두 끝난 뒤 한 번에)
 1. 글로벌 대비: 보류해 둔 폴링 간격 조절 (하루 1,000명 × 10분이면 Supabase 나가는 데이터 한도 초과)
-2. 나라 빛·나라로 가는 빛: 국경 데이터, 나라 고르기, `start_prayer`에 대상 나라 (마이그레이션은 확인받고 적용)
+2. 나라 빛·나라로 가는 빛: 나라 고르기 카드, `pray_for_nation`·`get_nation_glow` (start_prayer는 그대로)
 3. 기도 제목: 테이블·RPC, 목록 시트, 글 올리기, 신고·숨김
 4. 번역: Cloudflare 토큰(운영자가 만든다), Vercel 함수
 5. 박해 지역 위치 숨김: 나라 판정, `app_config` 목록
