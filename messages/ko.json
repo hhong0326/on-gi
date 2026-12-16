@@ -229,6 +229,29 @@
     "cardHint": "이 땅을 위해 함께 기도해요",
     "pray": "이 땅을 위해 기도하기",
     "prayingFor": "{nation}{particle} 위해 기도 중",
-    "close": "닫기"
+    "close": "닫기",
+    "viewTopics": "기도 제목 보기",
+    "topicsTitle": "{nation} 기도 제목",
+    "topicsHint": "이 땅을 위해 함께 기도하는 사람들이 나눈 제목이에요",
+    "topicsEmpty": "아직 나눈 기도 제목이 없어요",
+    "loadFailed": "불러오지 못했어요. 잠시 후 다시 열어 주세요",
+    "composePlaceholder": "이 땅을 위한 기도 제목 (100자)",
+    "post": "나누기",
+    "prayToShare": "이 땅을 위해 기도하는 동안 기도 제목을 나눌 수 있어요",
+    "showOriginal": "원문 보기",
+    "showTranslation": "번역 보기",
+    "delete": "지우기",
+    "report": "신고",
+    "reportConfirm": "신고하기",
+    "reportDone": "신고했어요",
+    "cancel": "취소",
+    "more": "더 보기",
+    "err": {
+      "prayFirst": "이 땅을 위해 먼저 기도해 주세요",
+      "oneDay": "오늘은 이 땅에 이미 기도 제목을 나눴어요",
+      "links": "링크나 아이디는 쓸 수 없어요",
+      "length": "100자 안으로 적어 주세요",
+      "generic": "나누지 못했어요. 잠시 후 다시 시도해 주세요"
+    }
   }
 }

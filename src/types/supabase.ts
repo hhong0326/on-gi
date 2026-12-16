@@ -83,46 +83,6 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"invite_codes": {
-                  Row: {
-                    "code": string,"created_at": string | null,"id": string,"is_active": boolean | null
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "code": string,"created_at"?: string | null,"id"?: string,"is_active"?: boolean | null
-                  }
-                  Update: {
-                    "code"?: string,"created_at"?: string | null,"id"?: string,"is_active"?: boolean | null
-                  }
-                  Relationships: [
-                    
-                  ]
-                },"prayer_topics": {
-                  Row: {
-                    "created_at": string | null,"id": string,"is_public": boolean | null,"is_representative": boolean | null,"prayer_id": string | null,"title": string,"user_id": string
-                  }
-                  ComputedFields: never
-                  Insert: {
-                    "created_at"?: string | null,"id"?: string,"is_public"?: boolean | null,"is_representative"?: boolean | null,"prayer_id"?: string | null,"title": string,"user_id": string
-                  }
-                  Update: {
-                    "created_at"?: string | null,"id"?: string,"is_public"?: boolean | null,"is_representative"?: boolean | null,"prayer_id"?: string | null,"title"?: string,"user_id"?: string
-                  }
-                  Relationships: [
-                    {
-      foreignKeyName: "prayer_topics_prayer_id_fkey"
-      columns: ["prayer_id"]
-isOneToOne: false
-      referencedRelation: "prayers"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "prayer_topics_user_id_fkey"
-      columns: ["user_id"]
-isOneToOne: false
-      referencedRelation: "users"
-      referencedColumns: ["id"]
-    }
-                  ]
                 },"prayers": {
                   Row: {
                     "church_id": string | null,"duration_seconds": number | null,"id": string,"lat": number,"lng": number,"prayed_at": string | null,"prior_seconds": number,"updated_at": string,"user_id": string
@@ -216,6 +176,20 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: {
               "level": number,"nation_code": string
             }[]
+                           },
+"get_nation_topics":
+{ Args: { "p_code": string,"p_lang"?: string,"p_before"?: string,"p_limit"?: number }; Returns: {
+              "body": string,"created_at": string,"id": string,"is_mine": boolean,"lang": string,"original": string,"translated": boolean
+            }[]
+                           },
+"add_nation_topic":
+{ Args: { "p_code": string,"p_body": string,"p_lang": string }; Returns: Json
+                           },
+"delete_nation_topic":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"report_nation_topic":
+{ Args: { "p_id": string }; Returns: undefined
                            },
 "get_prayer_neighbors":
 { Args: { "p_prayer_id": string }; Returns: {

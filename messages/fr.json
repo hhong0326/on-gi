@@ -229,6 +229,29 @@
     "cardHint": "Prions ensemble pour cette terre",
     "pray": "Prier pour cette terre",
     "prayingFor": "En prière pour {nation}",
-    "close": "Fermer"
+    "close": "Fermer",
+    "viewTopics": "Voir les sujets de prière",
+    "topicsTitle": "Sujets de prière pour {nation}",
+    "topicsHint": "Partagés par ceux qui prient ensemble pour cette terre",
+    "topicsEmpty": "Aucun sujet de prière pour l'instant",
+    "loadFailed": "Chargement impossible. Rouvrez dans un instant",
+    "composePlaceholder": "Un sujet de prière pour cette terre (100 caractères)",
+    "post": "Partager",
+    "prayToShare": "Vous pouvez partager un sujet pendant que vous priez pour cette terre",
+    "showOriginal": "Voir l'original",
+    "showTranslation": "Voir la traduction",
+    "delete": "Supprimer",
+    "report": "Signaler",
+    "reportConfirm": "Signaler",
+    "reportDone": "Signalé",
+    "cancel": "Annuler",
+    "more": "Voir plus",
+    "err": {
+      "prayFirst": "Priez d'abord pour cette terre",
+      "oneDay": "Vous avez déjà partagé un sujet pour cette terre aujourd'hui",
+      "links": "Les liens et identifiants ne sont pas autorisés",
+      "length": "100 caractères maximum",
+      "generic": "Partage impossible. Réessayez dans un instant"
+    }
   }
 }

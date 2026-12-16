@@ -13,6 +13,7 @@ const HIT_LAYER = 'ongi-nation-hit';
 const FILL_LAYER = 'ongi-nation-glow';
 const HEAT_LAYER = 'ongi-nation-heat';
 const SELECTED_LAYER = 'ongi-nation-selected';
+const DEST_LAYER = 'ongi-nation-dest';
 const WORLDVIEW = 'US';
 const BREATH_MS = 4800; // 한 번 켜졌다 꺼지는 시간
 const FRAME_MS = 50; // 숨쉬기 갱신 간격 (매 프레임 그리지 않는다)
@@ -45,7 +46,7 @@ function centersData(glow: NationGlow): GeoJSON.FeatureCollection<GeoJSON.Point>
     features: Object.entries(glow).flatMap(([code, level]) => {
       const c = NATION_CENTERS[code];
       if (!c) return [];
-      return [{ type: 'Feature', properties: { level }, geometry: { type: 'Point', coordinates: c } }];
+      return [{ type: 'Feature', properties: { level, code }, geometry: { type: 'Point', coordinates: c } }];
     }),
   };
 }
@@ -158,6 +159,21 @@ export function createNationLayer(map: mapboxgl.Map): NationLayer {
         paint: { 'line-color': 'rgba(245, 217, 138, 0.7)', 'line-width': 1.2, 'line-blur': 0.5 },
       }, before);
     }
+    if (!map.getLayer(DEST_LAYER)) {
+      // 빛의 종착지 — 누르면 그 나라 기도 제목
+      map.addLayer({
+        id: DEST_LAYER,
+        type: 'circle',
+        source: CENTERS_SOURCE,
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 3, 6, 5],
+          'circle-color': '#F5D98A',
+          'circle-blur': 0.4,
+          'circle-stroke-width': 6,
+          'circle-stroke-color': 'rgba(245, 217, 138, 0.15)',
+        },
+      }, before);
+    }
     startAnim();
   };
 
@@ -178,15 +194,30 @@ export function createNationLayer(map: mapboxgl.Map): NationLayer {
   return { setup, setGlow, setSelected, destroy: stopAnim };
 }
 
-/** 땅을 누르면 그 나라 코드, 바다·교회 아이콘을 누르면 null. 해제 함수를 돌려준다 */
-export function bindNationClick(map: mapboxgl.Map, onClick: (code: string | null) => void): () => void {
+export type NationClickTarget = 'land' | 'destination';
+
+/** 땅을 누르면 그 나라 코드('land'), 빛의 종착지를 누르면 ('destination'), 바다를 누르면 null.
+ *  교회 아이콘을 누르면 부르지 않는다. 해제 함수를 돌려준다 */
+export function bindNationClick(
+  map: mapboxgl.Map,
+  onClick: (code: string | null, target: NationClickTarget) => void,
+): () => void {
   const handler = (e: mapboxgl.MapMouseEvent) => {
     if (!map.getLayer(HIT_LAYER)) return;
     const churchLayers = CHURCH_LAYERS.filter((id) => map.getLayer(id));
     if (churchLayers.length > 0 && map.queryRenderedFeatures(e.point, { layers: churchLayers }).length > 0) return;
+    // 작은 점이라 손가락 크기만큼 넓게 판정한다
+    const pad = 16;
+    const box: [mapboxgl.PointLike, mapboxgl.PointLike] = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
+    const dest = map.getLayer(DEST_LAYER) ? map.queryRenderedFeatures(box, { layers: [DEST_LAYER] })[0] : undefined;
+    const destCode = dest?.properties?.code;
+    if (typeof destCode === 'string') {
+      onClick(destCode, 'destination');
+      return;
+    }
     const hit = map.queryRenderedFeatures(e.point, { layers: [HIT_LAYER] })[0];
     const code = hit?.properties?.iso_3166_1;
-    onClick(typeof code === 'string' && NATION_CENTERS[code] ? code : null);
+    onClick(typeof code === 'string' && NATION_CENTERS[code] ? code : null, 'land');
   };
   map.on('click', handler);
   return () => { map.off('click', handler); };

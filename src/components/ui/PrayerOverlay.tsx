@@ -26,6 +26,8 @@ interface PrayerOverlayProps {
   onCloseNation?: () => void;
   /** 지금 기도하는 나라 이름 (기도 중 버튼 위에 표시) */
   prayingNationName?: string | null;
+  /** 나라 기도 제목 열기 (카드의 나라 또는 기도 중인 나라) */
+  onOpenNationTopics?: () => void;
 }
 
 function formatTime(seconds: number): string {
@@ -52,6 +54,7 @@ export function PrayerOverlay({
   onPrayForNation,
   onCloseNation,
   prayingNationName = null,
+  onOpenNationTopics,
 }: PrayerOverlayProps) {
   const tn = useTranslations('nation');
   const locale = useLocale();
@@ -142,13 +145,27 @@ export function PrayerOverlay({
           >
             {tn('pray')}
           </button>
+          <button
+            onClick={onOpenNationTopics}
+            className="mt-2 h-12 w-full rounded-full text-sm text-ivory/70 transition-colors duration-300 ease-weighted hover:bg-gold/10 hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+          >
+            {tn('viewTopics')}
+          </button>
         </div>
         </div>
       )}
 
       {/* 기도하는 나라 */}
       {isPraying && prayingNationName && (
-        <p className="mb-3 text-center text-sm text-gold-light drop-shadow-glow-sm">{forNation(prayingNationName)}</p>
+        <div className="pointer-events-auto mb-1 flex justify-center">
+          <button
+            onClick={onOpenNationTopics}
+            className="flex h-12 items-center gap-2 rounded-full px-4 text-sm text-gold-light drop-shadow-glow-sm transition-colors duration-300 ease-weighted hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+          >
+            {forNation(prayingNationName)}
+            <span className="text-ivory/45">· {tn('viewTopics')}</span>
+          </button>
+        </div>
       )}
 
       {/* CTA Button — pb-24: 하단 플로팅 탭바(bottom-4 + 높이 64px) 위로 16px 간격 */}

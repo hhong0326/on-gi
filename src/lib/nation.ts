@@ -42,3 +42,72 @@ export async function fetchNationGlow(supabase: SupabaseClient): Promise<NationG
   for (const row of data ?? []) glow[row.nation_code] = row.level;
   return glow;
 }
+
+// ─── 나라 기도 제목 (0022 3단계) ───
+// 쓴 사람 이름은 받지 않는다. 읽는 사람 언어의 번역이 있으면 body가 번역, original이 원문
+
+export interface NationTopic {
+  id: string;
+  body: string;
+  original: string;
+  lang: string;
+  translated: boolean;
+  isMine: boolean;
+  createdAt: string;
+}
+
+export const NATION_TOPIC_MAX = 100;
+export const NATION_TOPICS_PAGE = 20;
+
+export type NationTopicError = 'prayFirst' | 'oneDay' | 'links' | 'length' | 'generic';
+
+export async function fetchNationTopics(
+  supabase: SupabaseClient,
+  code: string,
+  lang: string,
+  before?: string,
+): Promise<NationTopic[]> {
+  const { data, error } = await supabase.rpc('get_nation_topics', {
+    p_code: code,
+    p_lang: lang,
+    p_before: before,
+    p_limit: NATION_TOPICS_PAGE,
+  });
+  if (error) throw error;
+  return (data ?? []).map((r) => ({
+    id: r.id,
+    body: r.body,
+    original: r.original,
+    lang: r.lang,
+    translated: r.translated,
+    isMine: r.is_mine,
+    createdAt: r.created_at,
+  }));
+}
+
+/** 실패하면 사용자에게 보여 줄 이유를 돌려준다 */
+export async function addNationTopic(
+  supabase: SupabaseClient,
+  code: string,
+  body: string,
+  lang: string,
+): Promise<NationTopicError | null> {
+  const { error } = await supabase.rpc('add_nation_topic', { p_code: code, p_body: body, p_lang: lang });
+  if (!error) return null;
+  const m = error.message;
+  if (m.includes('pray first')) return 'prayFirst';
+  if (m.includes('one per day')) return 'oneDay';
+  if (m.includes('links not allowed')) return 'links';
+  if (m.includes('invalid length')) return 'length';
+  return 'generic';
+}
+
+export async function deleteNationTopic(supabase: SupabaseClient, id: string): Promise<void> {
+  const { error } = await supabase.rpc('delete_nation_topic', { p_id: id });
+  if (error) throw error;
+}
+
+export async function reportNationTopic(supabase: SupabaseClient, id: string): Promise<void> {
+  const { error } = await supabase.rpc('report_nation_topic', { p_id: id });
+  if (error) throw error;
+}

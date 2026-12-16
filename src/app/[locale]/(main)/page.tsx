@@ -27,6 +27,7 @@ import { SettingsView } from '@/components/ui/SettingsView';
 import { EasterEggModal } from '@/components/ui/EasterEggModal';
 import { ChurchView } from '@/components/church/ChurchView';
 import { PrayerLocationSheet } from '@/components/ui/PrayerLocationSheet';
+import { NationTopicsSheet } from '@/components/ui/NationTopicsSheet';
 import { ChurchInviteSheet } from '@/components/church/ChurchInviteSheet';
 
 // 내 교회가 없는 사람에게 기도 시작 시 안내는 하루 한 번만 (기기 로컬 기록)
@@ -56,6 +57,7 @@ export default function MainPage() {
   // 땅을 눌러 고른 나라(카드)와 지금 기도하는 나라 (0022)
   const [selectedNation, setSelectedNation] = useState<string | null>(null);
   const [prayerNationCode, setPrayerNationCode] = useState<string | null>(null);
+  const [topicsNation, setTopicsNation] = useState<string | null>(null);
   const prayerNation = useMemo(() => nationOf(prayerNationCode), [prayerNationCode]);
   const [showSettings, setShowSettings] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
@@ -213,7 +215,12 @@ export default function MainPage() {
       .catch(() => {}); // 기록이 실패해도 기도는 그대로
   }, [activePrayerId, prayerNationCode, refreshNationGlow]);
 
-  const handleNationClick = useCallback((code: string | null) => {
+  // 빛의 종착지를 누르면 기도 제목, 땅을 누르면 (기도 중이 아닐 때) 나라 카드
+  const handleNationClick = useCallback((code: string | null, target: 'land' | 'destination') => {
+    if (target === 'destination' && code) {
+      setTopicsNation(code);
+      return;
+    }
     if (state.isPraying) return;
     setSelectedNation(code);
   }, [state.isPraying]);
@@ -330,6 +337,16 @@ export default function MainPage() {
         />
       )}
 
+      {topicsNation && (
+        <NationTopicsSheet
+          key={topicsNation}
+          code={topicsNation}
+          name={nationName(topicsNation, locale)}
+          canWrite={state.isPraying && prayerNationCode === topicsNation}
+          onClose={() => setTopicsNation(null)}
+        />
+      )}
+
       {locationSheet && (
         <PrayerLocationSheet
           key={`${locationSheet.purpose}-${locationSheet.step}`}
@@ -360,6 +377,7 @@ export default function MainPage() {
             selectedNationName={selectedNation ? nationName(selectedNation, locale) : null}
             onPrayForNation={() => handleTogglePrayer(selectedNation)}
             onCloseNation={() => setSelectedNation(null)}
+            onOpenNationTopics={() => setTopicsNation(state.isPraying ? prayerNationCode : selectedNation)}
             prayingNationName={state.isPraying && prayerNationCode ? nationName(prayerNationCode, locale) : null}
             nickname={state.nickname}
             showSpinButton={spinAvailable}

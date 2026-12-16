@@ -229,6 +229,29 @@
     "cardHint": "Pray together for this land",
     "pray": "Pray for this land",
     "prayingFor": "Praying for {nation}",
-    "close": "Close"
+    "close": "Close",
+    "viewTopics": "See prayer requests",
+    "topicsTitle": "Prayer requests for {nation}",
+    "topicsHint": "Shared by people praying together for this land",
+    "topicsEmpty": "No prayer requests yet",
+    "loadFailed": "Couldn't load. Please open again in a moment",
+    "composePlaceholder": "A prayer request for this land (100 characters)",
+    "post": "Share",
+    "prayToShare": "You can share a prayer request while praying for this land",
+    "showOriginal": "Show original",
+    "showTranslation": "Show translation",
+    "delete": "Delete",
+    "report": "Report",
+    "reportConfirm": "Report it",
+    "reportDone": "Reported",
+    "cancel": "Cancel",
+    "more": "Load more",
+    "err": {
+      "prayFirst": "Please pray for this land first",
+      "oneDay": "You've already shared a request for this land today",
+      "links": "Links and handles aren't allowed",
+      "length": "Please keep it within 100 characters",
+      "generic": "Couldn't share. Please try again in a moment"
+    }
   }
 }

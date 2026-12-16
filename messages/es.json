@@ -229,6 +229,29 @@
     "cardHint": "Oremos juntos por esta tierra",
     "pray": "Orar por esta tierra",
     "prayingFor": "Orando por {nation}",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "viewTopics": "Ver peticiones",
+    "topicsTitle": "Peticiones por {nation}",
+    "topicsHint": "Compartidas por quienes oran juntos por esta tierra",
+    "topicsEmpty": "Aún no hay peticiones",
+    "loadFailed": "No se pudo cargar. Vuelve a abrir en un momento",
+    "composePlaceholder": "Una petición por esta tierra (100 caracteres)",
+    "post": "Compartir",
+    "prayToShare": "Puedes compartir una petición mientras oras por esta tierra",
+    "showOriginal": "Ver original",
+    "showTranslation": "Ver traducción",
+    "delete": "Borrar",
+    "report": "Denunciar",
+    "reportConfirm": "Denunciar",
+    "reportDone": "Denunciado",
+    "cancel": "Cancelar",
+    "more": "Ver más",
+    "err": {
+      "prayFirst": "Primero ora por esta tierra",
+      "oneDay": "Hoy ya compartiste una petición por esta tierra",
+      "links": "No se permiten enlaces ni usuarios",
+      "length": "Escribe 100 caracteres como máximo",
+      "generic": "No se pudo compartir. Inténtalo de nuevo en un momento"
+    }
   }
 }
