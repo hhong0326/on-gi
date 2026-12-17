@@ -64,6 +64,7 @@ export default function MainPage() {
   const [completedDuration, setCompletedDuration] = useState<number | null>(null);
   const [completedPrayerId, setCompletedPrayerId] = useState<string | null>(null);
   const [completedTogether, setCompletedTogether] = useState(0);
+  const [completedNation, setCompletedNation] = useState<string | null>(null);
   // 기도 위치 고르기 시트 — 'start'는 고른 뒤 바로 기도 시작, 'settings'는 저장만 (0019)
   const [locationSheet, setLocationSheet] = useState<{ purpose: 'start' | 'settings'; step: 'intro' | 'map' } | null>(null);
   const [showChurch, setShowChurch] = useState(false);
@@ -91,6 +92,7 @@ export default function MainPage() {
   // nation이 있으면 그 나라를 위한 기도, 없으면 일반 기도
   const handleTogglePrayer = async (nation: string | null = null) => {
     if (state.isPraying) {
+      const endedNation = prayerNationCode;
       setPrayerNationCode(null);
       getPrayerAudio().stop();
       // Capture elapsed before state resets
@@ -102,6 +104,7 @@ export default function MainPage() {
       if (elapsed > 0) {
         setCompletedPrayerId(endedPrayerId);
         setCompletedTogether(together);
+        setCompletedNation(endedNation);
         setCompletedDuration(elapsed);
       }
       refreshChurch();
@@ -166,6 +169,7 @@ export default function MainPage() {
     setCompletedDuration(null);
     setCompletedPrayerId(null);
     setCompletedTogether(0);
+    setCompletedNation(null);
   }, []);
 
   const openChurch = () => {
@@ -319,6 +323,7 @@ export default function MainPage() {
           durationSeconds={completedDuration}
           prayerId={completedPrayerId}
           togetherCount={completedTogether}
+          nation={completedNation ? { code: completedNation, name: nationName(completedNation, locale) } : null}
           onClose={closeCompleteModal}
           onFindChurch={() => {
             closeCompleteModal();

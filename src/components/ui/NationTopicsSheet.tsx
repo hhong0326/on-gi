@@ -154,6 +154,8 @@ export function NationTopicsSheet({ code, name, canWrite, onClose }: NationTopic
                 placeholder={t('composePlaceholder')}
                 rows={2}
                 maxLength={NATION_TOPIC_MAX}
+                // 기도 중 "기도 제목 나누기"로 열었을 때 바로 쓸 수 있게
+                autoFocus
                 className="w-full resize-none bg-transparent text-base text-ivory placeholder:text-ivory/30 focus:outline-none"
               />
               <div className="mt-2 flex items-center justify-between gap-2">

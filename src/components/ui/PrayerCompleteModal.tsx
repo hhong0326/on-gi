@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import {useTranslations} from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { HandsPraying } from '@phosphor-icons/react';
 import { fetchPrayerContribution, levelProgress, type PrayerContribution } from '@/lib/church';
 import { formatDuration, hasBatchim } from '@/lib/format';
+import { addNationTopic, NATION_TOPIC_MAX, type NationTopicError } from '@/lib/nation';
 import { createClient } from '@/lib/supabase/client';
 
 interface PrayerCompleteModalProps {
@@ -12,6 +13,8 @@ interface PrayerCompleteModalProps {
   prayerId: string | null;
   /** 기도를 마칠 때 함께 기도하던 다른 사람 수 */
   togetherCount: number;
+  /** 나라를 위한 기도였으면 그 나라 — 마치면서 기도 제목을 바로 나눌 수 있다 (0022) */
+  nation?: { code: string; name: string } | null;
   onClose: () => void;
   onFindChurch: () => void;
 }
@@ -29,8 +32,13 @@ async function fetchWeekDays(): Promise<number | null> {
   return typeof count === 'number' && count > 0 ? count : null;
 }
 
-export function PrayerCompleteModal({ durationSeconds, prayerId, togetherCount, onClose, onFindChurch }: PrayerCompleteModalProps) {
+export function PrayerCompleteModal({ durationSeconds, prayerId, togetherCount, nation = null, onClose, onFindChurch }: PrayerCompleteModalProps) {
   const t = useTranslations('prayer');
+  const tn = useTranslations('nation');
+  const locale = useLocale();
+  const [draft, setDraft] = useState('');
+  const [posting, setPosting] = useState(false);
+  const [postError, setPostError] = useState<NationTopicError | null>(null);
   const th = useTranslations('history');
   const tch = useTranslations('church');
   const [contribution, setContribution] = useState<PrayerContribution | null>(null);
@@ -55,10 +63,31 @@ export function PrayerCompleteModal({ durationSeconds, prayerId, togetherCount, 
 
   const hasChurchInfo = (!!contribution && (!!contribution.church || contribution.neighborCount > 0)) || weekDays !== null;
 
+  // 나라 기도는 기도 제목을 쓸 시간이 필요해 저절로 닫지 않는다
   useEffect(() => {
+    if (nation) return;
     const timer = setTimeout(onClose, hasChurchInfo ? AUTO_CLOSE_WITH_CHURCH_MS : AUTO_CLOSE_MS);
     return () => clearTimeout(timer);
-  }, [onClose, hasChurchInfo]);
+  }, [onClose, hasChurchInfo, nation]);
+
+  // 아멘: 기도 제목을 썼으면 나누고 닫는다. 비어 있으면 그냥 닫는다
+  const handleAmen = async () => {
+    const body = draft.trim();
+    if (!nation || !body) {
+      onClose();
+      return;
+    }
+    if (posting) return;
+    setPosting(true);
+    setPostError(null);
+    const err = await addNationTopic(createClient(), nation.code, body, locale);
+    setPosting(false);
+    if (err) {
+      setPostError(err);
+      return;
+    }
+    onClose();
+  };
 
   const duration = formatDuration(durationSeconds, {
     seconds: th('seconds'),
@@ -106,12 +135,32 @@ export function PrayerCompleteModal({ durationSeconds, prayerId, togetherCount, 
           </div>
         )}
 
+        {nation && (
+          <div className="mt-6 w-full rounded-2xl border border-gold/15 bg-gold/5 p-3 text-left">
+            <label htmlFor="complete-nation-topic" className="text-xs text-ivory/45">{tn('completeTopicLabel')}</label>
+            <textarea
+              id="complete-nation-topic"
+              value={draft}
+              onChange={(e) => { setDraft(e.target.value.slice(0, NATION_TOPIC_MAX)); setPostError(null); }}
+              placeholder={tn('completeTopicPlaceholder')}
+              rows={2}
+              maxLength={NATION_TOPIC_MAX}
+              className="mt-1 w-full resize-none bg-transparent text-base text-ivory placeholder:text-ivory/30 focus:outline-none"
+            />
+            <div className="flex justify-end">
+              <span className="font-mono text-xs text-ivory/30">{draft.length}/{NATION_TOPIC_MAX}</span>
+            </div>
+            {postError && <p className="mt-1 text-sm text-gold-light">{tn(`err.${postError}`)}</p>}
+          </div>
+        )}
+
         <div className="mt-6">
           <button
-            onClick={onClose}
-            className="h-12 rounded-full border border-gold/30 bg-gold/10 px-8 text-base font-semibold text-gold-light transition-[background-color,transform] duration-300 ease-weighted hover:bg-gold/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 active:scale-[0.98]"
+            onClick={handleAmen}
+            disabled={posting}
+            className="h-12 rounded-full border border-gold/30 bg-gold/10 px-8 text-base font-semibold text-gold-light transition-[background-color,transform] duration-300 ease-weighted hover:bg-gold/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 active:scale-[0.98] disabled:opacity-40"
           >
-            {t('amen')}
+            <span className={posting ? 'animate-pulse' : undefined}>{draft.trim() && nation ? tn('shareAndAmen') : t('amen')}</span>
           </button>
         </div>
       </div>

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import {useLocale, useTranslations} from 'next-intl';
-import { ArrowsClockwise, SpeakerHigh, SpeakerSlash, X } from '@phosphor-icons/react';
+import { ArrowsClockwise, PencilSimple, SpeakerHigh, SpeakerSlash, X } from '@phosphor-icons/react';
 import { appConfig } from '@/lib/app-config';
 import { getPrayerAudio } from '@/lib/audio';
 import { hasBatchim } from '@/lib/format';
@@ -155,15 +155,15 @@ export function PrayerOverlay({
         </div>
       )}
 
-      {/* 기도하는 나라 */}
+      {/* 기도하는 나라 — 기도 제목은 기도하는 동안 바로 나눌 수 있다 */}
       {isPraying && prayingNationName && (
-        <div className="pointer-events-auto mb-1 flex justify-center">
+        <div className="pointer-events-auto mb-2 flex flex-col items-center gap-1">
+          <p className="text-sm text-gold-light drop-shadow-glow-sm">{forNation(prayingNationName)}</p>
           <button
             onClick={onOpenNationTopics}
-            className="flex h-12 items-center gap-2 rounded-full px-4 text-sm text-gold-light drop-shadow-glow-sm transition-colors duration-300 ease-weighted hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+            className="flex h-12 items-center gap-2 rounded-full border border-gold/30 bg-night/60 px-5 text-sm font-semibold text-gold-light backdrop-blur-md transition-[background-color,border-color,transform] duration-300 ease-weighted hover:border-gold/60 hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 active:scale-[0.98]"
           >
-            {forNation(prayingNationName)}
-            <span className="text-ivory/45">· {tn('viewTopics')}</span>
+            <PencilSimple size={16} /> {tn('shareTopic')}
           </button>
         </div>
       )}
