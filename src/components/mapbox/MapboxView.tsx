@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import {useTranslations} from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 
@@ -9,6 +9,7 @@ import '@/components/mapbox/church-popup.css';
 import '@/components/shared/prayer-light.css';
 import { bindChurchPopup, syncChurchLayer } from '@/components/mapbox/church-layer';
 import { createChurchRoute, type ChurchRoute } from '@/components/mapbox/church-route';
+import { localizeMapLabels } from '@/components/mapbox/map-language';
 import { bindNationClick, createNationLayer, type NationLayer } from '@/components/mapbox/nation-layer';
 import { createPrayerLightElement } from '@/components/shared/prayer-light';
 import { applyToneOnTone } from '@/lib/map-tone';
@@ -118,6 +119,10 @@ function createBulbMarkerElement(onClick?: () => void): HTMLElement {
 export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = NO_NEIGHBORS, nationGlow = NO_GLOW, prayingNation = null, selectedNation = null, onNationClick, mapStyle = 'dark', fogPreset = 'ember', hideLabels = false, isPraying = false, userPosition = null, onEasterEggClick, onSpinAvailableChange, resumeSpinRef }: MapboxViewProps) {
   const t = useTranslations('common');
   const ttime = useTranslations('time');
+  // 지도 글자를 앱 언어로 (스타일을 불러올 때마다 적용)
+  const locale = useLocale();
+  const localeRef = useRef(locale);
+  localeRef.current = locale;
   const tprayer = useTranslations('prayer');
   const tchurch = useTranslations('church');
   const mineLabelRef = useRef('');
@@ -169,6 +174,7 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
     map.on('style.load', () => {
       map.setFog(FOG_PRESETS[fogPreset]);
       if (mapStyle === 'dark') applyToneOnTone(map);
+      localizeMapLabels(map, localeRef.current);
       if (hideLabels) {
         map.getStyle().layers?.forEach((layer) => {
           if (layer.type === 'symbol' && !layer.id.startsWith('ongi-')) {
@@ -264,6 +270,7 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
     map.once('style.load', () => {
       map.setFog(FOG_PRESETS[fogPreset]);
       if (mapStyle === 'dark') applyToneOnTone(map);
+      localizeMapLabels(map, localeRef.current);
       if (hideLabels) {
         map.getStyle().layers?.forEach((layer) => {
           if (layer.type === 'symbol' && !layer.id.startsWith('ongi-')) {

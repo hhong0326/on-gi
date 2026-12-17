@@ -232,6 +232,7 @@
     "close": "Close",
     "viewTopics": "See prayer requests",
     "shareTopic": "Share a prayer request",
+    "tapHint": "Tap a country to pray for that land",
     "completeTopicLabel": "A prayer request for this land (optional)",
     "completeTopicPlaceholder": "Write what others can pray for",
     "shareAndAmen": "Share & Amen",

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import {useLocale, useTranslations} from 'next-intl';
-import { ArrowsClockwise, PencilSimple, SpeakerHigh, SpeakerSlash, X } from '@phosphor-icons/react';
+import { ArrowsClockwise, GlobeHemisphereEast, PencilSimple, SpeakerHigh, SpeakerSlash, X } from '@phosphor-icons/react';
 import { appConfig } from '@/lib/app-config';
 import { getPrayerAudio } from '@/lib/audio';
 import { hasBatchim } from '@/lib/format';
@@ -20,6 +20,9 @@ interface PrayerOverlayProps {
   showChurchNudge?: boolean;
   onChurchNudgeFind?: () => void;
   onChurchNudgeDismiss?: () => void;
+  /** 처음 한 번 "나라를 누르면 기도할 수 있어요" (0022) */
+  showNationHint?: boolean;
+  onNationHintDismiss?: () => void;
   // 땅을 눌러 고른 나라 (0022) — 이름이 있으면 시작 버튼 대신 나라 카드
   selectedNationName?: string | null;
   onPrayForNation?: () => void;
@@ -50,6 +53,8 @@ export function PrayerOverlay({
   showChurchNudge = false,
   onChurchNudgeFind,
   onChurchNudgeDismiss,
+  showNationHint = false,
+  onNationHintDismiss,
   selectedNationName = null,
   onPrayForNation,
   onCloseNation,
@@ -112,6 +117,21 @@ export function PrayerOverlay({
             onClick={onChurchNudgeDismiss}
             aria-label={tch('nudgeDismiss')}
             className="shrink-0 rounded-full p-2 text-ivory/45 transition-colors duration-300 ease-weighted hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
+
+      {/* 나라를 누를 수 있다는 안내 (처음 한 번) */}
+      {showNationHint && !showChurchNudge && (
+        <div className="pointer-events-auto mx-6 mb-3 flex items-center gap-3 rounded-2xl border border-gold/20 bg-night/80 py-3 pl-4 pr-2 backdrop-blur-md motion-safe:animate-[nudge-in_500ms_cubic-bezier(0.22,1,0.36,1)]">
+          <GlobeHemisphereEast size={20} className="shrink-0 text-gold" />
+          <p className="flex-1 text-sm text-ivory/70">{tn('tapHint')}</p>
+          <button
+            onClick={onNationHintDismiss}
+            aria-label={tn('close')}
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-ivory/45 transition-colors duration-300 ease-weighted hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
           >
             <X size={16} />
           </button>

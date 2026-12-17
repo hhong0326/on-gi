@@ -45,6 +45,21 @@ function takeDailyChurchNudge(): boolean {
   }
 }
 
+// 나라를 누를 수 있다는 안내는 기기마다 처음 한 번만
+const NATION_HINT_KEY = 'ongi-nation-hint-seen';
+const NATION_HINT_DELAY_MS = 2500;
+const NATION_HINT_MS = 7000;
+
+function takeNationHint(): boolean {
+  try {
+    if (localStorage.getItem(NATION_HINT_KEY)) return false;
+    localStorage.setItem(NATION_HINT_KEY, '1');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 const MapboxView = dynamic(
   () => import('@/components/mapbox/MapboxView').then((m) => m.MapboxView),
   { ssr: false }
@@ -119,7 +134,7 @@ export default function MainPage() {
       return;
     }
     if (saved.mode === 'manual') {
-      await startPrayerAt({ lat: saved.lat, lng: saved.lng });
+      await startPrayerAt({ lat: saved.lat, lng: saved.lng }, false, nation);
       return;
     }
     // 위치를 기다리는 동안 iOS 제스처 허용이 끝날 수 있어 음악은 먼저 튼다
@@ -130,7 +145,7 @@ export default function MainPage() {
       setLocationSheet({ purpose: 'start', step: 'map' });
       return;
     }
-    await startPrayerAt(pos, true);
+    await startPrayerAt(pos, true, nation);
   };
 
   // 사용자 제스처 콜스택 안에서(await 이전) 재생해야 iOS 자동재생 정책을 통과한다
@@ -139,9 +154,10 @@ export default function MainPage() {
     if (appConfig.features.audio) getPrayerAudio().play();
   };
 
-  const startPrayerAt = async (pos: { lat: number; lng: number }, audioStarted = false) => {
+  // 나라를 위한 기도에는 교회 안내를 띄우지 않는다 (나라 이름·기도 제목 버튼과 겹친다)
+  const startPrayerAt = async (pos: { lat: number; lng: number }, audioStarted = false, nation: string | null = null) => {
     if (!audioStarted) startAudio();
-    if (churchLoaded && !myChurch && takeDailyChurchNudge()) setShowChurchNudge(true);
+    if (!nation && churchLoaded && !myChurch && takeDailyChurchNudge()) setShowChurchNudge(true);
     await state.handleTogglePrayer(pos);
   };
 
@@ -153,7 +169,7 @@ export default function MainPage() {
   const handleLocationChosen = (pos: { lat: number; lng: number }) => {
     const purpose = locationSheet?.purpose;
     setLocationSheet(null);
-    if (purpose === 'start') startPrayerAt(pos, true);
+    if (purpose === 'start') startPrayerAt(pos, true, prayerNationCode);
   };
 
   const handleLocationClose = () => {
@@ -203,6 +219,22 @@ export default function MainPage() {
   // Render map immediately so the Mapbox chunk/WebGL/tiles load in parallel
   // with Supabase auth + data queries; only overlay UI waits for readiness.
   const uiReady = state.ready && !!state.nickname;
+
+  // 처음 들어온 사람에게 "나라를 누르면 기도할 수 있어요"를 한 번 보여 준다
+  const [showNationHint, setShowNationHint] = useState(false);
+  useEffect(() => {
+    if (!uiReady || state.isPraying) return;
+    const show = setTimeout(() => {
+      if (takeNationHint()) setShowNationHint(true);
+    }, NATION_HINT_DELAY_MS);
+    return () => clearTimeout(show);
+  }, [uiReady, state.isPraying]);
+  useEffect(() => {
+    if (!showNationHint) return;
+    const hide = setTimeout(() => setShowNationHint(false), NATION_HINT_MS);
+    return () => clearTimeout(hide);
+  }, [showNationHint]);
+
   const { church: myChurch, loaded: churchLoaded, refresh: refreshChurch } = useMyChurch(uiReady);
   const { churches: churchMarkers, refresh: refreshChurchMap } = useChurchMap(uiReady);
   const activePrayerId = state.isPraying ? state.points.find((p) => p.isUser && p.isActive)?.id ?? null : null;
@@ -223,10 +255,12 @@ export default function MainPage() {
   }, [activePrayerId, prayerNationCode, refreshNationGlow]);
 
   // 땅을 누르면 (기도 중이 아닐 때) 나라 카드. 기도 제목은 카드나 기도 중 라벨에서 연다
+  const isPraying = state.isPraying;
   const handleNationClick = useCallback((code: string | null) => {
-    if (state.isPraying) return;
+    setShowNationHint(false);
+    if (isPraying) return;
     setSelectedNation(code);
-  }, [state.isPraying]);
+  }, [isPraying, setShowNationHint]);
   const handleChurchChanged = async () => {
     await Promise.all([refreshChurch(), refreshChurchMap()]);
   };
@@ -389,6 +423,8 @@ export default function MainPage() {
             showChurchNudge={showChurchNudge}
             onChurchNudgeFind={openChurch}
             onChurchNudgeDismiss={() => setShowChurchNudge(false)}
+            showNationHint={showNationHint && !state.isPraying && !selectedNation}
+            onNationHintDismiss={() => setShowNationHint(false)}
           />
         </div>
       )}
