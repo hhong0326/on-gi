@@ -205,22 +205,21 @@ export default function MainPage() {
   const neighborChurches = usePrayerNeighbors(activePrayerId);
   const { glow: nationGlow, refresh: refreshNationGlow } = useNationGlow(uiReady);
 
-  // 기도가 시작되면 그 나라를 위해 기도했다고 남긴다 (기도 하나에 한 번)
+  // 기도가 시작되면 그 나라를 위해 기도했다고 남긴다.
+  // 기도 행은 사용자당 하루 1개라 id가 하루 내내 같다 → 기도 id와 나라를 함께 보고 한 번씩만
   const recordedPrayerRef = useRef<string | null>(null);
   useEffect(() => {
-    if (!activePrayerId || !prayerNationCode || recordedPrayerRef.current === activePrayerId) return;
-    recordedPrayerRef.current = activePrayerId;
+    if (!activePrayerId || !prayerNationCode) return;
+    const key = `${activePrayerId}:${prayerNationCode}`;
+    if (recordedPrayerRef.current === key) return;
+    recordedPrayerRef.current = key;
     prayForNation(createClient(), prayerNationCode)
       .then(refreshNationGlow)
       .catch(() => {}); // 기록이 실패해도 기도는 그대로
   }, [activePrayerId, prayerNationCode, refreshNationGlow]);
 
-  // 빛의 종착지를 누르면 기도 제목, 땅을 누르면 (기도 중이 아닐 때) 나라 카드
-  const handleNationClick = useCallback((code: string | null, target: 'land' | 'destination') => {
-    if (target === 'destination' && code) {
-      setTopicsNation(code);
-      return;
-    }
+  // 땅을 누르면 (기도 중이 아닐 때) 나라 카드. 기도 제목은 카드나 기도 중 라벨에서 연다
+  const handleNationClick = useCallback((code: string | null) => {
     if (state.isPraying) return;
     setSelectedNation(code);
   }, [state.isPraying]);

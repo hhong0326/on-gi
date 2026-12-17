@@ -9,7 +9,7 @@ import '@/components/mapbox/church-popup.css';
 import '@/components/shared/prayer-light.css';
 import { bindChurchPopup, syncChurchLayer } from '@/components/mapbox/church-layer';
 import { createChurchRoute, type ChurchRoute } from '@/components/mapbox/church-route';
-import { bindNationClick, createNationLayer, type NationClickTarget, type NationLayer } from '@/components/mapbox/nation-layer';
+import { bindNationClick, createNationLayer, type NationLayer } from '@/components/mapbox/nation-layer';
 import { createPrayerLightElement } from '@/components/shared/prayer-light';
 import { applyToneOnTone } from '@/lib/map-tone';
 import type { ChurchMarker } from '@/lib/church';
@@ -73,8 +73,8 @@ interface MapboxViewProps {
   prayingNation?: Nation | null;
   /** 카드로 고른 나라 (국경선을 밝힌다) */
   selectedNation?: string | null;
-  /** 땅을 누르면 나라 코드('land'), 빛의 종착지를 누르면 ('destination'), 바다를 누르면 null */
-  onNationClick?: (code: string | null, target: NationClickTarget) => void;
+  /** 땅을 누르면 나라 코드, 바다를 누르면 null */
+  onNationClick?: (code: string | null) => void;
   mapStyle?: MapboxStyle;
   fogPreset?: FogPreset;
   hideLabels?: boolean;
@@ -188,7 +188,7 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
     nationRouteRef.current = createChurchRoute(map, 'nation');
     nationLayerRef.current = createNationLayer(map);
     const unbindChurchPopup = bindChurchPopup(map, () => mineLabelRef.current);
-    const unbindNationClick = bindNationClick(map, (code, target) => onNationClickRef.current?.(code, target));
+    const unbindNationClick = bindNationClick(map, (code) => onNationClickRef.current?.(code));
 
     // Auto-spin: only on initial load, stops permanently on first touch
     function spin() {
