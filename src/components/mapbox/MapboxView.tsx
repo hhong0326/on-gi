@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
@@ -83,6 +83,9 @@ interface MapboxViewProps {
   userPosition?: { lat: number; lng: number } | null;
   onEasterEggClick?: () => void;
   onSpinAvailableChange?: (available: boolean) => void;
+  /** 지구본이 도는지 바뀔 때마다 알린다 (돌리기 버튼 켜짐/꺼짐과 맞춘다) */
+  onSpinningChange?: (spinning: boolean) => void;
+  /** 돌리기 버튼: 돌고 있으면 멈추고, 멈춰 있으면 돌린다 */
   resumeSpinRef?: React.RefObject<(() => void) | null>;
 }
 
@@ -116,7 +119,7 @@ function createBulbMarkerElement(onClick?: () => void): HTMLElement {
   return el;
 }
 
-export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = NO_NEIGHBORS, nationGlow = NO_GLOW, prayingNation = null, selectedNation = null, onNationClick, mapStyle = 'dark', fogPreset = 'ember', hideLabels = false, isPraying = false, userPosition = null, onEasterEggClick, onSpinAvailableChange, resumeSpinRef }: MapboxViewProps) {
+export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = NO_NEIGHBORS, nationGlow = NO_GLOW, prayingNation = null, selectedNation = null, onNationClick, mapStyle = 'dark', fogPreset = 'ember', hideLabels = false, isPraying = false, userPosition = null, onEasterEggClick, onSpinAvailableChange, onSpinningChange, resumeSpinRef }: MapboxViewProps) {
   const t = useTranslations('common');
   const ttime = useTranslations('time');
   // 지도 글자를 앱 언어로 (스타일을 불러올 때마다 적용)
@@ -154,6 +157,14 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
   onSpinAvailableChangeRef.current = onSpinAvailableChange;
   const currentStyleRef = useRef(mapStyle);
   const spinningRef = useRef(true);
+  const onSpinningChangeRef = useRef(onSpinningChange);
+  onSpinningChangeRef.current = onSpinningChange;
+  // 도는 상태는 이 함수로만 바꿔 버튼과 늘 같게 한다
+  const setSpinning = useCallback((next: boolean) => {
+    if (spinningRef.current === next) return;
+    spinningRef.current = next;
+    onSpinningChangeRef.current?.(next);
+  }, []);
   const animFrameRef = useRef<number | null>(null);
 
   // Initialize map
@@ -207,17 +218,13 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
     }
 
     // Stop spin on user interaction (resumable via 💫 button)
-    const stopSpin = () => {
-      spinningRef.current = false;
-    };
+    const stopSpin = () => setSpinning(false);
     map.on('mousedown', stopSpin);
     map.on('touchstart', stopSpin);
 
     // Expose resume function to parent (💫 button)
     if (resumeSpinRef) {
-      resumeSpinRef.current = () => {
-        spinningRef.current = true;
-      };
+      resumeSpinRef.current = () => setSpinning(!spinningRef.current);
     }
 
     // Track zoom: spin button only available at globe-scale zoom (<= 1.6)
@@ -319,7 +326,7 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
     if (!map) return;
 
     if (isPraying && userPosition) {
-      spinningRef.current = false;
+      setSpinning(false);
       if (targetLat !== undefined && targetLng !== undefined) {
         // 날짜변경선 너머 목적지도 가까운 쪽으로 감싸도록 경도를 편다
         let toLng = targetLng;
@@ -342,7 +349,7 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
     } else if (!isPraying) {
       map.flyTo({ zoom: 1.5, duration: 2000 });
     }
-  }, [isPraying, userPosition, targetLat, targetLng]);
+  }, [isPraying, userPosition, targetLat, targetLng, setSpinning]);
 
   // 기도 중 내 불빛 → 내 교회로 가는 빛 (0016)
   useEffect(() => {

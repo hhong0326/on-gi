@@ -76,6 +76,7 @@
     "daysAgo": "Hace {n} dias"
   },
   "common": {
+    "spinGlobe": "Girar el globo",
     "nicknameSuffix": "",
     "defaultNickname": "Orador",
     "mapboxError": "El token de Mapbox no esta configurado"

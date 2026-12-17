@@ -14,7 +14,7 @@ import { appConfig } from '@/lib/app-config';
 import { getPrayerAudio } from '@/lib/audio';
 import { requestPosition } from '@/lib/bridge';
 import { readPrayerLocation } from '@/lib/prayer-location';
-import { nationName, nationOf, prayForNation } from '@/lib/nation';
+import { hasPostedTopicToday, nationName, nationOf, prayForNation } from '@/lib/nation';
 import { fetchChurchInvite, setMyChurch, type ChurchInvite } from '@/lib/church';
 import { clearPendingInvite, readPendingInvite } from '@/lib/church-invite';
 import { createClient } from '@/lib/supabase/client';
@@ -86,6 +86,7 @@ export default function MainPage() {
   const [showChurchNudge, setShowChurchNudge] = useState(false);
   const [showEasterEgg, setShowEasterEgg] = useState(false);
   const [spinAvailable, setSpinAvailable] = useState(true);
+  const [spinning, setSpinning] = useState(true);
   const resumeSpinRef = useRef<(() => void) | null>(null);
 
 
@@ -119,7 +120,8 @@ export default function MainPage() {
       if (elapsed > 0) {
         setCompletedPrayerId(endedPrayerId);
         setCompletedTogether(together);
-        setCompletedNation(endedNation);
+        // 오늘 이 나라에 이미 기도 제목을 나눴으면 완료 창에 입력칸을 두지 않는다
+        setCompletedNation(endedNation && !hasPostedTopicToday(endedNation) ? endedNation : null);
         setCompletedDuration(elapsed);
       }
       refreshChurch();
@@ -321,6 +323,7 @@ export default function MainPage() {
           userPosition={state.userPosition}
           onEasterEggClick={() => setShowEasterEgg(true)}
           onSpinAvailableChange={setSpinAvailable}
+          onSpinningChange={setSpinning}
           resumeSpinRef={resumeSpinRef}
         />
       </div>
@@ -420,6 +423,7 @@ export default function MainPage() {
             nickname={state.nickname}
             showSpinButton={spinAvailable}
             onSpinClick={() => resumeSpinRef.current?.()}
+            spinning={spinning}
             showChurchNudge={showChurchNudge}
             onChurchNudgeFind={openChurch}
             onChurchNudgeDismiss={() => setShowChurchNudge(false)}

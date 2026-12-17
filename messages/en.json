@@ -76,6 +76,7 @@
     "daysAgo": "{n} days ago"
   },
   "common": {
+    "spinGlobe": "Spin the globe",
     "nicknameSuffix": "",
     "defaultNickname": "Pray-er",
     "mapboxError": "Mapbox token is not configured"

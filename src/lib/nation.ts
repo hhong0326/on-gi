@@ -85,6 +85,37 @@ export async function fetchNationTopics(
   }));
 }
 
+// 오늘(UTC, 서버의 하루 1개 기준과 같다) 기도 제목을 나눈 나라 — 기기에만 남긴다.
+// 이미 나눈 나라는 기도를 마칠 때 입력칸을 다시 보이지 않는다
+const POSTED_KEY = 'ongi-nation-topic-posted';
+
+function todayUtc(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function readPosted(): string[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(POSTED_KEY) ?? 'null') as { date?: string; codes?: unknown } | null;
+    return raw?.date === todayUtc() && Array.isArray(raw.codes) ? raw.codes.filter((c): c is string => typeof c === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function markTopicPosted(code: string): void {
+  try {
+    const codes = readPosted();
+    if (!codes.includes(code)) codes.push(code);
+    localStorage.setItem(POSTED_KEY, JSON.stringify({ date: todayUtc(), codes }));
+  } catch {
+    // 기록하지 못해도 서버가 하루 1개를 지킨다
+  }
+}
+
+export function hasPostedTopicToday(code: string): boolean {
+  return readPosted().includes(code);
+}
+
 /** 실패하면 사용자에게 보여 줄 이유를 돌려준다 */
 export async function addNationTopic(
   supabase: SupabaseClient,
@@ -93,10 +124,16 @@ export async function addNationTopic(
   lang: string,
 ): Promise<NationTopicError | null> {
   const { error } = await supabase.rpc('add_nation_topic', { p_code: code, p_body: body, p_lang: lang });
-  if (!error) return null;
+  if (!error) {
+    markTopicPosted(code);
+    return null;
+  }
   const m = error.message;
   if (m.includes('pray first')) return 'prayFirst';
-  if (m.includes('one per day')) return 'oneDay';
+  if (m.includes('one per day')) {
+    markTopicPosted(code);
+    return 'oneDay';
+  }
   if (m.includes('links not allowed')) return 'links';
   if (m.includes('invalid length')) return 'length';
   return 'generic';

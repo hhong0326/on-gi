@@ -16,6 +16,8 @@ interface PrayerOverlayProps {
   nickname?: string | null;
   showSpinButton?: boolean;
   onSpinClick?: () => void;
+  /** 지구본이 지금 도는지 — 돌리기 버튼을 켜진/꺼진 모양으로 */
+  spinning?: boolean;
   // 내 교회가 없는 사람이 기도를 시작했을 때 보여주는 안내 (기도는 막지 않음)
   showChurchNudge?: boolean;
   onChurchNudgeFind?: () => void;
@@ -50,6 +52,7 @@ export function PrayerOverlay({
   nickname,
   showSpinButton = false,
   onSpinClick,
+  spinning = false,
   showChurchNudge = false,
   onChurchNudgeFind,
   onChurchNudgeDismiss,
@@ -217,8 +220,9 @@ export function PrayerOverlay({
         {showSpinButton && !isPraying && (
           <button
             onClick={onSpinClick}
-            className={ICON_BUTTON}
-            aria-label="resume globe spin"
+            className={spinning ? `${ICON_BUTTON.replace('text-ivory/70', 'text-gold')} drop-shadow-glow-sm` : ICON_BUTTON}
+            aria-label={tc('spinGlobe')}
+            aria-pressed={spinning}
           >
             <ArrowsClockwise size={24} />
           </button>

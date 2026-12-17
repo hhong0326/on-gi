@@ -76,6 +76,7 @@
     "daysAgo": "{n}일 전"
   },
   "common": {
+    "spinGlobe": "온 땅 돌리기",
     "nicknameSuffix": "님",
     "defaultNickname": "기도자",
     "mapboxError": "Mapbox 토큰이 설정되지 않았습니다"

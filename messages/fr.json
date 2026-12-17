@@ -76,6 +76,7 @@
     "daysAgo": "Il y a {n} jours"
   },
   "common": {
+    "spinGlobe": "Faire tourner le globe",
     "nicknameSuffix": "",
     "defaultNickname": "Prieur",
     "mapboxError": "Le token Mapbox n'est pas configure"
