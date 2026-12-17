@@ -259,5 +259,22 @@
       "length": "100자 안으로 적어 주세요",
       "generic": "나누지 못했어요. 잠시 후 다시 시도해 주세요"
     }
+  },
+  "install": {
+      "settingsLabel": "앱으로 설치",
+      "install": "설치",
+      "howTo": "방법 보기",
+      "nudge": "홈 화면에 두면 매일 기도하기 쉬워요",
+      "nudgeCta": "설치하기",
+      "iosTitle": "홈 화면에 추가하기",
+      "iosStep1": "아래 공유 버튼을 눌러요",
+      "iosStep2": "'홈 화면에 추가'를 골라요",
+      "iosStep3": "오른쪽 위 '추가'를 눌러요",
+      "inappTitle": "브라우저에서 열어 주세요",
+      "inappBody": "이 화면에서는 앱으로 설치할 수 없어요. 크롬이나 사파리에서 열면 설치할 수 있어요.",
+      "openExternal": "브라우저로 열기",
+      "copyLink": "주소 복사",
+      "copied": "복사했어요",
+      "close": "닫기"
   }
 }

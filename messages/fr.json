@@ -259,5 +259,22 @@
       "length": "100 caractères maximum",
       "generic": "Partage impossible. Réessayez dans un instant"
     }
+  },
+  "install": {
+      "settingsLabel": "Installer l'app",
+      "install": "Installer",
+      "howTo": "Comment faire",
+      "nudge": "Gardez-la sur l'écran d'accueil pour prier chaque jour",
+      "nudgeCta": "Installer",
+      "iosTitle": "Ajouter à l'écran d'accueil",
+      "iosStep1": "Touchez le bouton Partager en bas",
+      "iosStep2": "Choisissez « Sur l'écran d'accueil »",
+      "iosStep3": "Touchez « Ajouter » en haut à droite",
+      "inappTitle": "Ouvrez-la dans votre navigateur",
+      "inappBody": "Impossible d'installer l'app ici. Ouvrez-la dans Chrome ou Safari pour l'installer.",
+      "openExternal": "Ouvrir dans le navigateur",
+      "copyLink": "Copier le lien",
+      "copied": "Copié",
+      "close": "Fermer"
   }
 }

@@ -259,5 +259,22 @@
       "length": "Escreva no máximo 100 caracteres",
       "generic": "Não foi possível compartilhar. Tente novamente em instantes"
     }
+  },
+  "install": {
+      "settingsLabel": "Instalar como app",
+      "install": "Instalar",
+      "howTo": "Como fazer",
+      "nudge": "Deixe na tela inicial para orar todos os dias",
+      "nudgeCta": "Instalar",
+      "iosTitle": "Adicionar à Tela de Início",
+      "iosStep1": "Toque no botão Compartilhar abaixo",
+      "iosStep2": "Escolha 'Adicionar à Tela de Início'",
+      "iosStep3": "Toque em 'Adicionar' no canto superior direito",
+      "inappTitle": "Abra no seu navegador",
+      "inappBody": "Não é possível instalar o app aqui. Abra no Chrome ou Safari para instalar.",
+      "openExternal": "Abrir no navegador",
+      "copyLink": "Copiar link",
+      "copied": "Copiado",
+      "close": "Fechar"
   }
 }

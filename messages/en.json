@@ -259,5 +259,22 @@
       "length": "Please keep it within 100 characters",
       "generic": "Couldn't share. Please try again in a moment"
     }
+  },
+  "install": {
+      "settingsLabel": "Install as app",
+      "install": "Install",
+      "howTo": "How to",
+      "nudge": "Keep ON-GI on your home screen to pray every day",
+      "nudgeCta": "Install",
+      "iosTitle": "Add to Home Screen",
+      "iosStep1": "Tap the Share button below",
+      "iosStep2": "Choose 'Add to Home Screen'",
+      "iosStep3": "Tap 'Add' at the top right",
+      "inappTitle": "Open in your browser",
+      "inappBody": "You can't install the app from here. Open it in Chrome or Safari to install.",
+      "openExternal": "Open in browser",
+      "copyLink": "Copy link",
+      "copied": "Copied",
+      "close": "Close"
   }
 }

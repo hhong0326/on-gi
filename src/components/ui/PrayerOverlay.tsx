@@ -25,6 +25,10 @@ interface PrayerOverlayProps {
   /** 처음 한 번 "나라를 누르면 기도할 수 있어요" (0022) */
   showNationHint?: boolean;
   onNationHintDismiss?: () => void;
+  /** 첫 기도를 마친 뒤 한 번 "앱으로 설치" 안내 */
+  showInstallNudge?: boolean;
+  onInstall?: () => void;
+  onInstallNudgeDismiss?: () => void;
   // 땅을 눌러 고른 나라 (0022) — 이름이 있으면 시작 버튼 대신 나라 카드
   selectedNationName?: string | null;
   onPrayForNation?: () => void;
@@ -58,6 +62,9 @@ export function PrayerOverlay({
   onChurchNudgeDismiss,
   showNationHint = false,
   onNationHintDismiss,
+  showInstallNudge = false,
+  onInstall,
+  onInstallNudgeDismiss,
   selectedNationName = null,
   onPrayForNation,
   onCloseNation,
@@ -65,6 +72,7 @@ export function PrayerOverlay({
   onOpenNationTopics,
 }: PrayerOverlayProps) {
   const tn = useTranslations('nation');
+  const tinst = useTranslations('install');
   const locale = useLocale();
   // 한국어 조사: "북한을 / 미국을 / 브라질을 / 중국을" — 받침에 따라 을/를
   const forNation = (name: string) =>
@@ -126,8 +134,28 @@ export function PrayerOverlay({
         </div>
       )}
 
+      {/* 앱으로 설치 안내 (첫 기도를 마친 뒤 한 번) */}
+      {showInstallNudge && !showChurchNudge && (
+        <div className="pointer-events-auto mx-6 mb-3 flex items-center gap-3 rounded-2xl border border-gold/20 bg-night/80 py-3 pl-4 pr-2 backdrop-blur-md motion-safe:animate-[nudge-in_500ms_cubic-bezier(0.22,1,0.36,1)]">
+          <p className="flex-1 text-sm text-ivory/70">{tinst('nudge')}</p>
+          <button
+            onClick={onInstall}
+            className="h-12 shrink-0 rounded-full bg-gold/15 px-4 text-xs font-semibold text-gold-light transition-colors duration-300 ease-weighted hover:bg-gold/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+          >
+            {tinst('nudgeCta')}
+          </button>
+          <button
+            onClick={onInstallNudgeDismiss}
+            aria-label={tinst('close')}
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-ivory/45 transition-colors duration-300 ease-weighted hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
+
       {/* 나라를 누를 수 있다는 안내 (처음 한 번) */}
-      {showNationHint && !showChurchNudge && (
+      {showNationHint && !showChurchNudge && !showInstallNudge && (
         <div className="pointer-events-auto mx-6 mb-3 flex items-center gap-3 rounded-2xl border border-gold/20 bg-night/80 py-3 pl-4 pr-2 backdrop-blur-md motion-safe:animate-[nudge-in_500ms_cubic-bezier(0.22,1,0.36,1)]">
           <GlobeHemisphereEast size={20} className="shrink-0 text-gold" />
           <p className="flex-1 text-sm text-ivory/70">{tn('tapHint')}</p>

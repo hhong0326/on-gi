@@ -14,6 +14,8 @@ import { appConfig } from '@/lib/app-config';
 import { getPrayerAudio } from '@/lib/audio';
 import { requestPosition } from '@/lib/bridge';
 import { readPrayerLocation } from '@/lib/prayer-location';
+import { promptInstall } from '@/lib/install';
+import { useInstallKind } from '@/hooks/useInstallKind';
 import { hasPostedTopicToday, nationName, nationOf, prayForNation } from '@/lib/nation';
 import { fetchChurchInvite, setMyChurch, type ChurchInvite } from '@/lib/church';
 import { clearPendingInvite, readPendingInvite } from '@/lib/church-invite';
@@ -28,6 +30,7 @@ import { EasterEggModal } from '@/components/ui/EasterEggModal';
 import { ChurchView } from '@/components/church/ChurchView';
 import { PrayerLocationSheet } from '@/components/ui/PrayerLocationSheet';
 import { NationTopicsSheet } from '@/components/ui/NationTopicsSheet';
+import { InstallGuideSheet } from '@/components/ui/InstallGuideSheet';
 import { ChurchInviteSheet } from '@/components/church/ChurchInviteSheet';
 
 // 내 교회가 없는 사람에게 기도 시작 시 안내는 하루 한 번만 (기기 로컬 기록)
@@ -39,6 +42,20 @@ function takeDailyChurchNudge(): boolean {
     const today = new Date().toDateString();
     if (localStorage.getItem(CHURCH_NUDGE_KEY) === today) return false;
     localStorage.setItem(CHURCH_NUDGE_KEY, today);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// 앱으로 설치 안내는 첫 기도를 마친 뒤 기기마다 한 번만
+const INSTALL_NUDGE_KEY = 'ongi-install-nudge-seen';
+const INSTALL_NUDGE_MS = 8000;
+
+function takeInstallNudge(): boolean {
+  try {
+    if (localStorage.getItem(INSTALL_NUDGE_KEY)) return false;
+    localStorage.setItem(INSTALL_NUDGE_KEY, '1');
     return true;
   } catch {
     return false;
@@ -87,6 +104,15 @@ export default function MainPage() {
   const [showEasterEgg, setShowEasterEgg] = useState(false);
   const [spinAvailable, setSpinAvailable] = useState(true);
   const [spinning, setSpinning] = useState(true);
+  // 앱으로 설치 — 환경(설치 창/아이폰 안내/앱 안 브라우저)에 맞춰
+  const installKind = useInstallKind();
+  const [installGuide, setInstallGuide] = useState<'ios' | 'inapp' | null>(null);
+  const [showInstallNudge, setShowInstallNudge] = useState(false);
+  const startInstall = async () => {
+    setShowInstallNudge(false);
+    if (installKind === 'prompt') await promptInstall();
+    else if (installKind === 'ios' || installKind === 'inapp') setInstallGuide(installKind);
+  };
   const resumeSpinRef = useRef<(() => void) | null>(null);
 
 
@@ -188,7 +214,14 @@ export default function MainPage() {
     setCompletedPrayerId(null);
     setCompletedTogether(0);
     setCompletedNation(null);
-  }, []);
+    // 첫 기도를 마치면 "홈 화면에 두면 매일 기도하기 쉬워요"를 한 번
+    if (installKind !== 'none' && takeInstallNudge()) setShowInstallNudge(true);
+  }, [installKind, setShowInstallNudge]);
+  useEffect(() => {
+    if (!showInstallNudge) return;
+    const hide = setTimeout(() => setShowInstallNudge(false), INSTALL_NUDGE_MS);
+    return () => clearTimeout(hide);
+  }, [showInstallNudge]);
 
   const openChurch = () => {
     setShowChurchNudge(false);
@@ -335,6 +368,8 @@ export default function MainPage() {
           onOpenChurch={() => setShowChurch(true)}
           onNicknameSaved={state.setNickname}
           onChangePrayerLocation={() => setLocationSheet({ purpose: 'settings', step: 'intro' })}
+          installKind={installKind}
+          onInstall={startInstall}
           onClose={() => setShowSettings(false)}
         />
       )}
@@ -377,6 +412,8 @@ export default function MainPage() {
           onDismiss={dismissChurchInvite}
         />
       )}
+
+      {installGuide && <InstallGuideSheet kind={installGuide} onClose={() => setInstallGuide(null)} />}
 
       {topicsNation && (
         <NationTopicsSheet
@@ -429,6 +466,9 @@ export default function MainPage() {
             onChurchNudgeDismiss={() => setShowChurchNudge(false)}
             showNationHint={showNationHint && !state.isPraying && !selectedNation}
             onNationHintDismiss={() => setShowNationHint(false)}
+            showInstallNudge={showInstallNudge && !state.isPraying}
+            onInstall={startInstall}
+            onInstallNudgeDismiss={() => setShowInstallNudge(false)}
           />
         </div>
       )}

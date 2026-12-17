@@ -7,6 +7,7 @@ import {useTranslations} from 'next-intl';
 import { CaretRight } from '@phosphor-icons/react';
 import { churchArtSrc, churchInviteUrl, type MyChurch } from '@/lib/church';
 import { readPrayerLocation } from '@/lib/prayer-location';
+import type { InstallKind } from '@/lib/install';
 import { createClient } from '@/lib/supabase/client';
 import { LanguageSelector } from '@/components/ui/LanguageSelector';
 
@@ -16,11 +17,15 @@ interface SettingsViewProps {
   onOpenChurch: () => void;
   onNicknameSaved: (nickname: string) => void;
   onChangePrayerLocation: () => void;
+  /** 앱으로 설치하는 길 — 'none'이면 줄을 숨긴다 */
+  installKind?: InstallKind;
+  onInstall?: () => void;
   onClose: () => void;
 }
 
-export function SettingsView({ nickname, church, onOpenChurch, onNicknameSaved, onChangePrayerLocation, onClose }: SettingsViewProps) {
+export function SettingsView({ nickname, church, onOpenChurch, onNicknameSaved, onChangePrayerLocation, installKind = 'none', onInstall, onClose }: SettingsViewProps) {
   const t = useTranslations('settings');
+  const ti = useTranslations('install');
   const tch = useTranslations('church');
   const levelNames = (tch.raw('levels') as { name: string }[]).map((l) => l.name);
   const tc = useTranslations('common');
@@ -153,6 +158,14 @@ export function SettingsView({ nickname, church, onOpenChurch, onNicknameSaved, 
             <span className="text-sm text-ivory/70">{t('appLanguage')}</span>
             <LanguageSelector variant="inline" />
           </div>
+          {installKind !== 'none' && (
+            <div className="mt-3 flex items-center justify-between">
+              <span className="text-sm text-ivory/70">{ti('settingsLabel')}</span>
+              <button onClick={onInstall} className="rounded-full bg-gold/10 px-3 py-2 text-xs text-ivory/70 transition-colors duration-300 ease-weighted hover:bg-gold/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 active:scale-[0.98]">
+                {installKind === 'prompt' ? ti('install') : ti('howTo')}
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Privacy notice */}
