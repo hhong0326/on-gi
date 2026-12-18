@@ -312,7 +312,8 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
   const myChurch = churches.find((c) => c.isMine);
   const myChurchLat = myChurch?.lat;
   const myChurchLng = myChurch?.lng;
-  const myLight = isPraying ? points.find((p) => p.isUser && p.isActive) : undefined;
+  // 위치를 숨긴 기도(0028)는 출발점이 없어 교회·나라로 가는 빛도 그리지 않는다
+  const myLight = isPraying ? points.find((p) => p.isUser && p.isActive && !p.hidden) : undefined;
   const myLightLat = myLight?.lat;
   const myLightLng = myLight?.lng;
 
@@ -438,7 +439,9 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
     const map = mapRef.current;
     if (!map) return;
 
-    const pointMap = new globalThis.Map(points.map((p) => [p.id, p]));
+    // 위치를 숨긴 기도(0028)는 지구본에 그리지 않는다
+    const visible = points.filter((p) => !p.hidden);
+    const pointMap = new globalThis.Map(visible.map((p) => [p.id, p]));
     const existing = markersRef.current;
 
     // Remove deleted or changed markers
@@ -454,7 +457,7 @@ export function MapboxView({ points, churches = NO_CHURCHES, neighborChurches = 
       }
     });
 
-    const limited = points.length > 60 ? points.slice(-60) : points;
+    const limited = visible.length > 60 ? visible.slice(-60) : visible;
     limited.forEach((p) => {
       if (existing.has(p.id)) return;
 

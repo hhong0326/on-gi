@@ -101,5 +101,5 @@
 - [ ] 교회 검색의 `getCurrentPosition()` 서울 대체도 `requestPosition()`으로 정리
 
 **예정**
-- [ ] 나라를 위한 기도 · 글로벌 출시 ([0022](../decisions/0022-nation-prayer.md)) — 순서: ~~폴링 간격 조절~~ → ~~나라 빛~~ → ~~기도 제목~~ → ~~번역~~ → 박해 지역 위치 숨김 → 출시 점검. 기획 [specs/2026-12-17-nation-prayer-design.md](../superpowers/specs/2026-12-17-nation-prayer-design.md)
+- [ ] 나라를 위한 기도 · 글로벌 출시 ([0022](../decisions/0022-nation-prayer.md)) — 순서: ~~폴링 간격 조절~~ → ~~나라 빛~~ → ~~기도 제목~~ → ~~번역~~ → 박해 지역 위치 숨김(코드·SQL 준비, 운영 DB 적용 전 — 숨김 나라 목록 확인 필요, [0028](../decisions/0028-hidden-locations.md)) → 출시 점검. 기획 [specs/2026-12-17-nation-prayer-design.md](../superpowers/specs/2026-12-17-nation-prayer-design.md)
 - [ ] 네이티브 앱 웹뷰 임베딩 (`src/lib/bridge.ts` 브릿지 교체)

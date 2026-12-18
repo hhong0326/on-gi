@@ -201,7 +201,7 @@ isOneToOne: false
                            },
 "get_prayer_feed":
 { Args: { "p_limit"?: number,"p_since"?: string }; Returns: {
-              "id": string,"is_active": boolean,"is_mine": boolean,"lat": number,"lng": number,"prayed_at": string,"updated_at": string
+              "id": string,"is_active": boolean,"is_mine": boolean,"lat": number | null,"lng": number | null,"prayed_at": string,"updated_at": string
             }[]
                            },
 "search_churches":

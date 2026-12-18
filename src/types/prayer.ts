@@ -8,6 +8,8 @@ export interface PrayerPoint {
   isUser: boolean;
   isActive: boolean; // true: 기도 중, false: 잔상 (7일 후 사라짐)
   prayedAt: string;
+  /** 박해 지역 등 위치를 숨긴 기도 (0028). 지구본에 그리지 않고 "N명 기도 중"에만 센다. 이때 lat/lng는 의미 없음 */
+  hidden?: boolean;
 }
 
 export interface PrayerRow {
@@ -23,8 +25,8 @@ export interface PrayerRow {
 // get_prayer_feed RPC 응답 — 남의 user_id·church_id·기도 시간은 오지 않는다
 export interface PrayerFeedRow {
   id: string;
-  lat: number;
-  lng: number;
+  lat: number | null; // 위치를 숨긴 기도는 null (0028)
+  lng: number | null;
   prayed_at: string;
   updated_at: string;
   is_active: boolean;
@@ -61,10 +63,12 @@ export function isWithinActiveWindow(prayedAt: string): boolean {
 
 export function feedRowToPoint(row: PrayerFeedRow): PrayerPoint {
   const { dLat, dLng } = hashJitter(row.id);
+  const hidden = row.lat === null || row.lng === null;
   return {
     id: row.id,
-    lat: row.lat + dLat,
-    lng: row.lng + dLng,
+    lat: hidden ? 0 : row.lat! + dLat,
+    lng: hidden ? 0 : row.lng! + dLng,
+    hidden,
     intensity: calculateIntensity(row.prayed_at),
     isUser: row.is_mine,
     isActive: row.is_active && isWithinActiveWindow(row.prayed_at),

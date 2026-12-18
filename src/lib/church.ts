@@ -20,8 +20,9 @@ export interface ChurchSummary {
 export interface MyChurch {
   id: string;
   name: string;
-  lat: number;
-  lng: number;
+  /** 박해 지역 안의 교회는 위치를 저장하지 않아 null (0028) */
+  lat: number | null;
+  lng: number | null;
   inviteCode: string;
   level: number;
   maxLevel: number;
@@ -52,8 +53,8 @@ export interface PrayerContribution {
 interface MyChurchRow {
   id: string;
   name: string;
-  lat: number;
-  lng: number;
+  lat: number | null;
+  lng: number | null;
   invite_code: string;
   level: number;
   max_level: number;

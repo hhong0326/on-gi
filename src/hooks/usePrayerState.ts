@@ -402,7 +402,9 @@ export function usePrayerState(defaultTab: ViewTab = 'home') {
         return null;
       }
 
-      const started = data as { id: string; lat: number; lng: number; prayed_at: string };
+      // 박해 지역 안이면 서버가 좌표를 저장하지 않고 null을 돌려준다 (0028) → 내 불빛도 그리지 않는다
+      const started = data as { id: string; lat: number | null; lng: number | null; prayed_at: string };
+      const hiddenLocation = started.lat === null || started.lng === null;
       activePrayerIdRef.current = started.id;
       writeActivePrayer({ id: started.id, startedAt: prayerStartRef.current, lastSeen: Date.now() });
       const j = hashJitter(started.id);
@@ -410,12 +412,13 @@ export function usePrayerState(defaultTab: ViewTab = 'home') {
         ...prev.filter((p) => p.id !== started.id),
         {
           id: started.id,
-          lat: started.lat + j.dLat,
-          lng: started.lng + j.dLng,
+          lat: hiddenLocation ? 0 : started.lat! + j.dLat,
+          lng: hiddenLocation ? 0 : started.lng! + j.dLng,
           intensity: 1,
           isUser: true,
           isActive: true,
           prayedAt: started.prayed_at,
+          hidden: hiddenLocation,
         },
       ]);
       return null;

@@ -144,3 +144,19 @@ Supabase 무료 티어의 나가는 데이터(월 5GB)를 아끼는 값이다 ([
 insert into app_config (key, value) values ('polling', '{"prayingMs": 3000, "idleMs": 30000}')
 on conflict (key) do update set value = excluded.value, updated_at = now();
 ```
+
+### `hidden_nations` — 위치를 숨기는 나라 (박해 지역)
+
+`codes`: ISO 3166-1 alpha-2 코드 목록, `source`: 어떤 목록을 따랐는지 메모 ([0028](decisions/0028-hidden-locations.md)).
+이 나라 안(국경·해안에서 약 10km 바깥까지)에서 시작한 기도와 세운 교회는 좌표를 저장하지 않는다. 기도는 "N명 기도 중"과 나라 빛에는 그대로 더해진다.
+서버 전용 값이라 클라이언트 코드에는 쓰이지 않는다. 해마다 1월 Open Doors World Watch List가 나오면 확인한다.
+
+```sql
+-- 목록을 바꾼 뒤에는 이미 저장된 좌표도 지운다 (지운 기도·교회 수를 돌려준다)
+update app_config
+set value = jsonb_set(value, '{codes}', value->'codes' || '["XX"]'::jsonb), updated_at = now()
+where key = 'hidden_nations';
+select public.apply_hidden_nations();
+```
+
+목록에서 빼도 이미 지운 좌표는 돌아오지 않는다 (다음 기도부터 다시 찍힌다).
