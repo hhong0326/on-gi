@@ -38,7 +38,7 @@ const STYLE = {
     baseWidth: [1, 2],
     glowWidth: [2.5, 4],
     glowOpacity: 0.9,
-    pulseMs: 7000, // 나라는 대개 멀어 교회 빛과 같은 시간이면 너무 빨라 보인다
+    pulseMs: 7000, // 실제로는 거리에 따라 정한다 (nationPulseMs). 거리를 모를 때의 값
     tail: 0.18,
   },
 } as const;
@@ -47,6 +47,25 @@ type LngLat = { lat: number; lng: number };
 
 const toRad = (d: number) => (d * Math.PI) / 180;
 const toDeg = (r: number) => (r * 180) / Math.PI;
+
+// 나라로 가는 빛은 거리에 따라 한 줄기 시간을 바꾼다: 가까우면 짧게, 멀면 길게.
+// 시간을 거리에 정비례로 늘리면 먼 나라는 지나치게 느려져서 제곱근으로 늘린다
+// (서울→평양 약 4초, →호주 약 6.6초, →브라질 약 8.5초)
+const NATION_PULSE_BASE_MS = 3500;
+const NATION_PULSE_PER_SQRT_DEG = 400;
+
+/** 두 점 사이 대권 각거리(도) */
+function arcDegrees(from: LngLat, to: LngLat): number {
+  const φ1 = toRad(from.lat), φ2 = toRad(to.lat);
+  const Δλ = toRad(to.lng - from.lng);
+  const c = Math.sin(φ1) * Math.sin(φ2) + Math.cos(φ1) * Math.cos(φ2) * Math.cos(Δλ);
+  return toDeg(Math.acos(Math.min(Math.max(c, -1), 1)));
+}
+
+function nationPulseMs(from: LngLat, to: LngLat[]): number {
+  const deg = Math.max(...to.map((t) => arcDegrees(from, t)));
+  return NATION_PULSE_BASE_MS + NATION_PULSE_PER_SQRT_DEG * Math.sqrt(deg);
+}
 
 // 두 점 사이 대권을 구면 선형 보간으로 나눈다. 경도는 이어지게 펴서(unwrap) 날짜변경선에서 끊기지 않게
 export function greatCircle(from: LngLat, to: LngLat, segments = SEGMENTS): [number, number][] {
@@ -103,6 +122,7 @@ export function createChurchRoute(map: mapboxgl.Map, kind: RouteKind = 'church')
   const GLOW_LAYER_ID = `${style.prefix}-glow`;
   let frame: number | null = null;
   let current: { from: LngLat; to: LngLat[] } | null = null;
+  let pulseMs: number = style.pulseMs;
   const reducedMotion = typeof window !== 'undefined'
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -119,7 +139,7 @@ export function createChurchRoute(map: mapboxgl.Map, kind: RouteKind = 'church')
   const animate = (t0: number) => {
     const tick = (now: number) => {
       if (!map.getLayer(GLOW_LAYER_ID)) { frame = null; return; }
-      const p = ((now - t0) % style.pulseMs) / style.pulseMs;
+      const p = ((now - t0) % pulseMs) / pulseMs;
       map.setPaintProperty(GLOW_LAYER_ID, 'line-gradient', pulseGradient(p, style.tail));
       frame = requestAnimationFrame(tick);
     };
@@ -129,6 +149,7 @@ export function createChurchRoute(map: mapboxgl.Map, kind: RouteKind = 'church')
   const show = (from: LngLat, to: LngLat[]) => {
     if (to.length === 0) { hide(); return; }
     current = { from, to };
+    if (kind === 'nation') pulseMs = nationPulseMs(from, to);
     // line-progress는 피처마다 0→1이라 한 그라디언트로 모든 경로에 빛이 함께 흐른다
     const data: GeoJSON.FeatureCollection<GeoJSON.LineString> = {
       type: 'FeatureCollection',
