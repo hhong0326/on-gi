@@ -93,10 +93,10 @@ export function NationTopicsSheet({ code, name, canWrite, onClose }: NationTopic
     await load();
   };
 
-  const remove = async (id: string) => {
+  const remove = async (topic: NationTopic) => {
     try {
-      await deleteNationTopic(createClient(), id);
-      setTopics((prev) => prev?.filter((x) => x.id !== id) ?? null);
+      await deleteNationTopic(createClient(), topic, code);
+      setTopics((prev) => prev?.filter((x) => x.id !== topic.id) ?? null);
     } catch {
       // 다시 시도할 수 있게 그대로 둔다
     }
@@ -198,7 +198,7 @@ export function NationTopicsSheet({ code, name, canWrite, onClose }: NationTopic
                         </button>
                       )}
                       {topic.isMine ? (
-                        <button onClick={() => remove(topic.id)} className={smallButton}>
+                        <button onClick={() => remove(topic)} className={smallButton}>
                           <Trash size={14} /> {t('delete')}
                         </button>
                       ) : reported.has(topic.id) ? (

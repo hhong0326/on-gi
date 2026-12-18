@@ -148,9 +148,26 @@ export async function addNationTopic(
   return 'generic';
 }
 
-export async function deleteNationTopic(supabase: SupabaseClient, id: string): Promise<void> {
-  const { error } = await supabase.rpc('delete_nation_topic', { p_id: id });
+function unmarkTopicPosted(code: string): void {
+  try {
+    const codes = readPosted().filter((c) => c !== code);
+    localStorage.setItem(POSTED_KEY, JSON.stringify({ date: todayUtc(), codes }));
+  } catch {
+    // 기록을 못 지우면 입력칸이 안 보일 뿐, 서버는 하루 1개만 지킨다
+  }
+}
+
+/** 오늘(UTC) 쓴 글을 지우면 그 나라에 다시 나눌 수 있다 (서버의 하루 1개는 남은 글로 센다) */
+export async function deleteNationTopic(
+  supabase: SupabaseClient,
+  topic: { id: string; createdAt: string },
+  code: string,
+): Promise<void> {
+  const { error } = await supabase.rpc('delete_nation_topic', { p_id: topic.id });
   if (error) throw error;
+  if (new Date(topic.createdAt).toISOString().slice(0, 10) === todayUtc()) {
+    unmarkTopicPosted(code);
+  }
 }
 
 export async function reportNationTopic(supabase: SupabaseClient, id: string): Promise<void> {

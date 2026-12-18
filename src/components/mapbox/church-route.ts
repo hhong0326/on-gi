@@ -38,7 +38,7 @@ const STYLE = {
     baseWidth: [1, 2],
     glowWidth: [2.5, 4],
     glowOpacity: 0.9,
-    pulseMs: 4200,
+    pulseMs: 7000, // 나라는 대개 멀어 교회 빛과 같은 시간이면 너무 빨라 보인다
     tail: 0.18,
   },
 } as const;
