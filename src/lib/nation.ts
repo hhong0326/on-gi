@@ -116,6 +116,14 @@ export function hasPostedTopicToday(code: string): boolean {
   return readPosted().includes(code);
 }
 
+// 올린 글을 서버가 다른 4개 언어로 옮겨 저장한다 (0026). 기다리지 않는다 — 실패하면 읽는 사람에게 원문이 보인다.
+// keepalive: 완료 창이 바로 닫혀도 요청은 끝까지 간다
+function requestTranslation(result: unknown): void {
+  const id = (result as { id?: unknown } | null)?.id;
+  if (typeof id !== 'string') return;
+  fetch(`/api/nation-topics/${id}/translate`, { method: 'POST', keepalive: true }).catch(() => {});
+}
+
 /** 실패하면 사용자에게 보여 줄 이유를 돌려준다 */
 export async function addNationTopic(
   supabase: SupabaseClient,
@@ -123,9 +131,10 @@ export async function addNationTopic(
   body: string,
   lang: string,
 ): Promise<NationTopicError | null> {
-  const { error } = await supabase.rpc('add_nation_topic', { p_code: code, p_body: body, p_lang: lang });
+  const { data, error } = await supabase.rpc('add_nation_topic', { p_code: code, p_body: body, p_lang: lang });
   if (!error) {
     markTopicPosted(code);
+    requestTranslation(data);
     return null;
   }
   const m = error.message;

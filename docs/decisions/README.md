@@ -59,3 +59,4 @@ ON-GI의 주요 결정을 한 건씩 기록한다. **왜 이렇게 만들었는�
 | [0023](0023-nation-boundaries-mapbox.md) | 나라 경계는 Mapbox Countries, 이름은 브라우저 언어 | 채택 | 2026-12-17 |
 | [0024](0024-nation-glow-no-center-point.md) | 나라 빛은 영역 전체로만, 기도 제목은 카드에서 | 채택 | 2026-12-17 |
 | [0025](0025-install-guide.md) | 앱으로 설치 안내 | 채택 | 2026-12-17 |
+| [0026](0026-topic-translation-server.md) | 기도 제목 번역은 서버가 글 id로만 | 채택 | 2026-12-18 |

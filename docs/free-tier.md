@@ -10,6 +10,7 @@
 | **Supabase Free** | DB 500MB · 나가는 데이터 5GB/월 · 월 활성 사용자 50,000 · Edge Functions 50만 회/월 · 프로젝트 2개 · **1주일 활동 없으면 일시 정지** | 익명 인증, 기도·교회 DB, RPC, (예정) 예약 작업 | **나가는 데이터 5GB** (폴링) |
 | **Vercel Hobby** | 전송 100GB/월 · 함수 100만 회/월 · 함수 최대 300초 · 예약 작업은 **하루 1번** · **개인·비상업 용도만** | 웹 호스팅, (예정) 알림 발송 함수 | 비상업 조건 |
 | **Mapbox GL JS** | 지도 로드 50,000회/월 (지도를 새로 만들 때마다 1회, 이동·확대는 무료) | 메인 지도, 온보딩 미리보기, 교회 세우기·기도 위치 고르기 작은 지도 | 지도 로드 |
+| **Cloudflare Workers AI** | 계정당 하루 10,000 뉴런 (UTC 0시 초기화). Workers Free 플랜은 넘으면 청구 없이 실패, **Workers Paid 플랜은 넘는 만큼 청구** | 기도 제목 번역 (`@cf/meta/m2m100-1.2b`, 글 하나에 약 25 뉴런) — [0026](decisions/0026-topic-translation-server.md) | 같은 계정의 다른 서비스와 나눠 씀 |
 | **웹 푸시** | 브라우저 푸시 서버는 무료 | (예정) 알림 | 없음 |
 | **GitHub** | 공개 저장소 무료 | 코드 | 없음 |
 
@@ -23,6 +24,10 @@
 **Mapbox 지도 로드**
 - 새 사용자: 온보딩 미리보기 1 + 메인 1 = 2회, 이후 앱을 열 때마다 1회. 교회 세우기·기도 위치 고르기를 열 때마다 +1
 - 50,000 ÷ 30일 ≈ **하루 약 1,600번 앱 열기**
+
+**Cloudflare Workers AI (번역)**
+- m2m100은 입력·출력 각각 100만 토큰당 31,050 뉴런. 100자 글 하나를 4개 언어로 옮기면 약 25 뉴런
+- 코드에서 하루 200개(약 5,000 뉴런)로 묶는다. 넘으면 그날은 원문만 보인다
 
 **Supabase 일시 정지**
 - 1주일 동안 요청이 없으면 멈추고, 직접 다시 켜야 한다. 사용자가 적은 초기에 위험
@@ -45,3 +50,4 @@
 - Supabase: https://supabase.com/pricing
 - Vercel Hobby: https://vercel.com/docs/plans/hobby
 - Mapbox: https://www.mapbox.com/pricing
+- Cloudflare Workers AI: https://developers.cloudflare.com/workers-ai/platform/pricing/
