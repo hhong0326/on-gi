@@ -24,7 +24,8 @@
     "praying": "Orando",
     "soundOn": "Ativar som",
     "soundOff": "Desativar som",
-    "weekDays": "{count, plural, =1 {Sua primeira oração da semana} other {# dias de oração nesta semana}}"
+    "weekDays": "{count, plural, =1 {Sua primeira oração da semana} other {# dias de oração nesta semana}}",
+    "locationHidden": "As luzes desta região não aparecem no mapa"
   },
   "tab": {
     "home": "Toda a terra",

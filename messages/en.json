@@ -24,7 +24,8 @@
     "praying": "Praying",
     "soundOn": "Turn sound on",
     "soundOff": "Turn sound off",
-    "weekDays": "{count, plural, =1 {Your first prayer this week} other {Day # of prayer this week}}"
+    "weekDays": "{count, plural, =1 {Your first prayer this week} other {Day # of prayer this week}}",
+    "locationHidden": "Lights from this area aren't shown on the map"
   },
   "tab": {
     "home": "All the Earth",

@@ -37,6 +37,8 @@ interface PrayerOverlayProps {
   prayingNationName?: string | null;
   /** 나라 기도 제목 열기 (카드의 나라 또는 기도 중인 나라) */
   onOpenNationTopics?: () => void;
+  /** 서버가 이 지역의 좌표를 저장하지 않았다 (0028) — 내 불빛이 지도에 없는 까닭을 한 줄로 알린다 */
+  locationHidden?: boolean;
 }
 
 function formatTime(seconds: number): string {
@@ -69,6 +71,7 @@ export function PrayerOverlay({
   onPrayForNation,
   onCloseNation,
   prayingNationName = null,
+  locationHidden = false,
   onOpenNationTopics,
 }: PrayerOverlayProps) {
   const tn = useTranslations('nation');
@@ -204,6 +207,11 @@ export function PrayerOverlay({
           </button>
         </div>
         </div>
+      )}
+
+      {/* 숨김 지역 안내 — 안전을 약속하지 않고 사실만 알린다 (0028) */}
+      {isPraying && locationHidden && (
+        <p className="mx-6 mb-2 self-center rounded-full bg-night/60 px-4 py-2 text-center text-xs text-ivory/70 backdrop-blur-md">{t('locationHidden')}</p>
       )}
 
       {/* 기도하는 나라 — 기도 제목은 기도하는 동안 바로 나눌 수 있다 */}

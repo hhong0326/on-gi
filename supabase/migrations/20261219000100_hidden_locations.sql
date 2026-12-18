@@ -6,15 +6,16 @@
 -- 앞으로 위치를 저장하거나 내보내는 기능을 더할 때도 is_hidden_location을 거친다.
 
 -- ─────────────────────────────────────────────
--- 0. 숨김 나라 목록 (초기값 — 출시 전에 운영자가 확인)
---    참고: Open Doors World Watch List 상위 50개국. 해마다 1월 발표 목록으로 갱신한다
+-- 0. 숨김 나라 목록 (초기값)
+--    Open Doors World Watch List 2026 상위 50개국, 순위 순서. 2026-12-19에 공식 사이트 두 곳과 대조했다.
+--    해마다 1월 새 목록이 나오면 운영자가 갱신한다 (WWL 2027은 2027-01-13 발표 예정)
 -- ─────────────────────────────────────────────
 insert into public.app_config (key, value) values
   ('hidden_nations', '{
-    "codes": ["KP","SO","YE","LY","SD","ER","NG","PK","IR","AF","IN","SA","MM","ML","CN","MV","IQ","SY","DZ","BF",
-              "MA","LA","MR","BD","UZ","CU","NI","OM","VN","NE","MX","EG","TM","CF","ET","TJ","JO","TN","QA","BN",
-              "KZ","BT","TR","KM","MY","CO","CD","MZ","CM","KG"],
-    "source": "Open Doors World Watch List 상위 50 (2026-12 초안, 운영자 확인 필요)"
+    "codes": ["KP","SO","YE","SD","ER","SY","NG","PK","LY","IR","AF","IN","SA","MM","ML","BF","CN","IQ","MV","DZ",
+              "MR","CF","MA","CU","UZ","NE","TJ","LA","CD","MX","TN","NI","BD","BT","TM","ET","CM","OM","MZ","KG",
+              "TR","EG","KM","QA","KZ","NP","CO","TD","JO","BN"],
+    "source": "Open Doors World Watch List 2026 상위 50 (2026-12-19 확인)"
   }')
 on conflict (key) do nothing;
 

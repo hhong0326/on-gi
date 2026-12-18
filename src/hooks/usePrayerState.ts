@@ -437,5 +437,7 @@ export function usePrayerState(defaultTab: ViewTab = 'home') {
     setActiveTab,
     handleTogglePrayer,
     userPosition,
+    // 지금 기도의 좌표를 서버가 저장하지 않았는지 (박해 지역, 0028)
+    locationHidden: isPraying && points.some((p) => p.isUser && p.isActive && p.hidden === true),
   };
 }

@@ -457,6 +457,7 @@ export default function MainPage() {
             onCloseNation={() => setSelectedNation(null)}
             onOpenNationTopics={() => setTopicsNation(state.isPraying ? prayerNationCode : selectedNation)}
             prayingNationName={state.isPraying && prayerNationCode ? nationName(prayerNationCode, locale) : null}
+            locationHidden={state.locationHidden}
             nickname={state.nickname}
             showSpinButton={spinAvailable}
             onSpinClick={() => resumeSpinRef.current?.()}

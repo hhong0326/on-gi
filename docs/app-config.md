@@ -149,7 +149,7 @@ on conflict (key) do update set value = excluded.value, updated_at = now();
 
 `codes`: ISO 3166-1 alpha-2 코드 목록, `source`: 어떤 목록을 따랐는지 메모 ([0028](decisions/0028-hidden-locations.md)).
 이 나라 안(국경·해안에서 약 10km 바깥까지)에서 시작한 기도와 세운 교회는 좌표를 저장하지 않는다. 기도는 "N명 기도 중"과 나라 빛에는 그대로 더해진다.
-서버 전용 값이라 클라이언트 코드에는 쓰이지 않는다. 해마다 1월 Open Doors World Watch List가 나오면 확인한다.
+서버 전용 값이라 클라이언트 코드에는 쓰이지 않는다. 초기값은 Open Doors World Watch List 2026 상위 50개국이다. 해마다 1월 새 목록이 나오면 확인한다 (WWL 2027은 2027-01-13 발표 예정).
 
 ```sql
 -- 목록을 바꾼 뒤에는 이미 저장된 좌표도 지운다 (지운 기도·교회 수를 돌려준다)

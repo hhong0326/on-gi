@@ -24,7 +24,8 @@
     "praying": "En priere",
     "soundOn": "Activer le son",
     "soundOff": "Couper le son",
-    "weekDays": "{count, plural, =1 {Votre première prière de la semaine} other {# jours de prière cette semaine}}"
+    "weekDays": "{count, plural, =1 {Votre première prière de la semaine} other {# jours de prière cette semaine}}",
+    "locationHidden": "Les lumières de cette région ne sont pas affichées sur la carte"
   },
   "tab": {
     "home": "Toute la terre",
