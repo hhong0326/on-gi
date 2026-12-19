@@ -16,11 +16,11 @@
   },
   "prayer": {
     "start": "Orar Juntos Ahora",
-    "stop": "Terminar Oracion {time}",
+    "stop": "Terminar Oración {time}",
     "complete": "Oraste durante {duration}",
     "completeMessage": "{count, plural, =0 {Hoy tu luz queda sobre la tierra} one {Oraste junto a # persona ahora mismo} other {Oraste junto a # personas ahora mismo}}",
-    "amen": "Amen",
-    "prayedAt": "Oro hace {time}",
+    "amen": "Amén",
+    "prayedAt": "Oró {time}",
     "praying": "Orando",
     "soundOn": "Activar sonido",
     "soundOff": "Desactivar sonido",
@@ -33,22 +33,22 @@
     "settings": "Ajustes"
   },
   "history": {
-    "title": "Historial de Oracion",
+    "title": "Historial de Oración",
     "thisWeek": "Esta Semana",
     "lastWeek": "Semana Pasada",
     "thisMonth": "Este Mes",
     "all": "Todo",
-    "count": "Veces de Oracion",
+    "count": "Veces de Oración",
     "totalTime": "Tiempo Total",
     "average": "Promedio",
-    "empty": "No hay registros de oracion",
+    "empty": "No hay registros de oración",
     "loading": "Cargando...",
     "seconds": "seg",
     "minutes": "min",
     "hours": "hr",
     "am": "AM",
     "pm": "PM",
-    "weekdays": ["Dom", "Lun", "Mar", "Mie", "Jue", "Vie", "Sab"]
+    "weekdays": ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"]
   },
   "settings": {
     "title": "Ajustes",
@@ -59,11 +59,11 @@
     "close": "Cerrar",
     "language": "Idioma",
     "appLanguage": "Idioma de la App",
-    "invite": "Enlace de Invitacion",
+    "invite": "Enlace de Invitación",
     "inviteCopied": "Copiado",
     "inviteCopy": "Copiar",
     "privacy": "Privacidad",
-    "privacyNotice": "La ubicacion se aproxima a una cuadricula de ~10km. No se recopila la ubicacion exacta.",
+    "privacyNotice": "La ubicación se aproxima a una cuadrícula de ~10km. No se recopila la ubicación exacta.",
     "prayerLocation": "Lugar de oración",
     "prayerLocationGps": "Ubicación actual",
     "prayerLocationManual": "Un lugar elegido",
@@ -74,13 +74,13 @@
     "justNow": "Ahora mismo",
     "minutesAgo": "Hace {n} min",
     "hoursAgo": "Hace {n} hr",
-    "daysAgo": "Hace {n} dias"
+    "daysAgo": "Hace {n} días"
   },
   "common": {
     "spinGlobe": "Girar el globo",
     "nicknameSuffix": "",
     "defaultNickname": "Orador",
-    "mapboxError": "El token de Mapbox no esta configurado"
+    "mapboxError": "El token de Mapbox no está configurado"
   },
   "meta": {
     "title": "ON-GI",
@@ -92,14 +92,14 @@
     "verse1": "Vosotros sois la luz del mundo.\nUna ciudad asentada sobre un monte no se puede esconder.",
     "verse1Ref": "— Mateo 5:14",
     "title": "La historia de quienes lo crearon",
-    "story1": "Uno era marketero.\nDespues de seis años de trabajo, la pregunta sobre el sentido del trabajo lo acompaño por mucho tiempo.",
-    "story2": "Tras la oracion, quedo una pregunta.\n\"¿Podria la tecnologia, como la IA, servir a la iglesia y a la fe de los cristianos?\"",
-    "story3": "Con esa pregunta, busco un colaborador en la fe.",
-    "story4": "El otro era desarrollador.\nAdmiraba el camino de las startups que resuelven los problemas del mundo,\npero en ese camino no habia buscado primero al Señor.\nPaso tres años esperando el tiempo del Señor.",
-    "story5": "Un invierno, en un dia de mision de futsal,\nuna pequeña idea que compartio un hermano se convirtio en una chispa.\nDe esa chispa nacio el primer boceto de 'ONGI'.",
-    "story6": "Asi comenzo todo.\nSin pedir nada a cambio —\nsolo para comprobar lo que agrada al Señor.",
-    "story7": "Esperamos que esta app sea la luz de las oraciones\nque se elevan desde cada rincon del mundo.",
-    "verse2": "Para que aprobeis lo mejor,\nllenos de frutos de justicia que son por medio de Jesucristo,\npara gloria y alabanza de Dios.",
+    "story1": "Uno era marketero.\nDespués de seis años de trabajo, la pregunta sobre el sentido del trabajo lo acompañó por mucho tiempo.",
+    "story2": "Tras la oración, quedó una pregunta.\n\"¿Podría la tecnología, como la IA, servir a la iglesia y a la fe de los cristianos?\"",
+    "story3": "Con esa pregunta, buscó un colaborador en la fe.",
+    "story4": "El otro era desarrollador.\nAdmiraba el camino de las startups que resuelven los problemas del mundo,\npero en ese camino no había buscado primero al Señor.\nPasó tres años esperando el tiempo del Señor.",
+    "story5": "Un invierno, en un día de misión de futsal,\nuna pequeña idea que compartió un hermano se convirtió en una chispa.\nDe esa chispa nació el primer boceto de 'ONGI'.",
+    "story6": "Así comenzó todo.\nSin pedir nada a cambio —\nsolo para comprobar lo que agrada al Señor.",
+    "story7": "Esperamos que esta app sea la luz de las oraciones\nque se elevan desde cada rincón del mundo.",
+    "verse2": "Para que aprobéis lo mejor,\nllenos de frutos de justicia que son por medio de Jesucristo,\npara gloria y alabanza de Dios.",
     "verse2Ref": "— Filipenses 1:9-11"
   },
   "church": {

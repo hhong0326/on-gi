@@ -115,8 +115,11 @@ export function createPrayerLightElement({ weight, isUser, isActive, prayedAt, c
       const tip = document.createElement('div');
       tip.className = 'prayer-tooltip';
       const relTime = formatRelativeTime(prayedAt, tooltipLabels);
+      // 문장 가운데 들어가는 시간은 첫 글자를 소문자로 ("Oró hace 5 min", "Prayed just now")
+      const inSentence = tooltipLabels && !tooltipLabels.prayedAt.startsWith('{time}');
+      const timeText = inSentence ? relTime.charAt(0).toLocaleLowerCase() + relTime.slice(1) : relTime;
       tip.textContent = tooltipLabels
-        ? tooltipLabels.prayedAt.replace('{time}', relTime)
+        ? tooltipLabels.prayedAt.replace('{time}', timeText)
         : relTime + '에 기도';
       el.appendChild(tip);
 

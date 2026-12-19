@@ -2,8 +2,8 @@
   "onboarding": {
     "tagline1": "Pendant que vous priez, votre lumière brille sur la terre,",
     "tagline2": "et ce temps édifie l’église où vous servez",
-    "verse": "est la lumiere du monde",
-    "verseBatchim": "est la lumiere du monde",
+    "verse": "est la lumière du monde",
+    "verseBatchim": "est la lumière du monde",
     "verseRef": "-Matthieu 5:14",
     "join": "Allumer avec ce nom",
     "title": "ON-GI — Prier Ensemble",
@@ -16,12 +16,12 @@
   },
   "prayer": {
     "start": "Prier Ensemble Maintenant",
-    "stop": "Terminer la Priere {time}",
-    "complete": "Vous avez prie pendant {duration}",
+    "stop": "Terminer la Prière {time}",
+    "complete": "Vous avez prié pendant {duration}",
     "completeMessage": "{count, plural, =0 {Votre lumière demeure sur la terre aujourd’hui} one {Vous avez prié avec # personne à l’instant} other {Vous avez prié avec # personnes à l’instant}}",
     "amen": "Amen",
-    "prayedAt": "A prie il y a {time}",
-    "praying": "En priere",
+    "prayedAt": "A prié {time}",
+    "praying": "En prière",
     "soundOn": "Activer le son",
     "soundOff": "Couper le son",
     "weekDays": "{count, plural, =1 {Votre première prière de la semaine} other {# jours de prière cette semaine}}",
@@ -30,18 +30,18 @@
   "tab": {
     "home": "Toute la terre",
     "history": "Historique",
-    "settings": "Parametres"
+    "settings": "Paramètres"
   },
   "history": {
-    "title": "Historique de Priere",
+    "title": "Historique de Prière",
     "thisWeek": "Cette Semaine",
-    "lastWeek": "Semaine Derniere",
+    "lastWeek": "Semaine Dernière",
     "thisMonth": "Ce Mois",
     "all": "Tout",
-    "count": "Nombre de Prieres",
+    "count": "Nombre de Prières",
     "totalTime": "Temps Total",
     "average": "Moyenne",
-    "empty": "Aucun enregistrement de priere",
+    "empty": "Aucun enregistrement de prière",
     "loading": "Chargement...",
     "seconds": "sec",
     "minutes": "min",
@@ -60,10 +60,10 @@
     "language": "Langue",
     "appLanguage": "Langue de l'App",
     "invite": "Lien d'Invitation",
-    "inviteCopied": "Copie",
+    "inviteCopied": "Copié",
     "inviteCopy": "Copier",
-    "privacy": "Confidentialite",
-    "privacyNotice": "La localisation est approximee a une grille de ~10km. La position exacte n'est pas collectee.",
+    "privacy": "Confidentialité",
+    "privacyNotice": "La localisation est approximée à une grille de ~10km. La position exacte n'est pas collectée.",
     "prayerLocation": "Lieu de prière",
     "prayerLocationGps": "Position actuelle",
     "prayerLocationManual": "Un lieu choisi",
@@ -71,7 +71,7 @@
     "prayerLocationChange": "Modifier"
   },
   "time": {
-    "justNow": "A l'instant",
+    "justNow": "À l'instant",
     "minutesAgo": "Il y a {n} min",
     "hoursAgo": "Il y a {n} hr",
     "daysAgo": "Il y a {n} jours"
@@ -80,7 +80,7 @@
     "spinGlobe": "Faire tourner le globe",
     "nicknameSuffix": "",
     "defaultNickname": "Prieur",
-    "mapboxError": "Le token Mapbox n'est pas configure"
+    "mapboxError": "Le token Mapbox n'est pas configuré"
   },
   "meta": {
     "title": "ON-GI",
@@ -89,17 +89,17 @@
     "churchInviteDescription": "Vous êtes invité à prier ensemble. Voyez en ce moment les personnes qui prient sur toute la terre, comme des lumières."
   },
   "easter": {
-    "verse1": "Vous etes la lumiere du monde.\nUne ville situee sur une montagne ne peut etre cachee.",
+    "verse1": "Vous êtes la lumière du monde.\nUne ville située sur une montagne ne peut être cachée.",
     "verse1Ref": "— Matthieu 5:14",
-    "title": "L'histoire de ceux qui l'ont cree",
-    "story1": "L'un etait marketeur.\nApres six ans de travail, la question du sens du travail l'a accompagne longtemps.",
-    "story2": "Apres la priere, une question est restee.\n\"Une technologie comme l'IA pourrait-elle servir l'Eglise et la foi des chretiens ?\"",
-    "story3": "Portant cette question, il a cherche un compagnon d'oeuvre.",
-    "story4": "L'autre etait developpeur.\nIl admirait le chemin des startups qui resolvent les problemes du monde,\nmais sur ce chemin, il n'avait pas d'abord cherche le Seigneur.\nIl a passe trois ans a attendre le temps du Seigneur.",
-    "story5": "Un hiver, lors d'une journee de mission futsal,\nune petite idee partagee par un frere est devenue une etincelle.\nDe cette etincelle est nee la premiere esquisse de 'ONGI'.",
-    "story6": "C'est ainsi que tout a commence.\nSans rien attendre en retour —\nsimplement pour discerner ce qui est agreable au Seigneur.",
-    "story7": "Nous esperons que cette app devienne la lumiere des prieres\nqui s'elevent de tous les coins du monde.",
-    "verse2": "Pour discerner ce qui est le meilleur,\nremplis du fruit de justice qui est par Jesus-Christ,\na la gloire et a la louange de Dieu.",
+    "title": "L'histoire de ceux qui l'ont créé",
+    "story1": "L'un était marketeur.\nAprès six ans de travail, la question du sens du travail l'a accompagné longtemps.",
+    "story2": "Après la prière, une question est restée.\n\"Une technologie comme l'IA pourrait-elle servir l'Église et la foi des chrétiens ?\"",
+    "story3": "Portant cette question, il a cherché un compagnon d'œuvre.",
+    "story4": "L'autre était développeur.\nIl admirait le chemin des startups qui résolvent les problèmes du monde,\nmais sur ce chemin, il n'avait pas d'abord cherché le Seigneur.\nIl a passé trois ans à attendre le temps du Seigneur.",
+    "story5": "Un hiver, lors d'une journée de mission futsal,\nune petite idée partagée par un frère est devenue une étincelle.\nDe cette étincelle est née la première esquisse de 'ONGI'.",
+    "story6": "C'est ainsi que tout a commencé.\nSans rien attendre en retour —\nsimplement pour discerner ce qui est agréable au Seigneur.",
+    "story7": "Nous espérons que cette app devienne la lumière des prières\nqui s'élèvent de tous les coins du monde.",
+    "verse2": "Pour discerner ce qui est le meilleur,\nremplis du fruit de justice qui est par Jésus-Christ,\nà la gloire et à la louange de Dieu.",
     "verse2Ref": "— Philippiens 1:9-11"
   },
   "church": {

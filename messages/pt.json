@@ -2,8 +2,8 @@
   "onboarding": {
     "tagline1": "Enquanto você ora, sua luz brilha sobre a terra,",
     "tagline2": "e esse tempo edifica a igreja onde você serve",
-    "verse": "e a luz do mundo",
-    "verseBatchim": "e a luz do mundo",
+    "verse": "é a luz do mundo",
+    "verseBatchim": "é a luz do mundo",
     "verseRef": "-Mateus 5:14",
     "join": "Acender com este nome",
     "title": "ON-GI — Orar Juntos",
@@ -16,11 +16,11 @@
   },
   "prayer": {
     "start": "Orar Juntos Agora",
-    "stop": "Encerrar Oracao {time}",
-    "complete": "Voce orou por {duration}",
+    "stop": "Encerrar Oração {time}",
+    "complete": "Você orou por {duration}",
     "completeMessage": "{count, plural, =0 {Hoje sua luz ficou sobre a terra} one {Você orou junto com # pessoa agora} other {Você orou junto com # pessoas agora}}",
-    "amen": "Amem",
-    "prayedAt": "Orou ha {time}",
+    "amen": "Amém",
+    "prayedAt": "Orou {time}",
     "praying": "Orando",
     "soundOn": "Ativar som",
     "soundOff": "Desativar som",
@@ -29,26 +29,26 @@
   },
   "tab": {
     "home": "Toda a terra",
-    "history": "Historico",
-    "settings": "Configuracoes"
+    "history": "Histórico",
+    "settings": "Configurações"
   },
   "history": {
-    "title": "Historico de Oracao",
+    "title": "Histórico de Oração",
     "thisWeek": "Esta Semana",
     "lastWeek": "Semana Passada",
-    "thisMonth": "Este Mes",
+    "thisMonth": "Este Mês",
     "all": "Tudo",
-    "count": "Vezes de Oracao",
+    "count": "Vezes de Oração",
     "totalTime": "Tempo Total",
-    "average": "Media",
-    "empty": "Nenhum registro de oracao",
+    "average": "Média",
+    "empty": "Nenhum registro de oração",
     "loading": "Carregando...",
     "seconds": "seg",
     "minutes": "min",
     "hours": "hr",
     "am": "AM",
     "pm": "PM",
-    "weekdays": ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sab"]
+    "weekdays": ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"]
   },
   "settings": {
     "title": "Configurações",
@@ -63,7 +63,7 @@
     "inviteCopied": "Copiado",
     "inviteCopy": "Copiar",
     "privacy": "Privacidade",
-    "privacyNotice": "A localizacao e aproximada em uma grade de ~10km. A localizacao exata nao e coletada.",
+    "privacyNotice": "A localização é aproximada em uma grade de ~10km. A localização exata não é coletada.",
     "prayerLocation": "Local de oração",
     "prayerLocationGps": "Localização atual",
     "prayerLocationManual": "Um lugar escolhido",
@@ -72,15 +72,15 @@
   },
   "time": {
     "justNow": "Agora mesmo",
-    "minutesAgo": "Ha {n} min",
-    "hoursAgo": "Ha {n} hr",
-    "daysAgo": "Ha {n} dias"
+    "minutesAgo": "Há {n} min",
+    "hoursAgo": "Há {n} hr",
+    "daysAgo": "Há {n} dias"
   },
   "common": {
     "spinGlobe": "Girar o globo",
     "nicknameSuffix": "",
     "defaultNickname": "Orador",
-    "mapboxError": "O token do Mapbox nao esta configurado"
+    "mapboxError": "O token do Mapbox não está configurado"
   },
   "meta": {
     "title": "ON-GI",
@@ -89,17 +89,17 @@
     "churchInviteDescription": "Você foi convidado a orar junto. Veja agora pessoas orando em toda a terra como luzes."
   },
   "easter": {
-    "verse1": "Vos sois a luz do mundo.\nNao se pode esconder uma cidade edificada sobre um monte.",
+    "verse1": "Vós sois a luz do mundo.\nNão se pode esconder uma cidade edificada sobre um monte.",
     "verse1Ref": "— Mateus 5:14",
-    "title": "A historia de quem criou este app",
+    "title": "A história de quem criou este app",
     "story1": "Um era profissional de marketing.\nDepois de seis anos de trabalho, a pergunta sobre o sentido do trabalho o acompanhou por muito tempo.",
-    "story2": "Depois da oracao, restou uma pergunta.\n\"Sera que tecnologias como a IA poderiam servir a igreja e a fe dos cristaos?\"",
-    "story3": "Carregando essa pergunta, ele buscou um cooperador na fe.",
-    "story4": "O outro era desenvolvedor.\nAdmirava o caminho das startups que resolvem os problemas do mundo,\nmas nesse caminho nao havia buscado primeiro o Senhor.\nPassou tres anos esperando o tempo do Senhor.",
-    "story5": "Em um inverno, num dia de missao de futsal,\numa pequena ideia compartilhada por um irmao se tornou uma faisca.\nDessa faisca nasceu o primeiro esboco de 'ONGI'.",
-    "story6": "Assim tudo comecou.\nSem pedir nada em troca —\napenas para provar o que e agradavel ao Senhor.",
-    "story7": "Esperamos que este app seja a luz das oracoes\nque sobem de todos os cantos do mundo.",
-    "verse2": "Para que aproveis as coisas excelentes,\ncheios do fruto de justica, que e por Jesus Cristo,\npara gloria e louvor de Deus.",
+    "story2": "Depois da oração, restou uma pergunta.\n\"Será que tecnologias como a IA poderiam servir a igreja e a fé dos cristãos?\"",
+    "story3": "Carregando essa pergunta, ele buscou um cooperador na fé.",
+    "story4": "O outro era desenvolvedor.\nAdmirava o caminho das startups que resolvem os problemas do mundo,\nmas nesse caminho não havia buscado primeiro o Senhor.\nPassou três anos esperando o tempo do Senhor.",
+    "story5": "Em um inverno, num dia de missão de futsal,\numa pequena ideia compartilhada por um irmão se tornou uma faísca.\nDessa faísca nasceu o primeiro esboço de 'ONGI'.",
+    "story6": "Assim tudo começou.\nSem pedir nada em troca —\napenas para provar o que é agradável ao Senhor.",
+    "story7": "Esperamos que este app seja a luz das orações\nque sobem de todos os cantos do mundo.",
+    "verse2": "Para que aproveis as coisas excelentes,\ncheios do fruto de justiça, que é por Jesus Cristo,\npara glória e louvor de Deus.",
     "verse2Ref": "— Filipenses 1:9-11"
   },
   "church": {
