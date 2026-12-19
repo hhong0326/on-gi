@@ -21,6 +21,7 @@
 - **지도 글자 언어**: 기본 스타일 글자의 `name_en`을 `name_<언어>`(ko/es/fr/pt)로 바꿔 그린다, 없으면 영어 (`src/components/mapbox/map-language.ts`). 한국어 나라 이름은 Mapbox 데이터 그대로라 공식 이름(중화인민공화국 등)으로 보인다
 - **앱으로 설치**: 설정의 "앱으로 설치"와 첫 기도 후 한 번 안내. 안드로이드는 시스템 설치 창, 아이폰은 공유→홈 화면에 추가 안내, 카카오톡 등 앱 안 브라우저는 바깥 브라우저로 열기 ([0025](../decisions/0025-install-guide.md))
 - **나라를 위한 기도**: 땅을 누르면 나라 카드 → "이 땅을 위해 기도하기". 기도 중 내 불빛에서 그 나라 가운데로 빛이 흐르고(한 줄기 시간은 거리에 따라 약 4~8.5초)(교회·이웃 교회 빛은 끔), 최근 24시간 기도받은 나라는 영역 전체가 천천히 켜졌다 꺼진다(밝기 1~3단계, 숫자는 내보내지 않음). 처음 한 번 "나라를 누르면 그 땅을 위해 기도할 수 있어요" 안내(기기 로컬 기록 `ongi-nation-hint-seen`). 나라 기도 중에는 교회 안내를 띄우지 않음. 가운데 점·번짐 빛은 없음([0024](../decisions/0024-nation-glow-no-center-point.md)). 카드의 "기도 제목 보기"나 기도 중 "기도 제목 나누기" 버튼(입력창에 바로 포커스)으로 열린 기도 제목 목록. 나라 기도를 마칠 때 완료 창에서 바로 쓸 수 있음("나누고 아멘", 이때는 자동 닫힘 없음. 오늘(UTC) 그 나라에 이미 나눴으면 입력칸 없음 — 기기 기록 `ongi-nation-topic-posted`): 쓴 사람 이름 없이 최신순, 원문/번역 보기(글을 올리면 서버 `POST /api/nation-topics/{id}/translate`가 Cloudflare Workers AI로 4개 언어 번역을 한 번 저장, 쓴 사람만 요청, 하루 200개 상한, 실패하면 원문 — [0026](../decisions/0026-topic-translation-server.md). 글의 실제 언어는 서버가 글자·낱말로 가려 `lang`을 고친다 — [0027](../decisions/0027-topic-language-detection.md)), 신고(3번이면 숨김), 내 글 지우기. 글은 그 나라를 위해 기도하는 동안 100자, 링크 금지, 한 나라에 하루 1개. RPC `pray_for_nation`·`get_nation_glow`·`get_nation_topics`·`add_nation_topic`·`delete_nation_topic`·`report_nation_topic`, 테이블 `nation_prayers`·`nation_prayer_topics`·`nation_prayer_reports`(모두 직접 접근 불가) ([0022](../decisions/0022-nation-prayer.md), [0023](../decisions/0023-nation-boundaries-mapbox.md))
+- **박해 지역 위치 숨김**: `app_config.hidden_nations`(Open Doors WWL 2026 상위 50) 안(국경·해안 약 10km 바깥까지)에서 시작한 기도와 세운 교회는 DB가 좌표를 null로 저장(`is_hidden_location`, 나라 모양 `nation_shapes` — Natural Earth). 기도는 "N명 기도 중"·나라 빛에는 더해지고 지구본에는 안 그림. 기도 중 "이 지역에서는 불빛을 지도에 표시하지 않아요" 한 줄. 목록을 바꾸면 `select apply_hidden_nations()` ([0028](../decisions/0028-hidden-locations.md), [app-config](../app-config.md))
 - **이웃 교회로 가는 빛**: 기도 중 온기를 나눌 이웃 교회(최대 5곳, 10km)로 희미한 빛. 목록은 온기 트리거와 같은 규칙의 RPC `get_prayer_neighbors` ([0017](../decisions/0017-neighbor-church-lights.md))
 - **교회 초대 링크**: `/join/{invite_code}` → 첫 화면에 초대한 교회와 최근 24시간 불 켠 사람 수, 이름을 적으면 그 교회로 등록. 기존 사용자는 섬길지 물음. 교회 없는 사람은 교회 등록을 권함 ([0020](../decisions/0020-church-invite-link.md))
 - **다시 오게 하는 장치**: 완료 화면에 "이번 주 N일째 기도" (0020)
@@ -92,7 +93,9 @@
 - [x] GPS 거부 시 서울 좌표로 저장되는 문제 — 지도에서 직접 고르기로 해소 (0019)
 - [ ] 마커 60개 제한 → GeoJSON 레이어 전환, 교회 누적값 캐시 (확장성)
 - [ ] Supabase CLI 3.x 대응 (`config.toml`의 `[inbucket]` → `[local_smtp]`)
-- [ ] 운영 DB에 생긴 테스트 데이터가 있으면 정리 — 2026-11-18~22 화면·API 검증으로 닉네임 `검증` 익명 사용자 여러 명과 그 기도(서울 37.6/127.0) 생성
+- [ ] `supabase/seed.sql`이 없어진 `invite_codes`를 참조해 로컬 `supabase start`가 실패 — 시드를 고치거나 비운다 (2026-12-19 확인, 그동안은 `SUPABASE_DB_SEED_ENABLED=false`로 시작)
+- [ ] WWL 2027(2027-01-13 발표)이 나오면 `hidden_nations` 갱신 후 `apply_hidden_nations()`
+- [ ] 운영 DB에 생긴 테스트 데이터가 있으면 정리 (나라 기도 제목 9개는 2026-12-19에 모두 지움) — 2026-11-18~22 화면·API 검증으로 닉네임 `검증` 익명 사용자 여러 명과 그 기도(서울 37.6/127.0) 생성
 
 **로스트(2026-12-08) 후속**
 - [x] 완료 화면 이번 주 N일째 (0020). [ ] 연속 기록
@@ -101,5 +104,5 @@
 - [ ] 교회 검색의 `getCurrentPosition()` 서울 대체도 `requestPosition()`으로 정리
 
 **예정**
-- [ ] 나라를 위한 기도 · 글로벌 출시 ([0022](../decisions/0022-nation-prayer.md)) — 순서: ~~폴링 간격 조절~~ → ~~나라 빛~~ → ~~기도 제목~~ → ~~번역~~ → 박해 지역 위치 숨김(코드·SQL 준비, 운영 DB 적용 전 — 숨김 나라 목록 확인 필요, [0028](../decisions/0028-hidden-locations.md)) → 출시 점검. 기획 [specs/2026-12-17-nation-prayer-design.md](../superpowers/specs/2026-12-17-nation-prayer-design.md)
+- [ ] 나라를 위한 기도 · 글로벌 출시 ([0022](../decisions/0022-nation-prayer.md)) — 순서: ~~폴링 간격 조절~~ → ~~나라 빛~~ → ~~기도 제목~~ → ~~번역~~ → ~~박해 지역 위치 숨김~~([0028](../decisions/0028-hidden-locations.md), 2026-12-19 운영 적용) → 출시 점검. 기획 [specs/2026-12-17-nation-prayer-design.md](../superpowers/specs/2026-12-17-nation-prayer-design.md)
 - [ ] 네이티브 앱 웹뷰 임베딩 (`src/lib/bridge.ts` 브릿지 교체)
