@@ -61,4 +61,5 @@ ON-GI의 주요 결정을 한 건씩 기록한다. **왜 이렇게 만들었는�
 | [0025](0025-install-guide.md) | 앱으로 설치 안내 | 채택 | 2026-12-17 |
 | [0026](0026-topic-translation-server.md) | 기도 제목 번역은 서버가 글 id로만 | 채택 | 2026-12-18 |
 | [0027](0027-topic-language-detection.md) | 기도 제목의 언어는 글에서 가린다 | 채택 | 2026-12-19 |
-| [0028](0028-hidden-locations.md) | 박해 지역 위치 숨김 | 제안 | 2026-12-19 |
+| [0028](0028-hidden-locations.md) | 박해 지역 위치 숨김 | 채택 | 2026-12-19 |
+| [0029](0029-public-domain-bible-translations.md) | 성경 구절은 저작권이 끝난 번역만 | 채택 | 2026-12-19 |

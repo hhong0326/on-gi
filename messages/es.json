@@ -89,7 +89,7 @@
     "churchInviteDescription": "Te invitaron a orar juntos. Mira ahora a personas orando en toda la tierra como luces."
   },
   "easter": {
-    "verse1": "Vosotros sois la luz del mundo.\nUna ciudad asentada sobre un monte no se puede esconder.",
+    "verse1": "Vosotros sois la luz del mundo:\nuna ciudad asentada sobre un monte no se puede esconder.",
     "verse1Ref": "— Mateo 5:14",
     "title": "La historia de quienes lo crearon",
     "story1": "Uno era marketero.\nDespués de seis años de trabajo, la pregunta sobre el sentido del trabajo lo acompañó por mucho tiempo.",
@@ -99,8 +99,8 @@
     "story5": "Un invierno, en un día de misión de futsal,\nuna pequeña idea que compartió un hermano se convirtió en una chispa.\nDe esa chispa nació el primer boceto de 'ONGI'.",
     "story6": "Así comenzó todo.\nSin pedir nada a cambio —\nsolo para comprobar lo que agrada al Señor.",
     "story7": "Esperamos que esta app sea la luz de las oraciones\nque se elevan desde cada rincón del mundo.",
-    "verse2": "Para que aprobéis lo mejor,\nllenos de frutos de justicia que son por medio de Jesucristo,\npara gloria y alabanza de Dios.",
-    "verse2Ref": "— Filipenses 1:9-11"
+    "verse2": "Para que discernáis lo mejor;\nllenos de frutos de justicia, que son por Jesucristo,\na gloria y loor de Dios.",
+    "verse2Ref": "— Filipenses 1:10-11"
   },
   "church": {
     "title": "Nuestra iglesia",
@@ -153,19 +153,19 @@
       {
         "name": "Enramada",
         "about": "Un refugio techado con ramas, levantado en la Fiesta de los Tabernáculos para recordar el desierto.",
-        "verse": "En tabernáculos habitaréis siete días",
+        "verse": "En cabañas habitaréis siete días",
         "ref": "Levítico 23:42"
       },
       {
         "name": "Tabernáculo",
         "about": "El tabernáculo del desierto: un atrio, un altar y un santuario donde Dios habitó con su pueblo.",
-        "verse": "Y harán un santuario para mí, y habitaré en medio de ellos",
+        "verse": "Y hacerme han un santuario, y yo habitaré entre ellos",
         "ref": "Éxodo 25:8"
       },
       {
         "name": "Iglesia en casa",
         "about": "La iglesia primitiva se reunía en casas. La casa iglesia de Dura Europos, del siglo III, es el templo cristiano más antiguo que se conoce.",
-        "verse": "Partiendo el pan en las casas, comían juntos con alegría y sencillez de corazón",
+        "verse": "Partiendo el pan en las casas, comían juntos con alegría y con sencillez de corazón",
         "ref": "Hechos 2:46"
       },
       {
@@ -177,19 +177,19 @@
       {
         "name": "Románico",
         "about": "Europa, siglo XI. Muros gruesos de piedra, arcos de medio punto y un campanario robusto en el centro del pueblo.",
-        "verse": "Sobre esta roca edificaré mi iglesia",
+        "verse": "Sobre esta piedra edificaré mi iglesia",
         "ref": "Mateo 16:18"
       },
       {
         "name": "Catedral gótica",
         "about": "Siglos XII al XVI. Agujas altas, rosetones y vitrales que llenaron el templo de luz.",
-        "verse": "Poder y gloria en su santuario",
+        "verse": "Fortaleza y gloria en su santuario",
         "ref": "Salmos 96:6"
       },
       {
         "name": "Sagrada Familia",
         "about": "Comenzada en Barcelona en 1882 y todavía en construcción más de 140 años después.",
-        "verse": "En quien vosotros también sois juntamente edificados para morada de Dios en el Espíritu",
+        "verse": "En el cual vosotros también sois juntamente edificados, para morada de Dios en Espíritu",
         "ref": "Efesios 2:22"
       },
       {
@@ -201,7 +201,7 @@
     ],
     "meaning": "La iglesia no es un edificio, sino el cuerpo de Cristo. Donde dos o tres se reúnen en su nombre, allí está el Señor con ellos. Lo que edificamos juntos en oración no es un edificio, sino ese cuerpo.",
     "meaningRef": "Efesios 4:12 · Mateo 18:20",
-    "meaningVerse": "para la edificación del cuerpo de Cristo",
+    "meaningVerse": "para edificación del cuerpo de Cristo",
     "inviteTitle": "{church} te invitó a orar juntos",
     "inviteLit": "{count, plural, one {# persona encendió una luz en las últimas 24 horas} other {# personas encendieron una luz en las últimas 24 horas}}",
     "inviteSwitch": "Iglesia donde sirves ahora: {church} · Si cambias, tus próximas oraciones irán a la nueva iglesia",

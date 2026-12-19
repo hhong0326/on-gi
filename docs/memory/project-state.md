@@ -78,7 +78,7 @@
 - [ ] 이름 신고·숨김, 중복 교회 병합
 - [ ] 디자이너가 `public/churches/lv1~8.svg` 다듬어 교체 (톤온톤 규약)
 - [ ] `church_sharing` 비율·반경 확정, 단계 기준 시간 실제 데이터 보고 조정
-- [ ] 외국어 성경 구절 검토 (특히 fr 시편 96:6)
+- [x] 성경 구절을 저작권이 끝난 번역으로 교체, fr 시편 96:6 바로잡음 — [0029](../decisions/0029-public-domain-bible-translations.md)
 
 **무료 티어 가드레일 (0021)**
 - [x] 폴링 간격을 상황에 맞게 — 기도 중 3초, 그 외 15초 (2026-12-17, 0022)
@@ -94,8 +94,12 @@
 - [ ] 마커 60개 제한 → GeoJSON 레이어 전환, 교회 누적값 캐시 (확장성)
 - [ ] Supabase CLI 3.x 대응 (`config.toml`의 `[inbucket]` → `[local_smtp]`)
 - [ ] `supabase/seed.sql`이 없어진 `invite_codes`를 참조해 로컬 `supabase start`가 실패 — 시드를 고치거나 비운다 (2026-12-19 확인, 그동안은 `SUPABASE_DB_SEED_ENABLED=false`로 시작)
+- [ ] Mapbox 콘솔 오류 `Cannot read properties of undefined (reading 'isIndoorEnabled')` — 2026-12-19 운영 흐름 점검 3번 중 1번, 화면 영향 없음. 다시 보이면 원인 추적
+- [ ] 운영 Supabase 익명 가입 한도(IP당 시간당) 확인 — 교회 와이파이에서 한꺼번에 가입하면 막힐 수 있음 ([free-tier.md](../free-tier.md))
+- [ ] 기도 음원(7.5MB)이 iOS PWA에서 캐시되는지 실기기 확인 — 안 되면 Vercel 전송량 100GB가 가장 먼저 닿음 ([free-tier.md](../free-tier.md))
+- [ ] Vercel Hobby는 비상업적 사용만 — 후원·수익이 생기면 플랜 검토
 - [ ] WWL 2027(2027-01-13 발표)이 나오면 `hidden_nations` 갱신 후 `apply_hidden_nations()`
-- [ ] 운영 DB에 생긴 테스트 데이터가 있으면 정리 (나라 기도 제목 9개는 2026-12-19에 모두 지움) — 2026-11-18~22 화면·API 검증으로 닉네임 `검증` 익명 사용자 여러 명과 그 기도(서울 37.6/127.0) 생성
+- [x] 운영 DB 시험 데이터 정리 — 2026-12-19 닉네임 `검증`(43)·`기도자`(159, 기도 0건) 계정과 그 기도 20건, 나라 기도 제목 9개 삭제
 
 **로스트(2026-12-08) 후속**
 - [x] 완료 화면 이번 주 N일째 (0020). [ ] 연속 기록

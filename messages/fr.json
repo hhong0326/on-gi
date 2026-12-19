@@ -99,8 +99,8 @@
     "story5": "Un hiver, lors d'une journée de mission futsal,\nune petite idée partagée par un frère est devenue une étincelle.\nDe cette étincelle est née la première esquisse de 'ONGI'.",
     "story6": "C'est ainsi que tout a commencé.\nSans rien attendre en retour —\nsimplement pour discerner ce qui est agréable au Seigneur.",
     "story7": "Nous espérons que cette app devienne la lumière des prières\nqui s'élèvent de tous les coins du monde.",
-    "verse2": "Pour discerner ce qui est le meilleur,\nremplis du fruit de justice qui est par Jésus-Christ,\nà la gloire et à la louange de Dieu.",
-    "verse2Ref": "— Philippiens 1:9-11"
+    "verse2": "Pour le discernement des choses les meilleures,\nremplis du fruit de justice qui est par Jésus-Christ,\nà la gloire et à la louange de Dieu.",
+    "verse2Ref": "— Philippiens 1:10-11"
   },
   "church": {
     "title": "Notre église",
@@ -183,7 +183,7 @@
       {
         "name": "Cathédrale gothique",
         "about": "Du XIIe au XVIe siècle. Flèches élancées, rosaces et vitraux pour faire entrer la lumière.",
-        "verse": "La gloire et la magnificence sont dans son sanctuaire",
+        "verse": "La gloire et la majesté sont dans son sanctuaire",
         "ref": "Psaume 96:6"
       },
       {
@@ -201,7 +201,7 @@
     ],
     "meaning": "L’Église n’est pas un bâtiment, mais le corps du Christ. Là où deux ou trois sont réunis en son nom, le Seigneur est au milieu d’eux. Ce que nous bâtissons ensemble dans la prière n’est pas un bâtiment, mais ce corps.",
     "meaningRef": "Éphésiens 4:12 · Matthieu 18:20",
-    "meaningVerse": "pour l’édification du corps du Christ",
+    "meaningVerse": "l’édification du corps de Christ",
     "inviteTitle": "{church} vous invite à prier ensemble",
     "inviteLit": "{count, plural, one {# personne a allumé une lumière ces dernières 24 heures} other {# personnes ont allumé une lumière ces dernières 24 heures}}",
     "inviteSwitch": "Église où vous servez : {church} · Si vous changez, vos prochaines prières iront à la nouvelle église",
